@@ -269,30 +269,3 @@
 @media (prefers-reduced-motion: reduce) {
   .flight-rotor,.flight-sunlight,.cabinet-lights i {animation:none}
 }
-/* Phones (.flight-stepped): scrolling only picks the picture; each change plays as a short animation on the graphics chip. */
-.flight-stepped .flight-meadow,.flight-stepped .flight-turbines {transition:transform 1.1s cubic-bezier(.3,.6,.2,1)}
-.flight-stepped[data-step="1"] .flight-meadow {transform:translateX(-50%) scale(1.86) translateX(-3%)}
-.flight-stepped[data-step="1"] .flight-turbines {transform:scale(1.19)}
-.flight-stepped:is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"]) .flight-meadow {transform:translateX(-50%) scale(2.42) translateX(-5%)}
-.flight-stepped:is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"]) .flight-turbines {transform:scale(1.32)}
-/* the meadow and the case photograph stay drawn under the chapter pictures, so going back to them never has to redraw them */
-.flight-stepped.flight-past-solar :is(.flight-meadow,.flight-case,.flight-turbines) {visibility:visible}
-.flight-stepped .flight-intro {transition:opacity .35s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
-.flight-stepped:not([data-step="0"]) .flight-intro {opacity:0;--intro-y:-55px}
-.flight-stepped .flight-detail {transition:opacity .15s ease}
-.flight-stepped[data-step="1"] .flight-detail {opacity:1;transition:opacity .45s ease .3s}
-.flight-stepped .flight-case {transition:opacity .45s ease}
-.flight-stepped .flight-case img {transform:none}
-.flight-stepped:is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"]) .flight-case {opacity:1}
-/* the Tengger words behave like the chapter words: out quickly, in once the photograph has mostly arrived */
-.flight-stepped .flight-case-copy {opacity:0;transform:translateY(18px);transition:opacity .15s ease,transform 0s linear .15s}
-.flight-stepped[data-step="2"] .flight-case-copy {opacity:1;transform:none;transition:opacity .3s ease .22s,transform .5s cubic-bezier(.2,.7,.2,1) .22s}
-/* every chapter picture stays drawn (at zero opacity), so it is ready the moment it is needed */
-.flight-stepped .energy-scene {visibility:visible;pointer-events:none;transition:opacity .45s ease}
-.flight-stepped .energy-scene.is-current {opacity:1;z-index:8;pointer-events:auto}
-.flight-stepped .energy-scene.is-leaving {opacity:1;z-index:7;transition:none}
-/* the old words leave quickly, the new ones arrive once the photograph has mostly changed */
-.flight-stepped .energy-scene :is(.energy-plate,figcaption,.scene-inspect) {opacity:0;transition:opacity .15s ease}
-.flight-stepped .energy-scene .energy-plate {--scene-shift:18px;transition:opacity .15s ease,transform 0s linear .15s}
-.flight-stepped .energy-scene.is-current :is(.energy-plate,figcaption,.scene-inspect) {opacity:1;transition:opacity .3s ease .22s}
-.flight-stepped .energy-scene.is-current .energy-plate {--scene-shift:0px;transition:opacity .3s ease .22s,transform .5s cubic-bezier(.2,.7,.2,1) .22s}

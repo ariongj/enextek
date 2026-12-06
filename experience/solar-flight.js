@@ -121,8 +121,9 @@
     const stops = Array.from(section.querySelectorAll('[data-flight-stop]'));
     const pause = section.querySelector('.flight-pause');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    // On phones each change of picture plays as a short CSS animation, which the phone runs on its graphics chip,
-    // instead of being redrawn on every scroll step. Desktops keep following the scroll frame by frame.
+    // Phones follow the finger exactly like desktops, with two differences: the photographs are not zoomed while scrolling
+    // (Safari redraws a photograph every time its zoom changes), and the meadow zoom is a paused animation that the scroll
+    // position moves, which the phone's graphics chip draws without redrawing the meadow.
     const touch = matchMedia('(hover: none) and (pointer: coarse)');
     let frame = 0, selected = -1, paused = false, manualProgress = 0, progress = 0, geo = null;
     // Sizes are read once, and again only when something is resized, so scrolling never makes the browser re-measure the page.
@@ -167,34 +168,21 @@
     }
     function cancelSwipe(){swipeStart=null;}
     function staticMode() { return motion.matches || paused; }
-    function stepped() { return touch.matches && !motion.matches; }
-    let step = -1, steppedOn = null, leaveTimer = 0;
-    // Drop every value the frame-by-frame mode wrote, so the stylesheet decides alone.
-    function clearInline() {
-      [meadow,turbines,intro,detail,flightCase,caseImage,caseCopy].forEach(el => el.removeAttribute('style'));
-      scenes.forEach(scene => [scene.el,scene.plate,scene.caption,scene.inspect,scene.camera].forEach(el => el.removeAttribute('style')));
-      scenes.forEach(scene => scene.el.classList.remove('is-current','is-leaving'));
+    let flightMotion = null, flightAt = -1, phoneOn = null;
+    function phoneMode(on) {
+      if (on === phoneOn) return;
+      phoneOn = on;
+      if (flightMotion) { flightMotion.forEach(a => a.cancel()); flightMotion = null; }
+      [meadow,turbines,caseImage,...scenes.map(scene => scene.camera)].forEach(el => el.style.removeProperty('transform'));
       written = new WeakMap();
-      step = -1;
-      delete section.dataset.step;
-    }
-    function stepTo(state) {
-      if (state === step) return;
-      const before = step;
-      step = state;
-      section.dataset.step = String(state);
-      scenes.forEach((scene,i) => {
-        const mine = state === i+3;
-        // The picture being left stays fully drawn underneath while the next one fades in over it.
-        if (before === i+3 && !mine && state >= 3) scene.el.classList.add('is-leaving');
-        if (mine) scene.el.classList.remove('is-leaving');
-        scene.el.classList.toggle('is-current', mine);
-        if (!mine) setDetail(scene.el,false);
-      });
-      clearTimeout(leaveTimer);
-      const settle = () => scenes.forEach(scene => scene.el.classList.remove('is-leaving'));
-      // Back on the meadow every chapter picture simply fades away; between chapters the old one goes once the new one covers it.
-      if (state < 3) settle(); else leaveTimer = setTimeout(settle, 520);
+      flightAt = -1;
+      if (on && typeof meadow.animate === 'function') {
+        flightMotion = [
+          meadow.animate([{transform:'translateX(-50%) scale(1) translateX(0%)'},{transform:'translateX(-50%) scale(2.42) translateX(-5%)'}],{duration:1000,fill:'both'}),
+          turbines.animate([{transform:'scale(1)'},{transform:'scale(1.32)'}],{duration:1000,fill:'both'})
+        ];
+        flightMotion.forEach(a => a.pause());
+      }
     }
     function update() {
       frame = 0;
@@ -203,13 +191,11 @@
       const p = staticMode() ? manualProgress : Math.max(0,Math.min(1,(y-geo.start)/geo.span));
       progress = p;
       const solar = Math.min(1,p/.31);
-      const phone = stepped();
-      if (phone !== steppedOn) { steppedOn = phone; clearInline(); flag('flight-stepped', phone); }
-      if (!phone) scrub(p, solar);
+      phoneMode(touch.matches && !motion.matches);
+      scrub(p, solar);
       let chapter = 0;
       for (let i=1;i<sectorStarts.length;i++) if (p>=sectorStarts[i]) chapter=i;
       const active = chapter ? chapter+2 : solar < .22 ? 0 : solar < .71 ? 1 : 2;
-      if (phone) stepTo(active);
       if (selected !== active) {
         selected = active;
         layers.forEach((el,i)=>{el.inert=i!==active;el.setAttribute('aria-hidden',String(i!==active));});
@@ -217,19 +203,24 @@
       }
       const away = geo.docBottom - y <= geo.top || geo.docTop - y >= innerHeight;
       flag('flight-away', chapter>0 || away);
-      flag('flight-past-solar', phone ? active >= 3 : p >= sectorStarts[1] + .04);
+      flag('flight-past-solar', p >= sectorStarts[1] + .04);
     }
     function scrub(p, solar) {
       const flight = ramp(0,.78,solar);
-      put(meadow,'transform','translateX(-50%) scale('+r3(1+1.42*flight)+') translateX('+r3(-5*flight)+'%)');
-      put(turbines,'transform','scale('+r3(1+.32*flight)+')');
+      if (flightMotion) {
+        const at = Math.round(flight*10000)/10;
+        if (at !== flightAt) { flightAt = at; flightMotion.forEach(a => { a.currentTime = at; }); }
+      } else {
+        put(meadow,'transform','translateX(-50%) scale('+r3(1+1.42*flight)+') translateX('+r3(-5*flight)+'%)');
+        put(turbines,'transform','scale('+r3(1+.32*flight)+')');
+      }
       put(intro,'opacity',String(r3(1-ramp(.01,.21,solar))));
       put(intro,'--intro-y',r1(-55*ramp(0,.25,solar))+'px');
       // The Tengger photograph arrives like the chapter pictures: it dissolves in, the words swap halves, and it slowly zooms in.
       const caseAt = .22, caseIn = ramp(caseAt-.04,caseAt+.04,p), caseWords = ramp(caseAt,caseAt+.04,p);
       put(detail,'opacity',String(r3(ramp(.19,.34,solar)*(1-ramp(caseAt-.04,caseAt,p)))));
       put(flightCase,'opacity',caseIn > 0 ? String(r3(caseIn)) : !staticMode() && p > caseAt-.14 ? '0.002' : '0');
-      put(caseImage,'transform','scale('+r3(1+.13*ramp(caseAt-.04,sectorStarts[1]+.025,p))+')');
+      if (!phoneOn) put(caseImage,'transform','scale('+r3(1+.13*ramp(caseAt-.04,sectorStarts[1]+.025,p))+')');
       put(caseCopy,'transform','translateY('+r1(18*(1-caseWords))+'px)');
       // While one picture dissolves into the next, the old words leave in the first half and the new ones arrive in the second, so two texts never overlap.
       put(caseCopy,'opacity',String(r3(caseWords*(1-ramp(sectorStarts[1]-.04,sectorStarts[1],p)))));
@@ -248,7 +239,7 @@
         put(scene.plate,'opacity',words);
         put(scene.caption,'opacity',words);
         put(scene.inspect,'opacity',words);
-        put(scene.camera,'transform','scale('+r3(1+.13*travel)+')');
+        if (!phoneOn) put(scene.camera,'transform','scale('+r3(1+.13*travel)+')');
         if (reveal === 0 || p > end+.041) setDetail(scene.el,false);
       });
     }
@@ -317,7 +308,7 @@
       removeEventListener('scroll',queue);removeEventListener('resize',remeasure);removeEventListener('load',remeasure);
       motion.removeEventListener('change',applyMode);
       touch.removeEventListener('change',applyMode);
-      clearTimeout(leaveTimer);
+      if (flightMotion) flightMotion.forEach(a => a.cancel());
       section.removeEventListener('click',click);
       view.removeEventListener('touchstart',touchStart);
       view.removeEventListener('touchend',touchEnd);
