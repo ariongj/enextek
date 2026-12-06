@@ -121,10 +121,12 @@
     const stops = Array.from(section.querySelectorAll('[data-flight-stop]'));
     const pause = section.querySelector('.flight-pause');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    // Phones follow the finger exactly like desktops, with two differences: the photographs are not zoomed while scrolling
-    // (Safari redraws a photograph every time its zoom changes), and the meadow zoom is a paused animation that the scroll
-    // position moves, which the phone's graphics chip draws without redrawing the meadow.
+    // Where the browser can run animations straight from the scroll position (CSS scroll-driven animations, solar-flight.css),
+    // every picture and text of the hero moves in the browser's own scrolling, in step with the finger, and this script only
+    // keeps the page's pixel range and the buttons up to date. Elsewhere the script moves them on every frame; on phones the
+    // photographs are then not zoomed while scrolling, and the meadow zoom is a paused animation that the scroll position moves.
     const touch = matchMedia('(hover: none) and (pointer: coarse)');
+    const timeline = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()') && CSS.supports('animation-range: 1px 2px'));
     let frame = 0, selected = -1, paused = false, manualProgress = 0, progress = 0, geo = null;
     // Sizes are read once, and again only when something is resized, so scrolling never makes the browser re-measure the page.
     function measure() {
@@ -132,6 +134,10 @@
       const top = parseFloat(getComputedStyle(pin).top) || 0;
       const docTop = bounds.top + scrollY;
       geo = {top, docTop, docBottom: docTop + bounds.height, start: docTop - top, span: Math.max(1, bounds.height - pin.offsetHeight)};
+      if (timeline) {
+        put(section,'--flight-from',r1(geo.start)+'px');
+        put(section,'--flight-to',r1(geo.start+geo.span)+'px');
+      }
     }
     // Every value is written only when it changes; transforms and opacity go straight to the element that moves.
     let written = new WeakMap();
@@ -168,15 +174,22 @@
     }
     function cancelSwipe(){swipeStart=null;}
     function staticMode() { return motion.matches || paused; }
-    let flightMotion = null, flightAt = -1, phoneOn = null;
-    function phoneMode(on) {
-      if (on === phoneOn) return;
-      phoneOn = on;
+    let flightMotion = null, flightAt = -1, phoneOn = null, mode = '';
+    // Everything the script writes while it moves the hero itself, cleared whenever the way of moving changes.
+    const moved = [[meadow,'transform'],[turbines,'transform'],[intro,'opacity','--intro-y'],[detail,'opacity'],[flightCase,'opacity'],
+      [caseImage,'transform'],[caseCopy,'transform','opacity'],
+      ...scenes.flatMap(scene => [[scene.el,'visibility','opacity'],[scene.plate,'--scene-shift','opacity'],[scene.caption,'opacity'],[scene.inspect,'opacity'],[scene.camera,'transform']])];
+    function setMode(next) {
+      if (next === mode) return;
+      mode = next;
+      flag('flight-timeline', next === 'timeline');
       if (flightMotion) { flightMotion.forEach(a => a.cancel()); flightMotion = null; }
-      [meadow,turbines,caseImage,...scenes.map(scene => scene.camera)].forEach(el => el.style.removeProperty('transform'));
+      for (const [el,...props] of moved) props.forEach(prop => el.style.removeProperty(prop));
       written = new WeakMap();
+      if (geo) measure();
       flightAt = -1;
-      if (on && typeof meadow.animate === 'function') {
+      phoneOn = next === 'phone';
+      if (phoneOn && typeof meadow.animate === 'function') {
         flightMotion = [
           meadow.animate([{transform:'translateX(-50%) scale(1) translateX(0%)'},{transform:'translateX(-50%) scale(2.42) translateX(-5%)'}],{duration:1000,fill:'both'}),
           turbines.animate([{transform:'scale(1)'},{transform:'scale(1.32)'}],{duration:1000,fill:'both'})
@@ -191,8 +204,8 @@
       const p = staticMode() ? manualProgress : Math.max(0,Math.min(1,(y-geo.start)/geo.span));
       progress = p;
       const solar = Math.min(1,p/.31);
-      phoneMode(touch.matches && !motion.matches);
-      scrub(p, solar);
+      setMode(timeline && !staticMode() ? 'timeline' : touch.matches && !motion.matches ? 'phone' : 'script');
+      if (mode === 'timeline') closeDetails(p); else scrub(p, solar);
       let chapter = 0;
       for (let i=1;i<sectorStarts.length;i++) if (p>=sectorStarts[i]) chapter=i;
       const active = chapter ? chapter+2 : solar < .22 ? 0 : solar < .71 ? 1 : 2;
@@ -241,6 +254,13 @@
         put(scene.inspect,'opacity',words);
         if (!phoneOn) put(scene.camera,'transform','scale('+r3(1+.13*travel)+')');
         if (reveal === 0 || p > end+.041) setDetail(scene.el,false);
+      });
+    }
+    // A close-up left open is closed once its chapter is scrolled away (scrub does the same while the script moves the hero).
+    function closeDetails(p) {
+      scenes.forEach((scene,i)=>{
+        const start = sectorStarts[i+1], end = sectorStarts[i+2] || 1;
+        if (p <= start-.04 || p > end+.041) setDetail(scene.el,false);
       });
     }
     function queue() { if (!frame) frame = requestAnimationFrame(update); }
