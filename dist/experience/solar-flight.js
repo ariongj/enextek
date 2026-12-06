@@ -225,11 +225,14 @@
       put(turbines,'transform','scale('+r3(1+.32*flight)+')');
       put(intro,'opacity',String(r3(1-ramp(.01,.21,solar))));
       put(intro,'--intro-y',r1(-55*ramp(0,.25,solar))+'px');
-      put(detail,'opacity',String(r3(ramp(.19,.34,solar)*(1-ramp(.55,.70,solar)))));
-      put(flightCase,'opacity',String(r3(ramp(.59,.84,solar))));
-      put(caseImage,'transform','scale('+r3(1.085-.085*ramp(.59,1,solar))+')');
+      // The Tengger photograph arrives like the chapter pictures: it dissolves in, the words swap halves, and it slowly zooms in.
+      const caseAt = .22, caseIn = ramp(caseAt-.04,caseAt+.04,p), caseWords = ramp(caseAt,caseAt+.04,p);
+      put(detail,'opacity',String(r3(ramp(.19,.34,solar)*(1-ramp(caseAt-.04,caseAt,p)))));
+      put(flightCase,'opacity',caseIn > 0 ? String(r3(caseIn)) : !staticMode() && p > caseAt-.14 ? '0.002' : '0');
+      put(caseImage,'transform','scale('+r3(1+.13*ramp(caseAt-.04,sectorStarts[1]+.025,p))+')');
+      put(caseCopy,'transform','translateY('+r1(18*(1-caseWords))+'px)');
       // While one picture dissolves into the next, the old words leave in the first half and the new ones arrive in the second, so two texts never overlap.
-      put(caseCopy,'opacity',String(r3(1-ramp(sectorStarts[1]-.04,sectorStarts[1],p))));
+      put(caseCopy,'opacity',String(r3(caseWords*(1-ramp(sectorStarts[1]-.04,sectorStarts[1],p)))));
       scenes.forEach((scene,i)=>{
         const start = sectorStarts[i+1], end = sectorStarts[i+2] || 1;
         const reveal = ramp(start-.04,start+.04,p);

@@ -68,7 +68,7 @@
 .flight-detail h2 {font-size:clamp(2.5rem,5.4vw,5.5rem)}
 .flight-case {position:absolute;inset:0;z-index:3;opacity:var(--case-alpha,0);overflow:hidden;color:#fff;background:#233e31}
 .flight-case picture,.flight-case img {display:block;width:100%;height:100%}
-.flight-case img {object-fit:cover;object-position:55% 55%;transform:scale(var(--case-scale,1.085))}
+.flight-case img {object-fit:cover;object-position:55% 55%;transform-origin:55% 55%;transform:scale(var(--case-scale,1))}
 .flight-case::after {content:"";position:absolute;inset:0;background:linear-gradient(88deg,#102315da 0%,#18301f60 53%,transparent 85%),linear-gradient(0deg,#12261580,transparent 60%)}
 .flight-case-copy {position:absolute;z-index:1;left:clamp(24px,7vw,135px);bottom:clamp(28px,8svh,100px);max-width:85%}
 .flight-case-copy>span {font-size:clamp(.9rem,1.3vw,1.15rem);color:#f3ffe7}
@@ -279,14 +279,14 @@
 .flight-stepped.flight-past-solar :is(.flight-meadow,.flight-case,.flight-turbines) {visibility:visible}
 .flight-stepped .flight-intro {transition:opacity .35s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .flight-stepped:not([data-step="0"]) .flight-intro {opacity:0;--intro-y:-55px}
-.flight-stepped .flight-detail {transition:opacity .3s ease}
+.flight-stepped .flight-detail {transition:opacity .15s ease}
 .flight-stepped[data-step="1"] .flight-detail {opacity:1;transition:opacity .45s ease .3s}
-.flight-stepped .flight-case {transition:opacity .5s ease}
-.flight-stepped .flight-case img {transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.flight-stepped .flight-case {transition:opacity .45s ease}
+.flight-stepped .flight-case img {transform:none}
 .flight-stepped:is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"]) .flight-case {opacity:1}
-.flight-stepped:is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"]) .flight-case img {transform:scale(1)}
-.flight-stepped .flight-case-copy {transition:opacity .3s ease .25s}
-.flight-stepped.flight-past-solar .flight-case-copy {opacity:0;transition:opacity .15s ease}
+/* the Tengger words behave like the chapter words: out quickly, in once the photograph has mostly arrived */
+.flight-stepped .flight-case-copy {opacity:0;transform:translateY(18px);transition:opacity .15s ease,transform 0s linear .15s}
+.flight-stepped[data-step="2"] .flight-case-copy {opacity:1;transform:none;transition:opacity .3s ease .22s,transform .5s cubic-bezier(.2,.7,.2,1) .22s}
 /* every chapter picture stays drawn (at zero opacity), so it is ready the moment it is needed */
 .flight-stepped .energy-scene {visibility:visible;pointer-events:none;transition:opacity .45s ease}
 .flight-stepped .energy-scene.is-current {opacity:1;z-index:8;pointer-events:auto}
