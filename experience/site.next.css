@@ -1147,7 +1147,7 @@ input:disabled, select:disabled { background: var(--bg-2); color: var(--muted); 
 .flagship-stage{display:block;position:absolute;inset:0;overflow:hidden;touch-action:pan-y}
 .flagship-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .flagship-image.selected{opacity:1}
-.flagship-credit{position:absolute;bottom:.65rem;right:.65rem}.flagship-credit .credit{position:static;background:#10261dd9;color:#fff;border:0}
+.flagship-credit{position:absolute;z-index:2;bottom:.65rem;right:.65rem}.flagship-credit .credit{position:static;background:#10261dd9;color:#fff;border:0}
 .footer-build-credit{display:block;padding-bottom:1.5rem;font-size:.9rem}
 @media(prefers-reduced-motion:no-preference){
  .landscape-intro h1,.landscape-intro p,.landscape-intro .actions{animation:enx-rise .7s cubic-bezier(.2,.72,.25,1) backwards}
