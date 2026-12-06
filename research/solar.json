@@ -1,0 +1,93 @@
+{
+  "oneness": {
+    "name": "ONENESS",
+    "highlights": [
+      "NEO East-West ballasted mounting for flat roofs",
+      "MRS-30 mini rail for metal roofs",
+      "UTR-50 U-type mounting rail"
+    ],
+    "sources": [
+      "https://onenesspvsystems.com/roof-mounting-systems/ballasted-neo-ew/",
+      "https://onenesspvsystems.com/roof-mounting-systems/mini-rail-mrs30/",
+      "https://onenesspvsystems.com/roof-mounting-systems/u-type-rail-utr-50/"
+    ],
+    "subject": "NEO East-West mounting rail and concrete ballast beneath a PV module",
+    "photo_source": "https://onenesspvsystems.com/wp-content/uploads/2026/10/7-1024x576.jpg",
+    "photo": "oneness.webp",
+    "logo": "oneness-logo.png",
+    "logo_source": "https://onenesspvsystems.com/wp-content/uploads/2024/05/543.png",
+    "homepage": "https://onenesspvsystems.com/"
+  },
+  "solarkit": {
+    "name": "SOLARKIT",
+    "highlights": [
+      "Huawei PV inverters and energy storage",
+      "LONGi solar panels",
+      "TW Solar (Tongwei) 470 Wp N-type monocrystalline module"
+    ],
+    "sources": [
+      "https://shop.solar-kit.eu/en/products/inverters/huawei-inverters",
+      "https://shop.solar-kit.eu/en/products/solar-panels/longi-solar-panels",
+      "https://shop.solar-kit.eu/en/products/solar-panels/tongwei-solar-panels/tongwei-470wp-twmnh-48hw470w-n-type-mono-black-frame-solar-panel"
+    ],
+    "subject": "Tongwei 470 Wp black-frame monocrystalline PV module",
+    "photo_source": "https://shop.solar-kit.eu/storage/5580/conversions/Webshop-ke%CC%81pek-resize-%283%29-thumb-large.webp",
+    "photo": "solarkit.webp",
+    "logo": "solarkit-logo.png",
+    "logo_source": "https://shop.solar-kit.eu/assets/images/solar_logo_wh_2.png",
+    "homepage": "https://shop.solar-kit.eu/en"
+  },
+  "solis": {
+    "name": "Solis",
+    "highlights": [
+      "S6-EH1P(3–10)K-L-PLUS single-phase, low-voltage energy storage inverter",
+      "S6-EH3P(3–12)K-H three-phase energy storage inverter",
+      "Generator-compatible backup on the S6-EH1P PLUS series"
+    ],
+    "sources": [
+      "https://www.solisinverters.com/global/energy_storage_inverters19/S6-EH1P(3-10)K-L-PLUS_gl.html",
+      "https://www.solisinverters.com/global/energy_storage_inverters10/S6-EH3P(3-12)K-H_gl.html"
+    ],
+    "subject": "Solis S6-EH1P(3–10)K-L-PLUS energy storage inverter",
+    "photo_source": "https://cmsdata.solisinverters.com/upload/2025-05-26/1748233463610_a390bfc5-8d40-49f4-ae02-6f4487a24016.png",
+    "photo": "solis.webp",
+    "logo": "solis-logo.png",
+    "logo_source": "https://cmsdata.solisinverters.com/uploads/image/5bdc2304dbfda.png",
+    "homepage": "https://www.solisinverters.com/"
+  },
+  "neopet": {
+    "name": "NEOPET",
+    "highlights": [
+      "SL65-54 TDP/TEP 410–430 W TOPCon modules",
+      "SL85-66BDL 645–665 W bifacial half-cut modules",
+      "MTS145C modular substation"
+    ],
+    "sources": [
+      "https://www.neopet.bg/pv-modules",
+      "https://www.neopet.bg/power-transformer-station"
+    ],
+    "subject": "NEOPET transformer station with open equipment compartments",
+    "photo_source": "https://static.wixstatic.com/media/5a650f_30fa80c310034ea685da04c16f6f1cb5~mv2.webp",
+    "photo": "neopet.webp",
+    "logo": "neopet-logo.png",
+    "logo_source": "https://www.neopet.bg/#comp-kvknu2g6",
+    "homepage": "https://www.neopet.bg/"
+  },
+  "energinex": {
+    "name": "ENERGINEX",
+    "highlights": [
+      "Monocrystalline, polycrystalline and thin-film panels",
+      "Solar kits with inverters and charge controllers",
+      "Lithium solar batteries, cabling and connectors"
+    ],
+    "sources": [
+      "https://energinex.com/product/solar-panels-kits/"
+    ],
+    "subject": "Monocrystalline photovoltaic panels from the ENERGINEX solar catalogue",
+    "photo_source": "https://energinex.com/wp-content/uploads/2025/01/solar-panels-kits-icon-3-e1739126534505-1024x585.png",
+    "photo": "energinex.webp",
+    "logo": "energinex-logo.png",
+    "logo_source": "https://energinex.com/wp-content/uploads/2025/01/Energinex-Logo.svg",
+    "homepage": "https://energinex.com/"
+  }
+}

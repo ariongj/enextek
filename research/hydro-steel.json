@@ -1,0 +1,86 @@
+{
+  "koch-de": {
+    "name": "Kochendörfer Wasserkraftanlagen",
+    "product_source": "https://kochendoerfer.de/en/turbines/",
+    "highlights": [
+      "Pelton runners are available in horizontal and vertical configurations.",
+      "Francis and Kaplan machines complement the Pelton line.",
+      "Turbine overhaul and refurbishment are available for existing plants."
+    ],
+    "photo": "koch-de.webp",
+    "photo_subject": "Pelton turbine assembly and inlet piping.",
+    "photo_source": "https://kochendoerfer.de/wp-content/uploads/2023/09/pelton-turbine__xl.webp",
+    "logo": "koch-de-logo.webp",
+    "logo_source": "https://kochendoerfer.de/wp-content/uploads/2023/03/logo.png"
+  },
+  "koch-tr": {
+    "name": "Kochendörfer Hydro",
+    "product_source": "https://www.kochendoerfer.com.tr/",
+    "highlights": [
+      "Pelton, Francis and Kaplan turbines.",
+      "Intake equipment includes trash-rack cleaners, gates and penstocks.",
+      "Pelton machines are intended for high-head sites."
+    ],
+    "photo": "koch-tr.webp",
+    "photo_subject": "Close-up of a bolted turbine runner blade.",
+    "photo_source": "https://www.kochendoerfer.com.tr/uploads/kochendoerfercomtr/animasyon/kochendoerferhydro_1693312304.jpg",
+    "logo": "koch-tr-logo.webp",
+    "logo_source": "https://www.kochendoerfer.com.tr/uploads/kochendoerfercomtr/logo/kochendoerferhydro_1544793357_logo.png"
+  },
+  "atompoles": {
+    "name": "Atom Poles",
+    "product_source": "https://atompoles.eu/",
+    "highlights": [
+      "Standard octagonal columns span 6–14 m.",
+      "Round conical poles span 3–12 m.",
+      "High masts use multi-section, slip-jointed polygonal shafts."
+    ],
+    "photo": "atompoles.webp",
+    "photo_subject": "Finished octagonal pole shafts with base plates at the Kočani factory.",
+    "photo_source": "https://atompoles.eu/_astro/shafts-in-production-hall.BSwnHkRa_2tLouR.jpg",
+    "logo": "atompoles-logo.webp",
+    "logo_source": "https://atompoles.eu/_astro/atom-poles-emblem.DUaafXMG_1E69vl.webp"
+  },
+  "atomsteel": {
+    "name": "Atom Steel",
+    "product_source": "https://www.atomsteel.eu/",
+    "highlights": [
+      "Beam welding and structural steel fabrication.",
+      "Tunnel support structures.",
+      "Single- and double-skin underground storage tanks."
+    ],
+    "photo": "atomsteel.webp",
+    "photo_subject": "Welded steel beams on the fabrication line.",
+    "photo_source": "https://www.atomsteel.eu/wp-content/uploads/2019/12/beam-welding-600x530.jpg",
+    "logo": "atomsteel-logo.webp",
+    "logo_source": "https://www.atomsteel.eu/wp-content/uploads/2021/03/atom-steel-logo-1-Phone-min.png"
+  },
+  "eurotray": {
+    "name": "Eurotray",
+    "product_source": "https://eurotray.com/en/products/",
+    "highlights": [
+      "Perforated and enclosed steel cable trays.",
+      "ELX extra-heavy-duty cable ladders and ETT wire-mesh trays.",
+      "Light-, medium- and heavy-duty modular mechanical support systems."
+    ],
+    "photo": "eurotray.webp",
+    "photo_subject": "Perforated cable tray and cable support brackets installed above a road tunnel.",
+    "photo_source": "https://eurotray.com/wp-content/uploads/eurotray-kusursuz-teknik.jpeg",
+    "logo": "eurotray-logo.webp",
+    "logo_source": "https://eurotray.com/wp-content/uploads/eurotray-clean-logo.svg"
+  },
+  "cemesan": {
+    "name": "Çemesan Group",
+    "product_source": "https://www.cemesangroup.com/en/home/",
+    "highlights": [
+      "Slitting and cut-to-length processing for flat steel.",
+      "Roll forming, punching and welding for customer-specific steel profiles.",
+      "Strip, plate and custom profiles from Çemesan Yassı Metal."
+    ],
+    "photo": "cemesan.webp",
+    "photo_subject": "Flat steel passing through a precision slitting line.",
+    "photo_source": "https://www.cemesangroup.com/wp-content/uploads/2026/08/Yassi-Celik-ve-Hassas-Dilme-Boy-Kesme-Teknolojileri.jpg",
+    "logo": "cemesan-logo.webp",
+    "logo_source": "https://www.cemesangroup.com/wp-content/uploads/2026/08/Logo-SVG-Cemesan.svg"
+  }
+}

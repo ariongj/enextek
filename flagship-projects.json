@@ -1,0 +1,132 @@
+{
+  "solar": {
+    "id": "solis-tengger",
+    "partner": "solis",
+    "title": [
+      "Parku diellor në shkretëtirën Tengger",
+      "Tengger Desert solar project"
+    ],
+    "place": [
+      "Tengger, Kinë",
+      "Tengger, China"
+    ],
+    "credit": "Solis",
+    "photo": "cases/flagship-solar.webp",
+    "alt": [
+      "Vargje panelesh fotovoltaike në shkretëtirën Tengger.",
+      "Rows of PV modules in the Tengger Desert."
+    ],
+    "intro": [
+      "Solis identifikon inverterët GCI-(196–230)K-EHV-5G në këtë park diellor në shkretëtirën Tengger në Kinë.",
+      "Solis lists its GCI-(196–230)K-EHV-5G inverters for this utility-scale solar project in China’s Tengger Desert."
+    ],
+    "facts": [
+      [
+        [
+          "Kapaciteti i projektit",
+          "Project capacity"
+        ],
+        "1 GW"
+      ],
+      [
+        [
+          "Pajisja",
+          "Equipment"
+        ],
+        "GCI-(196–230)K-EHV-5G"
+      ]
+    ],
+    "products": [],
+    "host": "solisinverters.com",
+    "width": 2000,
+    "height": 827
+  },
+  "hydro": {
+    "id": "kochendoerfer-mapragg",
+    "partner": "koch-de",
+    "title": [
+      "Hidrocentrali me pompim Mapragg",
+      "Mapragg pumped-storage station"
+    ],
+    "place": [
+      "Mapragg, Zvicër",
+      "Mapragg, Switzerland"
+    ],
+    "credit": "Kecko · CC BY 2.0",
+    "photo": "cases/flagship-hydro.webp",
+    "alt": [
+      "Diga, rezervuari dhe ndërtesat e centralit Mapragg në Zvicër.",
+      "The dam, reservoir and station buildings at Mapragg, Switzerland."
+    ],
+    "intro": [
+      "Kochendörfer furnizoi rregullatorët hidraulikë të turbinave për të tre agregatët Francis në Mapragg.",
+      "Kochendörfer supplied the hydraulic turbine governors for all three Francis units at Mapragg."
+    ],
+    "facts": [
+      [
+        [
+          "Fuqia e prodhimit",
+          "Generating capacity"
+        ],
+        "280 MW"
+      ],
+      [
+        [
+          "Turbinat",
+          "Turbines"
+        ],
+        "3 × Francis"
+      ]
+    ],
+    "products": [
+      "koch-governor"
+    ],
+    "host": "kochendoerfer.de",
+    "width": 2560,
+    "height": 1708
+  },
+  "steel": {
+    "id": "atomsteel-porto",
+    "partner": "atomsteel",
+    "title": [
+      "Metroja e Portos · Tuneli Galiza",
+      "Porto Metro · Galiza tunnel"
+    ],
+    "place": [
+      "Porto, Portugali",
+      "Porto, Portugal"
+    ],
+    "credit": "Atom Steel",
+    "photo": "cases/flagship-steel.webp",
+    "alt": [
+      "Brenda tunelit Galiza gjatë gërmimit në Porto.",
+      "Inside the Galiza tunnel excavation in Porto."
+    ],
+    "intro": [
+      "Atom Steel furnizoi harqet e çelikut për mbështetjen e tunelit në Galiza, pjesë e Linjës Rozë me katër stacione të metrosë së Portos.",
+      "Atom Steel supplied steel arches for tunnel support at Galiza, part of Porto Metro’s four-station Pink Line."
+    ],
+    "facts": [
+      [
+        [
+          "Stacione në Linjën Rozë",
+          "Pink Line stations"
+        ],
+        "4"
+      ],
+      [
+        [
+          "Gjatësia e Linjës Rozë",
+          "Pink Line length"
+        ],
+        "≈ 3 km"
+      ]
+    ],
+    "products": [
+      "atom-tunnel"
+    ],
+    "host": "atomsteel.eu",
+    "width": 1440,
+    "height": 1079
+  }
+}

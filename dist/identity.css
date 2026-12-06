@@ -1,0 +1,85 @@
+:root {
+  --ink:#192820; --dark:#14271e; --paper:#f8f8f1; --mist:#eef0e7;
+  --rule:#ccd2c6; --muted:#526156; --blue:#345c42; --signal:#d1f473;
+}
+body>header,body>footer{background:#14271e;color:#f5f6ee}
+body>header{border-bottom:1px solid #3e4f42}
+.brand .enextek-logo{width:clamp(7.9rem,11vw,10.5rem);height:auto;object-fit:contain}
+.mast{height:clamp(65px,6vw,86px)}.mast nav a{color:#ecf1e8}
+.mast nav a:hover,.mast nav a[aria-current],.mast .language a[aria-current]{color:var(--signal)}
+.mast .language a{color:#d2d9cf}.mast nav a:after,.mast #menu i{background:var(--signal)}
+.mast .headbrief,.cover-link{background:var(--signal);color:#19281e;border:1px solid transparent;border-radius:2px}
+.mast .headbrief:hover,.cover-link:hover{background:#e5ffa8;color:#19281e}
+#mobile{background:#14271e;color:#f4f6ef}body>footer .footer-signature{padding-block:2rem;line-height:1;opacity:.22}
+.footer-signature img{width:min(100%,950px);height:auto}
+.ed-cover{position:relative;isolation:isolate;background:#192d25;color:white;overflow:hidden}
+.cover-panel{position:relative;display:grid;min-height:clamp(530px,76svh,850px)}
+.cover-panel picture,.cover-panel img,.cover-wash{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover-wash{background:linear-gradient(90deg,rgba(7,20,17,.83),rgba(7,20,17,.57) 37%,rgba(7,20,17,.05) 76%),linear-gradient(0deg,rgba(7,18,15,.65),transparent 26%)}
+.cover-content{position:relative;display:flex;align-items:center;padding-block:clamp(3rem,7vw,7rem) clamp(6.8rem,11vw,9.3rem)}
+.cover-copy{max-width:44rem}.ed-label{font-size:.82rem;letter-spacing:.11em;text-transform:uppercase;font-weight:650}
+.cover-copy .ed-label{color:#e0f4b7;display:flex;align-items:center;gap:.65rem}
+.cover-copy .ed-label::before{content:"";width:2.2rem;height:2px;background:var(--signal)}
+.cover-title{color:#fff;font-size:clamp(4.2rem,8.8vw,9.4rem);font-weight:520;letter-spacing:-.069em;line-height:.91;text-wrap:initial;margin:1.3rem 0}
+.cover-title em,.ed-focus h2 em{display:block;font-family:Georgia,'Times New Roman',serif;letter-spacing:-.065em;line-height:1.04;font-weight:400}
+.cover-description{max-width:43ch;color:#f1f3e9;font-size:clamp(1rem,1.3vw,1.22rem);line-height:1.5}
+.cover-link{display:inline-flex;align-items:center;padding:.78rem 1.2rem;margin-top:1.5rem;font-size:1rem;font-weight:650}
+.cover-credit{position:absolute;bottom:1.6rem;right:var(--edge);color:#e9ede5;font-size:.8rem}
+.cover-bottom{position:absolute;bottom:1.4rem;left:50%;transform:translateX(-50%);pointer-events:none}
+.cover-bottom nav{display:flex;gap:1.55rem;width:fit-content;pointer-events:auto}
+.cover-bottom a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:#e2e8e0;font-size:.95rem}
+.cover-bottom i{width:.52rem;height:.52rem;border:1px solid #d4dfd3;border-radius:50%}
+.cover-bottom a[aria-current]{color:white;font-weight:720}.cover-bottom a[aria-current] i{background:var(--signal);border-color:var(--signal)}
+.ed-network{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding-block:1.45rem;border-bottom:1px solid var(--rule)}
+.ed-network-link,.ed-textlink{font-weight:650;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+.ed-logos{display:flex;align-items:center;gap:clamp(1rem,4vw,4.2rem)}.ed-logos img{height:35px;width:clamp(60px,8vw,110px);object-fit:contain}
+.ed-focus{display:grid;grid-template-columns:1.22fr .88fr;gap:clamp(2rem,6vw,7.5rem);align-items:center;padding-block:clamp(4rem,8vw,9rem)}
+.ed-focus figure{position:relative}.ed-focus figure img{aspect-ratio:1.3;object-fit:cover}.ed-focus figcaption{font-size:.85rem;margin-top:.65rem;color:var(--muted)}
+.ed-focus-copy{padding-bottom:1.4rem}.ed-focus-copy .ed-label,.ed-end .ed-label{color:#436346}
+.ed-focus h2,.ed-end h2,.ed-areas h2{font-size:clamp(2.6rem,4.85vw,5.6rem);line-height:1.02;letter-spacing:-.063em;margin:.9rem 0 1.25rem}
+.ed-focus h2 em{color:#446446}.ed-focus-copy>p:not(.ed-label){max-width:44ch;color:#46544a;margin:1rem 0 1.4rem}
+.ed-areas{background:#192f25;color:#f7f8ed;padding-block:clamp(3.2rem,6.5vw,7rem)}.ed-areas .ed-label{color:var(--signal)}.ed-areas h2{margin-bottom:2rem}
+.ed-area{display:grid;grid-template-columns:1fr 1.2fr auto;align-items:center;gap:1.8rem;padding:1.6rem 0;border-top:1px solid #536456}
+.ed-area h3{font-size:clamp(1.8rem,3.2vw,3.8rem);color:#fafaf3}.ed-area p{max-width:52ch;color:#d8e1d6}.ed-go{font-size:1.7rem;color:var(--signal)}
+.ed-area:hover h3{color:var(--signal)}.ed-area:last-child{border-bottom:1px solid #536456}
+.ed-end{display:flex;justify-content:space-between;gap:2rem;align-items:center;padding-block:clamp(3.5rem,6vw,7rem)}
+.ed-end h2{margin-bottom:0}.ed-studio-link{padding-block:1.4rem}
+.cat-hero{background:#ecf0e5}.cat-hero figure{border-color:#aac65c}.cat-hero .cat-lead h1{font-weight:540}
+.cat-hero picture{display:block}.cat-hero figcaption{background:#15251fd9;color:white}.cat-rail{background:var(--paper)}
+.cat-bar select,.cat-photo,.cat-item,.cat-ref{border-radius:0}
+.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cat-item{display:grid;grid-template-columns:minmax(85px,28%) minmax(0,1fr);align-items:start;background:transparent;border:0;border-top:1px solid var(--rule);padding-top:1rem}
+.cat-photo{aspect-ratio:1;width:100%;background:#eff1ea}.cat-photo img{object-position:center}.cat-photo.contain{background:white}.cat-item-copy{padding:0 0 .8rem 1.1rem}
+.cat-item h4{font-size:clamp(1.2rem,1.6vw,1.65rem)}.cat-item-copy>p{margin:.65rem 0}.cat-family>h3{border:0}
+.directory-logo{display:flex;align-items:center;min-height:80px}.directory-logo img{width:145px;height:52px;object-fit:contain;object-position:left}
+.partner{border-top:1px solid var(--rule);padding-top:.55rem}.partner .titlerow{margin-top:.5rem}
+body:is([data-page="brief"],[data-page="partners"],[data-page="sectors"]) .leadlayout{display:block;max-width:1600px}
+body:is([data-page="brief"],[data-page="partners"],[data-page="sectors"]) .leadlayout h1{max-width:16ch}
+body:is([data-page="brief"],[data-page="partners"],[data-page="sectors"]) .leadlayout p{max-width:66ch}
+.enextek-exhibit{--copper:#d1f473;--rust:#375840}
+@media(prefers-reduced-motion:no-preference){
+  .cover-panel:not([hidden]) picture{animation:field-reveal .75s ease-out both}
+  .cover-panel:not([hidden]) .cover-copy{animation:field-type .5s ease-out both}
+  @keyframes field-reveal{from{opacity:.45;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
+  @keyframes field-type{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:740px){
+  .mast{height:65px}.brand .enextek-logo{width:8rem}.cover-panel{min-height:clamp(530px,77svh,760px)}
+  .cover-wash{background:linear-gradient(90deg,rgba(10,25,20,.7),rgba(10,25,20,.22)),linear-gradient(0deg,rgba(7,18,15,.84),transparent 80%)}
+  .cover-content{padding-block:3rem 8rem}.cover-bottom{bottom:1.6rem}.cover-credit{bottom:.52rem;font-size:.72rem}
+  .cover-title{font-size:clamp(3.8rem,12vw,5.6rem)}.cover-description{max-width:34ch}
+  .ed-network{display:block}.ed-logos{justify-content:space-between;gap:.65rem;margin-top:1rem}.ed-logos img{width:clamp(48px,16vw,90px);height:28px}
+  .ed-focus{grid-template-columns:1fr;gap:1.6rem;padding-block:3.5rem}.ed-focus figure img{aspect-ratio:1.4}
+  .ed-area{grid-template-columns:1fr auto;gap:.65rem}.ed-area p{grid-column:1;grid-row:2}.ed-go{grid-column:2;grid-row:1/3}
+  .ed-end{align-items:start;flex-direction:column}.cat-grid{grid-template-columns:1fr}.cat-hero figure{border-color:#aac65c}
+}
+@media(max-width:360px){.cover-bottom nav{gap:.8rem}.cover-title{font-size:3.4rem}.cat-item{grid-template-columns:75px minmax(0,1fr)}}
+.ed-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+.pageintro .leadlayout{display:block}
+.sectorrows figure,.projectrows figure{min-width:0;margin:0}
+.sectorrows figcaption,.projectrows figcaption{margin-top:.5rem;color:var(--muted);font-size:.82rem;line-height:1.4}
+.result:empty,[data-kit-count]:empty{display:none}
+@media(min-width:741px){.sectorrows article:nth-child(even)>figure,.projectrows article:nth-child(even)>figure{order:1}}
+
+@media(max-width:600px){html[lang="de"] [data-page="sectors"] .leadlayout h1{max-width:none;font-size:clamp(2rem,9vw,3.1rem)}}

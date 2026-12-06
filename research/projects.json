@@ -1,0 +1,51 @@
+{
+  "solar": {
+    "title": "Tengger Desert solar project",
+    "location": "Tengger Desert, China",
+    "partner": "Solis",
+    "scope": "Solis lists its GCI-(196–230)K-EHV-5G inverters for the utility-scale Tengger Desert project.",
+    "facts": [
+      "Project capacity: 1 GW",
+      "Application: utility-scale solar PV",
+      "Inverter family: GCI-(196–230)K-EHV-5G"
+    ],
+    "source": "https://www.solisinverters.com/uk/ground/402880ed92e7d0c001932d947aaf3930",
+    "photo": "https://cmsdata.solisinverters.com/upload/2024-11-15/1731636477316_4f0258da-a4d7-4f40-86fc-e87045ccd783.png",
+    "photo_credit": "Solis",
+    "alt": "Rows of solar modules stretching to the horizon across the Tengger Desert.",
+    "image": "assets/cases/solar.webp"
+  },
+  "hydro": {
+    "title": "Gries run-of-river power plant",
+    "location": "Gries, Bruck an der Großglocknerstraße, Austria",
+    "partner": "Kochendörfer (Germany)",
+    "scope": "Kochendörfer supplied the plant machinery, including two vertical direct-coupled Kaplan turbines, for a run-of-river station on the Salzach.",
+    "facts": [
+      "Turbine rating: 4.65 MW each",
+      "Hydraulic head: 8.90 m",
+      "Commissioned: March 2019"
+    ],
+    "source": "https://kochendoerfer.de/en/2023/09/28/gries-power-plant-austria/",
+    "photo_page": "https://presse.salzburg-ag.at/news-kraftwerk-gries-sichere-stromversorgung-dank-heimischer-erzeugung?id=85343&imageid=288205&l=deutsch&menueid=17306",
+    "photo": "https://presse.salzburg-ag.at/Content/318164/f6916e52-cc85-4852-837f-a5f4d219eb16/3500/2333/.jpg",
+    "photo_credit": "© Marco Riebler / Salzburg AG",
+    "alt": "Water passing through the Gries power station on the Salzach, with the Alps behind it.",
+    "image": "assets/cases/hydro.webp"
+  },
+  "steel": {
+    "title": "Galicia tunnel, Porto Metro",
+    "location": "Porto, Portugal",
+    "partner": "Atom Steel",
+    "scope": "Atom Steel supplied tunnel steelwork for the Porto Metro project. Its September 2023 update marked the start of work on the second route of the Galicia tunnel.",
+    "facts": [
+      "Application: tunnel steel elements",
+      "Project section: second Galicia tunnel route",
+      "Partner report: 15 September 2023"
+    ],
+    "source": "https://www.atomsteel.eu/today-we-officially-start-the-second-route-of-the-galicia-tunnel-in-porto/",
+    "photo": "https://www.atomsteel.eu/wp-content/uploads/2023/09/351335603_266672249228798_128426954005158212_n.jpg",
+    "photo_credit": "Atom Steel",
+    "alt": "Steel cross-bracing spans an open excavation on the Porto Metro project.",
+    "image": "assets/cases/steel.webp"
+  }
+}

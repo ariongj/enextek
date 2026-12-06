@@ -1,0 +1,2848 @@
+{
+  "sectors": {
+    "solar": {
+      "title": {
+        "sq": "Nga çatia te parku diellor.",
+        "en": "From rooftop to solar park."
+      },
+      "question": {
+        "sq": "Cili është aplikimi?",
+        "en": "What is the application?"
+      },
+      "hero": {
+        "src": "solis/farm.webp",
+        "by": "solis",
+        "alt": {
+          "sq": "Park diellor në agim, me rreshta modulesh deri në horizont",
+          "en": "Solar park at sunrise, rows of modules to the horizon"
+        },
+        "pos": "30% 50%"
+      },
+      "apps": [
+        {
+          "id": "rooftop",
+          "label": {
+            "sq": "Çati",
+            "en": "Rooftop"
+          },
+          "sub": {
+            "sq": "Shtëpi dhe objekte të vogla",
+            "en": "Homes and small buildings"
+          },
+          "fields": [
+            "location",
+            "stage",
+            "size"
+          ]
+        },
+        {
+          "id": "commercial",
+          "label": {
+            "sq": "Komercial dhe industrial",
+            "en": "Commercial & industrial"
+          },
+          "sub": {
+            "sq": "Çatia e një objekti afarist ose prodhues",
+            "en": "The roof of a business or production building"
+          },
+          "fields": [
+            "location",
+            "stage",
+            "size"
+          ]
+        },
+        {
+          "id": "utility",
+          "label": {
+            "sq": "Park diellor",
+            "en": "Utility-scale"
+          },
+          "sub": {
+            "sq": "Impiante në tokë, në shkallë të madhe",
+            "en": "Ground-mounted plants at large scale"
+          },
+          "fields": [
+            "location",
+            "stage",
+            "size"
+          ]
+        }
+      ]
+    },
+    "hydro": {
+      "title": {
+        "sq": "Impiant i ri apo modernizim?",
+        "en": "New plant or modernization?"
+      },
+      "question": {
+        "sq": "Impiant i ri apo modernizim?",
+        "en": "New plant or modernization?"
+      },
+      "hero": {
+        "src": "kochendoerfer/hall.webp",
+        "by": "kochendoerfer",
+        "alt": {
+          "sq": "Salla e makinerive të një hidrocentrali me agregatë blu",
+          "en": "Machine hall of a hydropower plant with blue generating sets"
+        }
+      },
+      "apps": [
+        {
+          "id": "newplant",
+          "label": {
+            "sq": "Impiant i ri",
+            "en": "New plant"
+          },
+          "sub": {
+            "sq": "Nga terreni te projekti",
+            "en": "From site to project"
+          },
+          "fields": [
+            "location",
+            "stage"
+          ]
+        },
+        {
+          "id": "modernization",
+          "label": {
+            "sq": "Modernizim",
+            "en": "Modernization"
+          },
+          "sub": {
+            "sq": "Një impiant që punon tashmë",
+            "en": "A plant already in operation"
+          },
+          "fields": [
+            "location",
+            "existing",
+            "replace"
+          ]
+        }
+      ]
+    },
+    "steel": {
+      "title": {
+        "sq": "Nga vizatimi te kërkesa për ofertë.",
+        "en": "From drawing to request for quotation."
+      },
+      "question": {
+        "sq": "Cili është aplikimi?",
+        "en": "What is the application?"
+      },
+      "hero": {
+        "src": "atomsteel/hall.webp",
+        "by": "atomsteel",
+        "alt": {
+          "sq": "Sallë prodhimi me vinça urë, presë dhe prerje CNC",
+          "en": "Production hall with overhead cranes, press brake and CNC cutting"
+        },
+        "pos": "50% 40%"
+      },
+      "apps": [
+        {
+          "id": "lighting",
+          "label": {
+            "sq": "Ndriçim dhe hapësira publike",
+            "en": "Lighting and public spaces"
+          },
+          "sub": {
+            "sq": "Shtylla dhe direkë për rrugë, sheshe dhe terrene",
+            "en": "Poles and masts for roads, squares and grounds"
+          },
+          "fields": [
+            "location",
+            "quantity",
+            "drawing",
+            "lens"
+          ]
+        },
+        {
+          "id": "cablerouting",
+          "label": {
+            "sq": "Trasa kabllore",
+            "en": "Cable routing"
+          },
+          "sub": {
+            "sq": "Kanalina, shkallë dhe mbajtëse për kabllo",
+            "en": "Trays, ladders and supports for cables"
+          },
+          "fields": [
+            "location",
+            "quantity",
+            "drawing",
+            "lens"
+          ]
+        },
+        {
+          "id": "components",
+          "label": {
+            "sq": "Komponentë çeliku sipas projektit",
+            "en": "Engineered steel components"
+          },
+          "sub": {
+            "sq": "Elemente të fabrikuara sipas vizatimit",
+            "en": "Elements fabricated to drawing"
+          },
+          "fields": [
+            "location",
+            "quantity",
+            "drawing",
+            "lens"
+          ]
+        }
+      ]
+    }
+  },
+  "fields": {
+    "location": {
+      "sq": "Vendndodhja",
+      "en": "Location"
+    },
+    "stage": {
+      "sq": "Faza e projektit",
+      "en": "Project stage"
+    },
+    "size": {
+      "sq": "Madhësia e përafërt, nëse dihet",
+      "en": "Approximate size, if known"
+    },
+    "priorities": {
+      "sq": "Prioritetet",
+      "en": "Priorities"
+    },
+    "existing": {
+      "sq": "Pajisjet ekzistuese",
+      "en": "Existing equipment"
+    },
+    "replace": {
+      "sq": "Çfarë doni të zëvendësoni ose përmirësoni",
+      "en": "What you want to replace or improve"
+    },
+    "goal": {
+      "sq": "Çfarë doni të arrini",
+      "en": "What you want to achieve"
+    },
+    "quantity": {
+      "sq": "Sasia",
+      "en": "Quantity"
+    },
+    "drawing": {
+      "sq": "Referenca e vizatimit, nëse ka",
+      "en": "Drawing reference, if any"
+    },
+    "lens": {
+      "sq": "Standard apo sipas projektit",
+      "en": "Standard or project-specific"
+    }
+  },
+  "families": {
+    "modules": {
+      "sq": "Module",
+      "en": "Modules"
+    },
+    "mounting": {
+      "sq": "Montim",
+      "en": "Mounting"
+    },
+    "inverters": {
+      "sq": "Inverterë",
+      "en": "Inverters"
+    },
+    "storage": {
+      "sq": "Bateri",
+      "en": "Storage"
+    },
+    "substations": {
+      "sq": "Nënstacione",
+      "en": "Substations"
+    },
+    "turbines": {
+      "sq": "Turbina",
+      "en": "Turbines"
+    },
+    "electromechanical": {
+      "sq": "Elektromekanikë",
+      "en": "Electromechanical"
+    },
+    "refurbishment": {
+      "sq": "Rehabilitim",
+      "en": "Refurbishment"
+    },
+    "poles": {
+      "sq": "Shtylla",
+      "en": "Poles"
+    },
+    "fabrication": {
+      "sq": "Fabrikim",
+      "en": "Fabrication"
+    },
+    "trays": {
+      "sq": "Kanalina",
+      "en": "Cable trays"
+    },
+    "supports": {
+      "sq": "Mbajtëse",
+      "en": "Supports"
+    }
+  },
+  "products": [
+    {
+      "id": "longi-615",
+      "sector": "solar",
+      "fam": "modules",
+      "partner": "solarkit",
+      "featured": true,
+      "fit": "contain",
+      "name": {
+        "sq": "LONGi LR8-66HGD-615M",
+        "en": "LONGi LR8-66HGD-615M"
+      },
+      "text": {
+        "sq": "Nga katalogu i Solar Kit.",
+        "en": "From the Solar Kit catalog."
+      },
+      "img": {
+        "src": "solarkit/p-longi-615.webp",
+        "by": "solarkit",
+        "alt": {
+          "sq": "Modul fotovoltaik LONGi 615 Wp",
+          "en": "LONGi 615 Wp PV module"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Fuqia",
+            "en": "Power"
+          },
+          "v": {
+            "sq": "615 Wp",
+            "en": "615 Wp"
+          }
+        },
+        {
+          "k": {
+            "sq": "Tipi",
+            "en": "Type"
+          },
+          "v": {
+            "sq": "bifacial",
+            "en": "bifacial"
+          }
+        }
+      ]
+    },
+    {
+      "id": "longi-480",
+      "sector": "solar",
+      "fam": "modules",
+      "partner": "solarkit",
+      "fit": "contain",
+      "name": {
+        "sq": "LONGi LR7-54HVD",
+        "en": "LONGi LR7-54HVD"
+      },
+      "text": {
+        "sq": "Nga katalogu i Solar Kit.",
+        "en": "From the Solar Kit catalog."
+      },
+      "img": {
+        "src": "solarkit/p-longi-480.webp",
+        "by": "solarkit",
+        "alt": {
+          "sq": "Modul fotovoltaik LONGi 480 Wp",
+          "en": "LONGi 480 Wp PV module"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Fuqia",
+            "en": "Power"
+          },
+          "v": {
+            "sq": "480 Wp",
+            "en": "480 Wp"
+          }
+        },
+        {
+          "k": {
+            "sq": "Marka",
+            "en": "Brand"
+          },
+          "v": {
+            "sq": "LONGi",
+            "en": "LONGi"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tw-625",
+      "sector": "solar",
+      "fam": "modules",
+      "partner": "solarkit",
+      "fit": "contain",
+      "name": {
+        "sq": "Tongwei TWMNH-66HD625W",
+        "en": "Tongwei TWMNH-66HD625W"
+      },
+      "text": {
+        "sq": "Nga katalogu i Solar Kit.",
+        "en": "From the Solar Kit catalog."
+      },
+      "img": {
+        "src": "solarkit/p-tw-625.webp",
+        "by": "solarkit",
+        "alt": {
+          "sq": "Modul fotovoltaik Tongwei 625 Wp",
+          "en": "Tongwei 625 Wp PV module"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Fuqia",
+            "en": "Power"
+          },
+          "v": {
+            "sq": "625 Wp",
+            "en": "625 Wp"
+          }
+        },
+        {
+          "k": {
+            "sq": "Tipi",
+            "en": "Type"
+          },
+          "v": {
+            "sq": "bifacial",
+            "en": "bifacial"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tw-465",
+      "sector": "solar",
+      "fam": "modules",
+      "partner": "solarkit",
+      "fit": "contain",
+      "name": {
+        "sq": "Tongwei 465 Wp",
+        "en": "Tongwei 465 Wp"
+      },
+      "text": {
+        "sq": "Nga katalogu i Solar Kit.",
+        "en": "From the Solar Kit catalog."
+      },
+      "img": {
+        "src": "solarkit/p-tw-465.webp",
+        "by": "solarkit",
+        "alt": {
+          "sq": "Modul fotovoltaik Tongwei 465 Wp",
+          "en": "Tongwei 465 Wp PV module"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Fuqia",
+            "en": "Power"
+          },
+          "v": {
+            "sq": "465 Wp",
+            "en": "465 Wp"
+          }
+        },
+        {
+          "k": {
+            "sq": "Marka",
+            "en": "Brand"
+          },
+          "v": {
+            "sq": "Tongwei",
+            "en": "Tongwei"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oneness-2v",
+      "sector": "solar",
+      "fam": "mounting",
+      "partner": "oneness",
+      "featured": true,
+      "name": {
+        "sq": "Strukturë në tokë 2V / 3V",
+        "en": "2V / 3V ground structure"
+      },
+      "text": {
+        "sq": "Strukturë çeliku me dy shtylla për parqe diellore. Themelet: shtylla të ngulura, vida toke ose blloqe betoni.",
+        "en": "Double-post steel structure for solar parks. Foundations: rammed posts, ground screws or concrete blocks."
+      },
+      "img": {
+        "src": "oneness/p-2v.webp",
+        "by": "oneness",
+        "alt": {
+          "sq": "Vizualizim i strukturës 2V në tokë",
+          "en": "Render of the 2V ground structure"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Çeliku",
+            "en": "Steel"
+          },
+          "v": {
+            "sq": "S355, HDG ≥ 80 µm",
+            "en": "S355, HDG ≥ 80 µm"
+          }
+        },
+        {
+          "k": {
+            "sq": "Pjerrësia",
+            "en": "Tilt"
+          },
+          "v": {
+            "sq": "5–35°",
+            "en": "5–35°"
+          }
+        },
+        {
+          "k": {
+            "sq": "Era",
+            "en": "Wind"
+          },
+          "v": {
+            "sq": "deri 60 m/s",
+            "en": "up to 60 m/s"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oneness-minirail",
+      "sector": "solar",
+      "fam": "mounting",
+      "partner": "oneness",
+      "name": {
+        "sq": "Mini Rail MRS-30",
+        "en": "Mini Rail MRS-30"
+      },
+      "text": {
+        "sq": "Binar i shkurtër për çati trapezoidale dhe të valëzuara.",
+        "en": "Short rail for trapezoidal and corrugated roofs."
+      },
+      "img": {
+        "src": "oneness/p-minirail.webp",
+        "by": "oneness",
+        "alt": {
+          "sq": "Mini Rail i montuar në çati trapezoidale",
+          "en": "Mini Rail fixed on a trapezoidal roof"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Gjatësia",
+            "en": "Length"
+          },
+          "v": {
+            "sq": "385 mm",
+            "en": "385 mm"
+          }
+        },
+        {
+          "k": {
+            "sq": "Materiali",
+            "en": "Material"
+          },
+          "v": {
+            "sq": "Al 6005-T5",
+            "en": "Al 6005-T5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oneness-ballast",
+      "sector": "solar",
+      "fam": "mounting",
+      "partner": "oneness",
+      "name": {
+        "sq": "Sistem me balast NEO / DUO",
+        "en": "NEO / DUO ballasted system"
+      },
+      "text": {
+        "sq": "Për çati të sheshta, pa shpim të membranës.",
+        "en": "For flat roofs, without piercing the membrane."
+      },
+      "img": {
+        "src": "oneness/p-ballast.webp",
+        "by": "oneness",
+        "alt": {
+          "sq": "Vizualizim i sistemit me balast në çati të sheshtë",
+          "en": "Render of the ballasted system on a flat roof"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Çatia",
+            "en": "Roof"
+          },
+          "v": {
+            "sq": "e sheshtë",
+            "en": "flat"
+          }
+        },
+        {
+          "k": {
+            "sq": "Fiksimi",
+            "en": "Fixing"
+          },
+          "v": {
+            "sq": "balast",
+            "en": "ballast"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oneness-carport",
+      "sector": "solar",
+      "fam": "mounting",
+      "partner": "oneness",
+      "name": {
+        "sq": "Parking diellor prej çeliku",
+        "en": "Steel solar carport"
+      },
+      "text": {
+        "sq": "Strukturë çeliku e papërshkueshme nga uji për parkingje.",
+        "en": "Waterproof steel structure for car parks."
+      },
+      "img": {
+        "src": "oneness/carport.webp",
+        "by": "oneness",
+        "alt": {
+          "sq": "Parking diellor me strukturë çeliku",
+          "en": "Solar carport with a steel structure"
+        },
+        "pos": "50% 60%"
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Materiali",
+            "en": "Material"
+          },
+          "v": {
+            "sq": "çelik",
+            "en": "steel"
+          }
+        },
+        {
+          "k": {
+            "sq": "Mbulimi",
+            "en": "Cover"
+          },
+          "v": {
+            "sq": "i papërshkueshëm",
+            "en": "waterproof"
+          }
+        }
+      ]
+    },
+    {
+      "id": "solis-gu3p",
+      "sector": "solar",
+      "fam": "inverters",
+      "partner": "solis",
+      "featured": true,
+      "fit": "contain",
+      "name": {
+        "sq": "Solis S6-GU3P(275-350)K",
+        "en": "Solis S6-GU3P(275-350)K"
+      },
+      "text": {
+        "sq": "Inverter për parqe diellore.",
+        "en": "Utility-scale inverter for solar parks."
+      },
+      "img": {
+        "src": "solis/p-gu3p.webp",
+        "by": "solis",
+        "alt": {
+          "sq": "Inverter Solis për parqe diellore",
+          "en": "Solis utility-scale inverter"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "DC",
+            "en": "DC"
+          },
+          "v": {
+            "sq": "1500 V",
+            "en": "1500 V"
+          }
+        },
+        {
+          "k": {
+            "sq": "AC",
+            "en": "AC"
+          },
+          "v": {
+            "sq": "800 V",
+            "en": "800 V"
+          }
+        },
+        {
+          "k": {
+            "sq": "Efikasiteti maks.",
+            "en": "Max. efficiency"
+          },
+          "v": {
+            "sq": "deri 99 %",
+            "en": "up to 99 %"
+          }
+        }
+      ]
+    },
+    {
+      "id": "solis-gc3p",
+      "sector": "solar",
+      "fam": "inverters",
+      "partner": "solis",
+      "fit": "contain",
+      "name": {
+        "sq": "Solis S6-GC3P(150-200)K",
+        "en": "Solis S6-GC3P(150-200)K"
+      },
+      "text": {
+        "sq": "Inverter trefazor për çati komerciale dhe industriale.",
+        "en": "Three-phase inverter for commercial and industrial rooftops."
+      },
+      "img": {
+        "src": "solis/p-gc3p.webp",
+        "by": "solis",
+        "alt": {
+          "sq": "Inverter Solis për objekte komerciale",
+          "en": "Solis commercial inverter"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Fuqia",
+            "en": "Power"
+          },
+          "v": {
+            "sq": "150–200 kW",
+            "en": "150–200 kW"
+          }
+        },
+        {
+          "k": {
+            "sq": "MPPT",
+            "en": "MPPT"
+          },
+          "v": {
+            "sq": "deri 48 A",
+            "en": "up to 48 A"
+          }
+        }
+      ]
+    },
+    {
+      "id": "solis-gr3p",
+      "sector": "solar",
+      "fam": "inverters",
+      "partner": "solis",
+      "fit": "contain",
+      "name": {
+        "sq": "Solis S6-GR3P(3-10)K",
+        "en": "Solis S6-GR3P(3-10)K"
+      },
+      "text": {
+        "sq": "Inverter trefazor për shtëpi.",
+        "en": "Three-phase inverter for homes."
+      },
+      "img": {
+        "src": "solis/p-gr3p.webp",
+        "by": "solis",
+        "alt": {
+          "sq": "Inverter Solis për shtëpi",
+          "en": "Solis residential inverter"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Fuqia",
+            "en": "Power"
+          },
+          "v": {
+            "sq": "3–10 kW",
+            "en": "3–10 kW"
+          }
+        },
+        {
+          "k": {
+            "sq": "Fazat",
+            "en": "Phases"
+          },
+          "v": {
+            "sq": "3",
+            "en": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "huawei-100ktl",
+      "sector": "solar",
+      "fam": "inverters",
+      "partner": "solarkit",
+      "fit": "contain",
+      "name": {
+        "sq": "Huawei SUN2000-100KTL-M2",
+        "en": "Huawei SUN2000-100KTL-M2"
+      },
+      "text": {
+        "sq": "Nga katalogu i Solar Kit.",
+        "en": "From the Solar Kit catalog."
+      },
+      "img": {
+        "src": "solarkit/p-huawei-100ktl.webp",
+        "by": "solarkit",
+        "alt": {
+          "sq": "Inverter Huawei 100 kW",
+          "en": "Huawei 100 kW inverter"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Fuqia",
+            "en": "Power"
+          },
+          "v": {
+            "sq": "100 kW",
+            "en": "100 kW"
+          }
+        },
+        {
+          "k": {
+            "sq": "Fazat",
+            "en": "Phases"
+          },
+          "v": {
+            "sq": "3",
+            "en": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "solis-eh3p",
+      "sector": "solar",
+      "fam": "storage",
+      "partner": "solis",
+      "featured": true,
+      "fit": "contain",
+      "name": {
+        "sq": "Solis S6-EH3P(75-125)K",
+        "en": "Solis S6-EH3P(75-125)K"
+      },
+      "text": {
+        "sq": "Inverter hibrid i tensionit të lartë për objekte komerciale dhe industriale.",
+        "en": "High-voltage hybrid inverter for commercial and industrial sites."
+      },
+      "img": {
+        "src": "solis/p-eh3p.webp",
+        "by": "solis",
+        "alt": {
+          "sq": "Inverter hibrid Solis 75–125 kW",
+          "en": "Solis 75–125 kW hybrid inverter"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Fuqia",
+            "en": "Power"
+          },
+          "v": {
+            "sq": "75–125 kW",
+            "en": "75–125 kW"
+          }
+        },
+        {
+          "k": {
+            "sq": "Bateria",
+            "en": "Battery"
+          },
+          "v": {
+            "sq": "tension i lartë",
+            "en": "high voltage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "solis-eh1p",
+      "sector": "solar",
+      "fam": "storage",
+      "partner": "solis",
+      "fit": "contain",
+      "name": {
+        "sq": "Solis S6-EH1P(3-10)K-L-PLUS",
+        "en": "Solis S6-EH1P(3-10)K-L-PLUS"
+      },
+      "text": {
+        "sq": "Inverter hibrid i tensionit të ulët për shtëpi.",
+        "en": "Low-voltage hybrid inverter for homes."
+      },
+      "img": {
+        "src": "solis/p-eh1p.webp",
+        "by": "solis",
+        "alt": {
+          "sq": "Inverter hibrid Solis për shtëpi",
+          "en": "Solis residential hybrid inverter"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Fuqia",
+            "en": "Power"
+          },
+          "v": {
+            "sq": "3–10 kW",
+            "en": "3–10 kW"
+          }
+        },
+        {
+          "k": {
+            "sq": "MPPT",
+            "en": "MPPT"
+          },
+          "v": {
+            "sq": "2, deri 21 A",
+            "en": "2, up to 21 A"
+          }
+        }
+      ]
+    },
+    {
+      "id": "catl-enerone",
+      "sector": "solar",
+      "fam": "storage",
+      "partner": "solarkit",
+      "fit": "contain",
+      "name": {
+        "sq": "CATL EnerOne+",
+        "en": "CATL EnerOne+"
+      },
+      "text": {
+        "sq": "Nga katalogu i Solar Kit.",
+        "en": "From the Solar Kit catalog."
+      },
+      "img": {
+        "src": "solarkit/p-catl.webp",
+        "by": "solarkit",
+        "alt": {
+          "sq": "Kabinet baterie CATL EnerOne+",
+          "en": "CATL EnerOne+ battery cabinet"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Kapaciteti",
+            "en": "Capacity"
+          },
+          "v": {
+            "sq": "254,6 kWh",
+            "en": "254.6 kWh"
+          }
+        },
+        {
+          "k": {
+            "sq": "Tipi",
+            "en": "Type"
+          },
+          "v": {
+            "sq": "kabinet baterie",
+            "en": "battery cabinet"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deye-bos",
+      "sector": "solar",
+      "fam": "storage",
+      "partner": "solarkit",
+      "fit": "contain",
+      "name": {
+        "sq": "Deye BOS-A",
+        "en": "Deye BOS-A"
+      },
+      "text": {
+        "sq": "Nga katalogu i Solar Kit.",
+        "en": "From the Solar Kit catalog."
+      },
+      "img": {
+        "src": "solarkit/p-deye-bos.webp",
+        "by": "solarkit",
+        "alt": {
+          "sq": "Bateri Deye BOS-A",
+          "en": "Deye BOS-A battery"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Kapaciteti",
+            "en": "Capacity"
+          },
+          "v": {
+            "sq": "7,68 kWh",
+            "en": "7.68 kWh"
+          }
+        },
+        {
+          "k": {
+            "sq": "Tensioni",
+            "en": "Voltage"
+          },
+          "v": {
+            "sq": "i lartë",
+            "en": "high"
+          }
+        }
+      ]
+    },
+    {
+      "id": "neopet-station",
+      "sector": "solar",
+      "fam": "substations",
+      "partner": "neopet",
+      "featured": true,
+      "name": {
+        "sq": "Stacion transformator në kontejner",
+        "en": "Containerised transformer station"
+      },
+      "text": {
+        "sq": "Transformator ngritës, komutim MV dhe panel LV në një njësi, për parqe diellore dhe eolike.",
+        "en": "Step-up transformer, MV switchgear and LV panel in one unit, for solar and wind parks."
+      },
+      "img": {
+        "src": "neopet/p-station.webp",
+        "by": "neopet",
+        "alt": {
+          "sq": "Vizualizim i stacionit transformator në kontejner mes moduleve",
+          "en": "Render of the containerised transformer station among modules"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Kontejneri",
+            "en": "Container"
+          },
+          "v": {
+            "sq": "10'HC / 20'HC",
+            "en": "10'HC / 20'HC"
+          }
+        },
+        {
+          "k": {
+            "sq": "Përmbajtja",
+            "en": "Contents"
+          },
+          "v": {
+            "sq": "trafo + MV + LV",
+            "en": "transformer + MV + LV"
+          }
+        }
+      ]
+    },
+    {
+      "id": "neopet-mvsw",
+      "sector": "solar",
+      "fam": "substations",
+      "partner": "neopet",
+      "name": {
+        "sq": "Kontejner komutimi MV",
+        "en": "MV switchgear container"
+      },
+      "text": {
+        "sq": "Komutim i tensionit të mesëm në kontejner, modelet MSWG36C5 dhe MTSM-C36-2500.",
+        "en": "Medium-voltage switchgear in a container, models MSWG36C5 and MTSM-C36-2500."
+      },
+      "img": {
+        "src": "neopet/switchgear-container.webp",
+        "by": "neopet",
+        "alt": {
+          "sq": "Brendësia e një kontejneri komutimi MV",
+          "en": "Inside an MV switchgear container"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Mbrojtja",
+            "en": "Protection"
+          },
+          "v": {
+            "sq": "IP54",
+            "en": "IP54"
+          }
+        },
+        {
+          "k": {
+            "sq": "Modelet",
+            "en": "Models"
+          },
+          "v": {
+            "sq": "MSWG36C5 · MTSM-C36-2500",
+            "en": "MSWG36C5 · MTSM-C36-2500"
+          }
+        }
+      ]
+    },
+    {
+      "id": "neopet-substation",
+      "sector": "solar",
+      "fam": "substations",
+      "partner": "neopet",
+      "name": {
+        "sq": "Nënstacion modular MV/HV",
+        "en": "Modular MV/HV substation"
+      },
+      "text": {
+        "sq": "Nënstacion modular për lidhje në tension të lartë.",
+        "en": "Modular substation for a high-voltage connection."
+      },
+      "img": {
+        "src": "neopet/p-substation.webp",
+        "by": "neopet",
+        "alt": {
+          "sq": "Vizualizim i nënstacionit modular",
+          "en": "Render of the modular substation"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Fuqia",
+            "en": "Rating"
+          },
+          "v": {
+            "sq": "40 (50) MVA",
+            "en": "40 (50) MVA"
+          }
+        },
+        {
+          "k": {
+            "sq": "Tensioni",
+            "en": "Voltage"
+          },
+          "v": {
+            "sq": "145 kV",
+            "en": "145 kV"
+          }
+        }
+      ]
+    },
+    {
+      "id": "energinex-genset",
+      "sector": "solar",
+      "fam": "substations",
+      "partner": "energinex",
+      "name": {
+        "sq": "Gjeneratorë të serisë EB",
+        "en": "EB series generator sets"
+      },
+      "text": {
+        "sq": "Energji rezervë për objekte dhe impiante, me kabinë zëizoluese.",
+        "en": "Backup power for buildings and plants, with a sound-attenuated canopy."
+      },
+      "img": {
+        "src": "energinex/ref-telecom.webp",
+        "by": "energinex",
+        "alt": {
+          "sq": "Gjenerator me kabinë pranë një ndërtese",
+          "en": "Canopied generator set beside a building"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Referencat",
+            "en": "References"
+          },
+          "v": {
+            "sq": "275 dhe 1100 kVA",
+            "en": "275 and 1100 kVA"
+          }
+        },
+        {
+          "k": {
+            "sq": "Kabina",
+            "en": "Canopy"
+          },
+          "v": {
+            "sq": "zëizoluese",
+            "en": "sound-attenuated"
+          }
+        }
+      ]
+    },
+    {
+      "id": "koch-francis",
+      "sector": "hydro",
+      "fam": "turbines",
+      "partner": "kochendoerfer",
+      "featured": true,
+      "name": {
+        "sq": "Turbina Francis",
+        "en": "Francis turbines"
+      },
+      "text": {
+        "sq": "Për rënie të mesme, me bosht horizontal ose vertikal.",
+        "en": "For medium heads, with a horizontal or vertical shaft."
+      },
+      "img": {
+        "src": "kochendoerfer/francis-turbinen-1.webp",
+        "by": "kochendoerfer",
+        "alt": {
+          "sq": "Turbinë Francis me gjenerator në sallën e makinerive",
+          "en": "Francis turbine with its generator in the machine hall"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Fuqia",
+            "en": "Rating"
+          },
+          "v": {
+            "sq": "deri 50 MW",
+            "en": "up to 50 MW"
+          }
+        },
+        {
+          "k": {
+            "sq": "Efikasiteti maks.",
+            "en": "Peak efficiency"
+          },
+          "v": {
+            "sq": "> 94 %",
+            "en": "> 94 %"
+          }
+        }
+      ]
+    },
+    {
+      "id": "koch-kaplan",
+      "sector": "hydro",
+      "fam": "turbines",
+      "partner": "kochendoerfer",
+      "featured": true,
+      "name": {
+        "sq": "Turbina Kaplan",
+        "en": "Kaplan turbines"
+      },
+      "text": {
+        "sq": "Për rënie të ulëta dhe prurje të mëdha, edhe si turbinë tubulare.",
+        "en": "For low heads and large flows, also as a tubular turbine."
+      },
+      "img": {
+        "src": "kochendoerfer/kaplan-rohrturbine.webp",
+        "by": "kochendoerfer",
+        "alt": {
+          "sq": "Turbinë Kaplan tubulare me rotor të dukshëm",
+          "en": "Tubular Kaplan turbine with the runner visible"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Fuqia",
+            "en": "Rating"
+          },
+          "v": {
+            "sq": "deri 50 MW",
+            "en": "up to 50 MW"
+          }
+        },
+        {
+          "k": {
+            "sq": "Efikasiteti maks.",
+            "en": "Peak efficiency"
+          },
+          "v": {
+            "sq": "deri 95 %",
+            "en": "up to 95 %"
+          }
+        }
+      ]
+    },
+    {
+      "id": "koch-pelton",
+      "sector": "hydro",
+      "fam": "turbines",
+      "partner": "kochendoerfer",
+      "featured": true,
+      "name": {
+        "sq": "Turbina Pelton",
+        "en": "Pelton turbines"
+      },
+      "text": {
+        "sq": "Për rënie të larta, me një ose më shumë grykëza.",
+        "en": "For high heads, with one or several nozzles."
+      },
+      "img": {
+        "src": "kochendoerfer/g17.webp",
+        "by": "kochendoerfer",
+        "alt": {
+          "sq": "Rotor turbine Pelton",
+          "en": "Pelton turbine runner"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Fuqia",
+            "en": "Rating"
+          },
+          "v": {
+            "sq": "deri 50 MW",
+            "en": "up to 50 MW"
+          }
+        },
+        {
+          "k": {
+            "sq": "Rënia",
+            "en": "Head"
+          },
+          "v": {
+            "sq": "e lartë",
+            "en": "high"
+          }
+        }
+      ]
+    },
+    {
+      "id": "koch-governor",
+      "sector": "hydro",
+      "fam": "electromechanical",
+      "partner": "kochendoerfer",
+      "featured": true,
+      "name": {
+        "sq": "Rregullatorë turbinash",
+        "en": "Turbine governors"
+      },
+      "text": {
+        "sq": "Rregullatorë turbinash, në punë në qindra impiante.",
+        "en": "Turbine governors, at work in hundreds of plants."
+      },
+      "img": {
+        "src": "kochendoerfer/hall.webp",
+        "by": "kochendoerfer",
+        "alt": {
+          "sq": "Salla e makinerive me agregatë dhe rregullatorë",
+          "en": "Machine hall with generating sets and governors"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Në punë",
+            "en": "At work in"
+          },
+          "v": {
+            "sq": "qindra impiante",
+            "en": "hundreds of plants"
+          }
+        },
+        {
+          "k": {
+            "sq": "Referencë",
+            "en": "Reference"
+          },
+          "v": {
+            "sq": "Mapragg, 3 agregatë",
+            "en": "Mapragg, 3 sets"
+          }
+        }
+      ]
+    },
+    {
+      "id": "koch-steel",
+      "sector": "hydro",
+      "fam": "electromechanical",
+      "partner": "kochendoerfer",
+      "name": {
+        "sq": "Konstruksione hidromekanike",
+        "en": "Hydraulic steel structures"
+      },
+      "text": {
+        "sq": "Porta, pastrues grilash dhe tubacione nën presion.",
+        "en": "Gates, trash-rack cleaners and penstocks."
+      },
+      "img": {
+        "src": "kochendoerfer/gate.webp",
+        "by": "kochendoerfer",
+        "alt": {
+          "sq": "Portë çeliku në një vepër marrjeje",
+          "en": "Steel gate at an intake structure"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Pajisjet",
+            "en": "Items"
+          },
+          "v": {
+            "sq": "porta, grila, tubacione",
+            "en": "gates, racks, penstocks"
+          }
+        },
+        {
+          "k": {
+            "sq": "Prodhimi",
+            "en": "Made in"
+          },
+          "v": {
+            "sq": "Gjermani dhe Turqi",
+            "en": "Germany and Türkiye"
+          }
+        }
+      ]
+    },
+    {
+      "id": "koch-generator",
+      "sector": "hydro",
+      "fam": "electromechanical",
+      "partner": "kochendoerfer",
+      "name": {
+        "sq": "Agregatë të montuar",
+        "en": "Installed generating sets"
+      },
+      "text": {
+        "sq": "Turbinë Kochendörfer me gjeneratorin e saj, në sallën e makinerive.",
+        "en": "A Kochendörfer turbine with its generator, in the machine hall."
+      },
+      "img": {
+        "src": "kochendoerfer/g08.webp",
+        "by": "kochendoerfer",
+        "alt": {
+          "sq": "Gjenerator i kuq mbi një turbinë në sallën e makinerive",
+          "en": "Red generator on top of a turbine in the machine hall"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Turbina",
+            "en": "Turbine"
+          },
+          "v": {
+            "sq": "Kochendörfer",
+            "en": "Kochendörfer"
+          }
+        },
+        {
+          "k": {
+            "sq": "Në foto",
+            "en": "Shown"
+          },
+          "v": {
+            "sq": "agregat vertikal",
+            "en": "vertical set"
+          }
+        }
+      ]
+    },
+    {
+      "id": "koch-refurb",
+      "sector": "hydro",
+      "fam": "refurbishment",
+      "partner": "kochendoerfer",
+      "featured": true,
+      "name": {
+        "sq": "Rehabilitim turbinash",
+        "en": "Turbine refurbishment"
+      },
+      "text": {
+        "sq": "Rehabilitim i të gjitha llojeve të turbinave.",
+        "en": "Refurbishment of all turbine types."
+      },
+      "img": {
+        "src": "kochendoerfer/casing.webp",
+        "by": "kochendoerfer",
+        "alt": {
+          "sq": "Teknik pranë spirales së një turbine Francis",
+          "en": "Technician at the spiral casing of a Francis turbine"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Rotori",
+            "en": "Runner"
+          },
+          "v": {
+            "sq": "Ø deri 5 m",
+            "en": "Ø up to 5 m"
+          }
+        },
+        {
+          "k": {
+            "sq": "Llojet",
+            "en": "Types"
+          },
+          "v": {
+            "sq": "të gjitha",
+            "en": "all"
+          }
+        }
+      ]
+    },
+    {
+      "id": "koch-runner",
+      "sector": "hydro",
+      "fam": "refurbishment",
+      "partner": "kochendoerfer",
+      "name": {
+        "sq": "Rotorë të rinj",
+        "en": "New runners"
+      },
+      "text": {
+        "sq": "Rotor i ri për një turbinë ekzistuese.",
+        "en": "A new runner for an existing turbine."
+      },
+      "img": {
+        "src": "kochendoerfer/g03.webp",
+        "by": "kochendoerfer",
+        "alt": {
+          "sq": "Rotor turbine Francis në punishte",
+          "en": "Francis turbine runner in the workshop"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Shembull",
+            "en": "Example"
+          },
+          "v": {
+            "sq": "Almus HEPP, Turqi",
+            "en": "Almus HEPP, Türkiye"
+          }
+        },
+        {
+          "k": {
+            "sq": "Në punë",
+            "en": "Commissioned"
+          },
+          "v": {
+            "sq": "mars 2022",
+            "en": "March 2022"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atom-octagonal",
+      "sector": "steel",
+      "fam": "poles",
+      "partner": "atomsteel",
+      "featured": true,
+      "name": {
+        "sq": "Shtylla tetëkëndëshe",
+        "en": "Octagonal poles"
+      },
+      "text": {
+        "sq": "Linja ATOM POLES për ndriçim rrugor dhe hapësira publike.",
+        "en": "The ATOM POLES line for street lighting and public spaces."
+      },
+      "img": {
+        "src": "atomsteel/octagonal.webp",
+        "by": "atomsteel",
+        "alt": {
+          "sq": "Trupa shtyllash tetëkëndëshe në sallën e prodhimit",
+          "en": "Octagonal pole shafts in the production hall"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Lartësia",
+            "en": "Height"
+          },
+          "v": {
+            "sq": "6–14 m",
+            "en": "6–14 m"
+          }
+        },
+        {
+          "k": {
+            "sq": "Me kërkesë",
+            "en": "On request"
+          },
+          "v": {
+            "sq": "15–18 m",
+            "en": "15–18 m"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atom-conical",
+      "sector": "steel",
+      "fam": "poles",
+      "partner": "atomsteel",
+      "name": {
+        "sq": "Shtylla konike rrethore",
+        "en": "Round conical poles"
+      },
+      "text": {
+        "sq": "Shtylla konike në prodhim serik.",
+        "en": "Conical poles in series production."
+      },
+      "img": {
+        "src": "atomsteel/conical.webp",
+        "by": "atomsteel",
+        "alt": {
+          "sq": "Shtylla konike në prodhim serik",
+          "en": "Conical poles in series production"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Lartësia",
+            "en": "Height"
+          },
+          "v": {
+            "sq": "3–12 m",
+            "en": "3–12 m"
+          }
+        },
+        {
+          "k": {
+            "sq": "Forma",
+            "en": "Shape"
+          },
+          "v": {
+            "sq": "konike rrethore",
+            "en": "round conical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atom-highmast",
+      "sector": "steel",
+      "fam": "poles",
+      "partner": "atomsteel",
+      "name": {
+        "sq": "Direkë të lartë",
+        "en": "High masts"
+      },
+      "text": {
+        "sq": "Direkë me bashkim me futje, të projektuar sipas projektit.",
+        "en": "Slip-jointed masts engineered per project."
+      },
+      "img": {
+        "src": "atomsteel/crane.webp",
+        "by": "atomsteel",
+        "alt": {
+          "sq": "Seksion direku i ngritur me vinç",
+          "en": "Mast section lifted by crane"
+        },
+        "pos": "50% 35%"
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Bashkimi",
+            "en": "Joint"
+          },
+          "v": {
+            "sq": "me futje",
+            "en": "slip joint"
+          }
+        },
+        {
+          "k": {
+            "sq": "Projektimi",
+            "en": "Design"
+          },
+          "v": {
+            "sq": "sipas projektit",
+            "en": "per project"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atom-structural",
+      "sector": "steel",
+      "fam": "fabrication",
+      "partner": "atomsteel",
+      "featured": true,
+      "name": {
+        "sq": "Konstruksione çeliku",
+        "en": "Structural steel"
+      },
+      "text": {
+        "sq": "Elemente dhe konstruksione çeliku të prodhuara sipas vizatimit.",
+        "en": "Steel elements and structures made to drawing."
+      },
+      "img": {
+        "src": "atomsteel/hall.webp",
+        "by": "atomsteel",
+        "alt": {
+          "sq": "Sallë prodhimi me vinça urë, presë dhe prerje CNC",
+          "en": "Production hall with overhead cranes, press brake and CNC cutting"
+        },
+        "pos": "50% 45%"
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Ekzekutimi",
+            "en": "Execution"
+          },
+          "v": {
+            "sq": "EN 1090-2 EXC3",
+            "en": "EN 1090-2 EXC3"
+          }
+        },
+        {
+          "k": {
+            "sq": "Saldimi",
+            "en": "Welding"
+          },
+          "v": {
+            "sq": "EN ISO 3834-2",
+            "en": "EN ISO 3834-2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atom-penstock",
+      "sector": "steel",
+      "fam": "fabrication",
+      "partner": "atomsteel",
+      "name": {
+        "sq": "Tubacione nën presion",
+        "en": "Penstocks"
+      },
+      "text": {
+        "sq": "Tuba çeliku me diametër të madh për hidrocentrale.",
+        "en": "Large-diameter steel pipes for hydropower plants."
+      },
+      "img": {
+        "src": "atomsteel/penstock.webp",
+        "by": "atomsteel",
+        "alt": {
+          "sq": "Seksione tubacioni çeliku në sallën e prodhimit",
+          "en": "Steel penstock sections in the production hall"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Përdorimi",
+            "en": "Use"
+          },
+          "v": {
+            "sq": "hidrocentrale",
+            "en": "hydropower"
+          }
+        },
+        {
+          "k": {
+            "sq": "Kontrolli",
+            "en": "Inspection"
+          },
+          "v": {
+            "sq": "me rreze X",
+            "en": "X-ray"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atom-tunnel",
+      "sector": "steel",
+      "fam": "fabrication",
+      "partner": "atomsteel",
+      "name": {
+        "sq": "Mbështetëse për tunele",
+        "en": "Tunnel construction supports"
+      },
+      "text": {
+        "sq": "Konstruksione çeliku për ndërtimin e tuneleve.",
+        "en": "Steel structures for tunnel construction."
+      },
+      "img": {
+        "src": "atomsteel/tunnel.webp",
+        "by": "atomsteel",
+        "alt": {
+          "sq": "Konstruksion çeliku për ndërtim tuneli",
+          "en": "Steel structure for tunnel construction"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Përdorimi",
+            "en": "Use"
+          },
+          "v": {
+            "sq": "tunele",
+            "en": "tunnels"
+          }
+        },
+        {
+          "k": {
+            "sq": "Prodhimi",
+            "en": "Made"
+          },
+          "v": {
+            "sq": "sipas vizatimit",
+            "en": "to drawing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eurotray-trays",
+      "sector": "steel",
+      "fam": "trays",
+      "partner": "cemesan",
+      "featured": true,
+      "name": {
+        "sq": "Kanalina kabllore Eurotray",
+        "en": "Eurotray cable trays"
+      },
+      "text": {
+        "sq": "Kanalina kabllore për objekte dhe impiante.",
+        "en": "Cable trays for buildings and plants."
+      },
+      "img": {
+        "src": "cemesan/p-cable-trays.webp",
+        "by": "cemesan",
+        "alt": {
+          "sq": "Kanalina kabllore çeliku",
+          "en": "Steel cable trays"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Prodhuesi",
+            "en": "Maker"
+          },
+          "v": {
+            "sq": "Eurotray",
+            "en": "Eurotray"
+          }
+        },
+        {
+          "k": {
+            "sq": "Grupi",
+            "en": "Group"
+          },
+          "v": {
+            "sq": "Çemesan",
+            "en": "Çemesan"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eurotray-ladders",
+      "sector": "steel",
+      "fam": "trays",
+      "partner": "cemesan",
+      "name": {
+        "sq": "Shkallë kabllore",
+        "en": "Cable ladders"
+      },
+      "text": {
+        "sq": "Për trasa të gjata dhe kabllo të rënda.",
+        "en": "For long routes and heavy cables."
+      },
+      "img": {
+        "src": "cemesan/p-cable-ladders.webp",
+        "by": "cemesan",
+        "alt": {
+          "sq": "Shkallë kabllore çeliku",
+          "en": "Steel cable ladders"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Prodhuesi",
+            "en": "Maker"
+          },
+          "v": {
+            "sq": "Eurotray",
+            "en": "Eurotray"
+          }
+        },
+        {
+          "k": {
+            "sq": "Përdorimi",
+            "en": "Use"
+          },
+          "v": {
+            "sq": "trasa kryesore",
+            "en": "main routes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eurotray-mesh",
+      "sector": "steel",
+      "fam": "trays",
+      "partner": "cemesan",
+      "name": {
+        "sq": "Kanalina rrjetë",
+        "en": "Wire-mesh trays"
+      },
+      "text": {
+        "sq": "Kanalina të lehta prej teli për kabllo të dhënash dhe energjie.",
+        "en": "Light wire trays for data and power cables."
+      },
+      "img": {
+        "src": "cemesan/p-wire-mesh-trays.webp",
+        "by": "cemesan",
+        "alt": {
+          "sq": "Kanalina rrjetë prej teli",
+          "en": "Wire-mesh cable trays"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Prodhuesi",
+            "en": "Maker"
+          },
+          "v": {
+            "sq": "Eurotray",
+            "en": "Eurotray"
+          }
+        },
+        {
+          "k": {
+            "sq": "Përdorimi",
+            "en": "Use"
+          },
+          "v": {
+            "sq": "të dhëna dhe energji",
+            "en": "data and power"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eurotray-conduits",
+      "sector": "steel",
+      "fam": "trays",
+      "partner": "cemesan",
+      "name": {
+        "sq": "Tuba dhe tokëzim",
+        "en": "Conduits and earthing"
+      },
+      "text": {
+        "sq": "Tuba mbrojtës për kabllo dhe elemente tokëzimi.",
+        "en": "Protective conduits for cables and earthing parts."
+      },
+      "img": {
+        "src": "cemesan/p-conduits.webp",
+        "by": "cemesan",
+        "alt": {
+          "sq": "Tuba çeliku për kabllo",
+          "en": "Steel cable conduits"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Prodhuesi",
+            "en": "Maker"
+          },
+          "v": {
+            "sq": "Eurotray",
+            "en": "Eurotray"
+          }
+        },
+        {
+          "k": {
+            "sq": "Gama",
+            "en": "Range"
+          },
+          "v": {
+            "sq": "tuba, tokëzim",
+            "en": "conduits, earthing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eurotray-supports",
+      "sector": "steel",
+      "fam": "supports",
+      "partner": "cemesan",
+      "featured": true,
+      "name": {
+        "sq": "Mbajtëse mekanike",
+        "en": "Mechanical supports"
+      },
+      "text": {
+        "sq": "Konsola, profile dhe elemente varëse për trasa dhe pajisje.",
+        "en": "Brackets, channels and hangers for routes and equipment."
+      },
+      "img": {
+        "src": "cemesan/p-mechanical-supports.webp",
+        "by": "cemesan",
+        "alt": {
+          "sq": "Mbajtëse dhe profile çeliku",
+          "en": "Steel supports and channels"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Prodhuesi",
+            "en": "Maker"
+          },
+          "v": {
+            "sq": "Eurotray",
+            "en": "Eurotray"
+          }
+        },
+        {
+          "k": {
+            "sq": "Përdorimi",
+            "en": "Use"
+          },
+          "v": {
+            "sq": "trasa, tuba, pajisje",
+            "en": "routes, pipes, equipment"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eurotray-seismic",
+      "sector": "steel",
+      "fam": "supports",
+      "partner": "cemesan",
+      "name": {
+        "sq": "Përforcim sizmik",
+        "en": "Seismic bracing"
+      },
+      "text": {
+        "sq": "Elemente që i mbajnë trasat në vend gjatë lëkundjeve.",
+        "en": "Parts that hold the routes in place during an earthquake."
+      },
+      "img": {
+        "src": "cemesan/p-seismic-bracing.webp",
+        "by": "cemesan",
+        "alt": {
+          "sq": "Elemente përforcimi sizmik",
+          "en": "Seismic bracing parts"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Prodhuesi",
+            "en": "Maker"
+          },
+          "v": {
+            "sq": "Eurotray",
+            "en": "Eurotray"
+          }
+        },
+        {
+          "k": {
+            "sq": "Përdorimi",
+            "en": "Use"
+          },
+          "v": {
+            "sq": "zona sizmike",
+            "en": "seismic zones"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eurotray-solar",
+      "sector": "steel",
+      "fam": "supports",
+      "partner": "cemesan",
+      "name": {
+        "sq": "Struktura për montim diellor",
+        "en": "Solar mounting structures"
+      },
+      "text": {
+        "sq": "Profile çeliku për struktura fotovoltaike.",
+        "en": "Steel profiles for PV structures."
+      },
+      "img": {
+        "src": "cemesan/p-solar-mounting.webp",
+        "by": "cemesan",
+        "alt": {
+          "sq": "Profile çeliku për montim diellor",
+          "en": "Steel profiles for solar mounting"
+        }
+      },
+      "specs": [
+        {
+          "k": {
+            "sq": "Prodhuesi",
+            "en": "Maker"
+          },
+          "v": {
+            "sq": "Eurotray",
+            "en": "Eurotray"
+          }
+        },
+        {
+          "k": {
+            "sq": "Profilet",
+            "en": "Profiles"
+          },
+          "v": {
+            "sq": "Çemesan",
+            "en": "Çemesan"
+          }
+        }
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "id": "oneness-kosovo",
+      "partner": "oneness",
+      "sector": "solar",
+      "featured": true,
+      "title": {
+        "sq": "Çati punishteje në Kosovë, me binarë U-Type",
+        "en": "Workshop roof in Kosovo on U-Type rails"
+      },
+      "place": {
+        "sq": "Kosovë",
+        "en": "Kosovo"
+      },
+      "country": {
+        "sq": "Kosovë",
+        "en": "Kosovo"
+      },
+      "img": {
+        "src": "oneness/ref-kosovo.webp",
+        "by": "oneness",
+        "alt": {
+          "sq": "Çati punishteje me module fotovoltaike, pamje nga ajri",
+          "en": "Workshop roof with PV modules, aerial view"
+        }
+      },
+      "text": {
+        "sq": "Module mbi çatinë e betonit të një punishteje, të montuara me binarin U-Type Rail UTR-30 prej alumini.",
+        "en": "Modules on the concrete roof of a workshop, mounted on the aluminium U-Type Rail UTR-30."
+      },
+      "facts": [
+        {
+          "k": {
+            "sq": "Sistemi",
+            "en": "System"
+          },
+          "v": {
+            "sq": "U-Type Rail UTR-30",
+            "en": "U-Type Rail UTR-30"
+          }
+        },
+        {
+          "k": {
+            "sq": "Materiali",
+            "en": "Material"
+          },
+          "v": {
+            "sq": "Al 6005-T5",
+            "en": "Al 6005-T5"
+          }
+        },
+        {
+          "k": {
+            "sq": "Çatia",
+            "en": "Roof"
+          },
+          "v": {
+            "sq": "beton",
+            "en": "concrete"
+          }
+        }
+      ],
+      "products": [],
+      "host": "onenesspvsystems.com"
+    },
+    {
+      "id": "energinex-kosovo-mall",
+      "partner": "energinex",
+      "sector": "solar",
+      "featured": true,
+      "title": {
+        "sq": "Gjenerator 1100 kVA për një qendër tregtare në Kosovë",
+        "en": "1100 kVA generator set for a shopping mall in Kosovo"
+      },
+      "place": {
+        "sq": "Kosovë",
+        "en": "Kosovo"
+      },
+      "country": {
+        "sq": "Kosovë",
+        "en": "Kosovo"
+      },
+      "img": {
+        "src": "energinex/ref-mall.webp",
+        "by": "energinex",
+        "alt": {
+          "sq": "Gjenerator me kabinë zëizoluese i vendosur në çati",
+          "en": "Generator set with a sound-attenuated canopy installed on a roof"
+        },
+        "pos": "50% 45%"
+      },
+      "text": {
+        "sq": "Gjeneratori EB1100S, 1100 kVA në gatishmëri dhe 1000 kVA në punë të vazhdueshme, me kabinë super të heshtur. U dorëzua për katër javë.",
+        "en": "The EB1100S generator set, 1100 kVA standby and 1000 kVA prime, with a super-silent canopy. It was delivered in four weeks."
+      },
+      "facts": [
+        {
+          "k": {
+            "sq": "Modeli",
+            "en": "Model"
+          },
+          "v": {
+            "sq": "EB1100S",
+            "en": "EB1100S"
+          }
+        },
+        {
+          "k": {
+            "sq": "Fuqia",
+            "en": "Rating"
+          },
+          "v": {
+            "sq": "1100 / 1000 kVA",
+            "en": "1100 / 1000 kVA"
+          }
+        },
+        {
+          "k": {
+            "sq": "Dorëzimi",
+            "en": "Delivery"
+          },
+          "v": {
+            "sq": "4 javë",
+            "en": "4 weeks"
+          }
+        }
+      ],
+      "products": [
+        "energinex-genset"
+      ],
+      "host": "energinex.com"
+    },
+    {
+      "id": "kochendoerfer-gries",
+      "partner": "kochendoerfer",
+      "sector": "hydro",
+      "featured": true,
+      "title": {
+        "sq": "Hidrocentrali Gries, Austri",
+        "en": "Gries power plant, Austria"
+      },
+      "place": {
+        "sq": "Gries, Austri",
+        "en": "Gries, Austria"
+      },
+      "country": {
+        "sq": "Austri",
+        "en": "Austria"
+      },
+      "year": "2019",
+      "img": {
+        "src": "kochendoerfer/r-gries.webp",
+        "by": "kochendoerfer",
+        "alt": {
+          "sq": "Centrali Gries mbi Salzach, me Alpet në sfond.",
+          "en": "The Gries plant on the Salzach with the Alps behind it."
+        },
+        "credit": "© Marco Riebler / Salzburg AG"
+      },
+      "text": {
+        "sq": "Dy turbina Kaplan vertikale për Verbund dhe Salzburg AG, në punë që nga marsi 2019.",
+        "en": "Two vertical Kaplan turbines for Verbund and Salzburg AG, in operation since March 2019."
+      },
+      "facts": [
+        {
+          "k": {
+            "sq": "Turbinat",
+            "en": "Turbines"
+          },
+          "v": {
+            "sq": "2 × Kaplan",
+            "en": "2 × Kaplan"
+          }
+        },
+        {
+          "k": {
+            "sq": "Fuqia",
+            "en": "Rating"
+          },
+          "v": {
+            "sq": "2 × 4,65 MW",
+            "en": "2 × 4.65 MW"
+          }
+        },
+        {
+          "k": {
+            "sq": "Rënia",
+            "en": "Head"
+          },
+          "v": {
+            "sq": "8,90 m",
+            "en": "8.90 m"
+          }
+        }
+      ],
+      "products": [
+        "koch-kaplan"
+      ],
+      "host": "kochendoerfer.de"
+    },
+    {
+      "id": "neopet-topoloveni",
+      "partner": "neopet",
+      "sector": "solar",
+      "featured": true,
+      "title": {
+        "sq": "Tri stacione transformatore në Topoloveni, Rumani",
+        "en": "Three transformer stations in Topoloveni, Romania"
+      },
+      "place": {
+        "sq": "Topoloveni, Rumani",
+        "en": "Topoloveni, Romania"
+      },
+      "country": {
+        "sq": "Rumani",
+        "en": "Romania"
+      },
+      "img": {
+        "src": "neopet/topoloveni.webp",
+        "by": "neopet",
+        "alt": {
+          "sq": "Stacion transformator mes rreshtave të moduleve, pamje nga ajri",
+          "en": "Transformer station between module rows, aerial view"
+        }
+      },
+      "text": {
+        "sq": "Tri stacione transformatore në kontejner për parkun fotovoltaik të Waldevar Energy S.R.L.",
+        "en": "Three containerised transformer stations for the PV park of Waldevar Energy S.R.L."
+      },
+      "facts": [
+        {
+          "k": {
+            "sq": "Stacionet",
+            "en": "Stations"
+          },
+          "v": {
+            "sq": "3",
+            "en": "3"
+          }
+        },
+        {
+          "k": {
+            "sq": "Transformatorët",
+            "en": "Transformers"
+          },
+          "v": {
+            "sq": "2 × 2500 kVA",
+            "en": "2 × 2500 kVA"
+          }
+        },
+        {
+          "k": {
+            "sq": "Tensioni",
+            "en": "Voltage"
+          },
+          "v": {
+            "sq": "20 / 0,8 kV",
+            "en": "20 / 0.8 kV"
+          }
+        }
+      ],
+      "products": [
+        "neopet-station"
+      ],
+      "host": "neopet.bg"
+    },
+    {
+      "id": "atomsteel-penstock",
+      "partner": "atomsteel",
+      "sector": "steel",
+      "featured": true,
+      "title": {
+        "sq": "Tubacion nën presion për një hidrocentral në Bosnjë",
+        "en": "Penstock for a hydropower plant in Bosnia"
+      },
+      "place": {
+        "sq": "Bosnjë dhe Hercegovinë",
+        "en": "Bosnia and Herzegovina"
+      },
+      "country": {
+        "sq": "Bosnjë",
+        "en": "Bosnia"
+      },
+      "img": {
+        "src": "atomsteel/penstock.webp",
+        "by": "atomsteel",
+        "alt": {
+          "sq": "Seksione tubacioni çeliku në sallën e prodhimit",
+          "en": "Steel penstock sections in the production hall"
+        }
+      },
+      "text": {
+        "sq": "Seksione tubacioni çeliku të prodhuara në Koçan. Sipas ATOM STEEL, ekipi i jashtëm i inspektimit nuk gjeti asnjë gabim në rrezet X të saldimeve.",
+        "en": "Steel penstock sections made in Kočani. According to ATOM STEEL, the external inspection team did not find a single error in the weld X-rays."
+      },
+      "facts": [
+        {
+          "k": {
+            "sq": "Produkti",
+            "en": "Product"
+          },
+          "v": {
+            "sq": "tubacion nën presion",
+            "en": "penstock"
+          }
+        },
+        {
+          "k": {
+            "sq": "Kontrolli",
+            "en": "Inspection"
+          },
+          "v": {
+            "sq": "rreze X",
+            "en": "X-ray"
+          }
+        },
+        {
+          "k": {
+            "sq": "Prodhimi",
+            "en": "Made in"
+          },
+          "v": {
+            "sq": "Koçan",
+            "en": "Kočani"
+          }
+        }
+      ],
+      "products": [
+        "atom-penstock"
+      ],
+      "host": "atomsteel.eu"
+    },
+    {
+      "id": "oneness-albania",
+      "partner": "oneness",
+      "sector": "solar",
+      "featured": true,
+      "title": {
+        "sq": "Strukturë 2V në tokë, Shqipëri",
+        "en": "2V ground structure, Albania"
+      },
+      "place": {
+        "sq": "Shqipëri",
+        "en": "Albania"
+      },
+      "country": {
+        "sq": "Shqipëri",
+        "en": "Albania"
+      },
+      "img": {
+        "src": "oneness/ref-albania.webp",
+        "by": "oneness",
+        "alt": {
+          "sq": "Strukturë çeliku 2V mbi blloqe betoni",
+          "en": "2V steel structure on concrete blocks"
+        }
+      },
+      "text": {
+        "sq": "Strukturë çeliku 2V mbi blloqe betoni, me pjerrësi 18°.",
+        "en": "2V steel structure on concrete blocks, at an 18° tilt."
+      },
+      "facts": [
+        {
+          "k": {
+            "sq": "Sistemi",
+            "en": "System"
+          },
+          "v": {
+            "sq": "2V, blloqe betoni",
+            "en": "2V, concrete blocks"
+          }
+        },
+        {
+          "k": {
+            "sq": "Pjerrësia",
+            "en": "Tilt"
+          },
+          "v": {
+            "sq": "18°",
+            "en": "18°"
+          }
+        },
+        {
+          "k": {
+            "sq": "Çeliku",
+            "en": "Steel"
+          },
+          "v": {
+            "sq": "S355 HDG80 / ZAM310",
+            "en": "S355 HDG80 / ZAM310"
+          }
+        }
+      ],
+      "products": [
+        "oneness-2v"
+      ],
+      "host": "onenesspvsystems.com"
+    },
+    {
+      "id": "energinex-kosovo-telecom",
+      "partner": "energinex",
+      "sector": "solar",
+      "title": {
+        "sq": "Dy gjeneratorë 275 kVA për një operator telekomi në Kosovë",
+        "en": "Two 275 kVA generator sets for a telecom operator in Kosovo"
+      },
+      "place": {
+        "sq": "Kosovë",
+        "en": "Kosovo"
+      },
+      "country": {
+        "sq": "Kosovë",
+        "en": "Kosovo"
+      },
+      "img": {
+        "src": "energinex/ref-telecom.webp",
+        "by": "energinex",
+        "alt": {
+          "sq": "Gjenerator me kabinë pranë një ndërtese",
+          "en": "Canopied generator set beside a building"
+        }
+      },
+      "text": {
+        "sq": "Dy njësi EB275 për furnizim rezervë, të dorëzuara për tri javë.",
+        "en": "Two EB275 units for backup supply, delivered in three weeks."
+      },
+      "facts": [
+        {
+          "k": {
+            "sq": "Modeli",
+            "en": "Model"
+          },
+          "v": {
+            "sq": "2 × EB275",
+            "en": "2 × EB275"
+          }
+        },
+        {
+          "k": {
+            "sq": "Fuqia",
+            "en": "Rating"
+          },
+          "v": {
+            "sq": "275 kVA",
+            "en": "275 kVA"
+          }
+        },
+        {
+          "k": {
+            "sq": "Dorëzimi",
+            "en": "Delivery"
+          },
+          "v": {
+            "sq": "3 javë",
+            "en": "3 weeks"
+          }
+        }
+      ],
+      "products": [
+        "energinex-genset"
+      ],
+      "host": "energinex.com"
+    },
+    {
+      "id": "kochendoerfer-siebnen",
+      "partner": "kochendoerfer",
+      "sector": "hydro",
+      "title": {
+        "sq": "Hidrocentrali Siebnen, Zvicër",
+        "en": "Siebnen power plant, Switzerland"
+      },
+      "place": {
+        "sq": "Siebnen, Zvicër",
+        "en": "Siebnen, Switzerland"
+      },
+      "country": {
+        "sq": "Zvicër",
+        "en": "Switzerland"
+      },
+      "year": "2016–2019",
+      "img": {
+        "src": "kochendoerfer/r-siebnen.webp",
+        "by": "kochendoerfer",
+        "alt": {
+          "sq": "Salla e makinerive me katër agregatë të gjelbër",
+          "en": "Machine hall with four green generating sets"
+        }
+      },
+      "text": {
+        "sq": "Rishikim i përgjithshëm i katër agregatëve Francis vertikalë.",
+        "en": "General overhaul of four vertical Francis sets."
+      },
+      "facts": [
+        {
+          "k": {
+            "sq": "Agregatët",
+            "en": "Sets"
+          },
+          "v": {
+            "sq": "4 × 12 MW",
+            "en": "4 × 12 MW"
+          }
+        },
+        {
+          "k": {
+            "sq": "Rotori",
+            "en": "Runner"
+          },
+          "v": {
+            "sq": "Ø 1600 mm",
+            "en": "Ø 1600 mm"
+          }
+        },
+        {
+          "k": {
+            "sq": "Rënia",
+            "en": "Head"
+          },
+          "v": {
+            "sq": "200 m",
+            "en": "200 m"
+          }
+        }
+      ],
+      "products": [
+        "koch-refurb"
+      ],
+      "host": "kochendoerfer.de"
+    },
+    {
+      "id": "kochendoerfer-oder",
+      "partner": "kochendoerfer",
+      "sector": "hydro",
+      "title": {
+        "sq": "Diga e Oderit, Gjermani",
+        "en": "Oder Dam, Germany"
+      },
+      "place": {
+        "sq": "Diga e Oderit, Gjermani",
+        "en": "Oder Dam, Germany"
+      },
+      "country": {
+        "sq": "Gjermani",
+        "en": "Germany"
+      },
+      "img": {
+        "src": "kochendoerfer/r-oder.webp",
+        "by": "kochendoerfer",
+        "alt": {
+          "sq": "Liqeni i digës së Oderit",
+          "en": "The Oder Dam reservoir"
+        }
+      },
+      "text": {
+        "sq": "Turbinë Francis horizontale për hidrocentralin e digës.",
+        "en": "Horizontal Francis turbine for the dam's power plant."
+      },
+      "facts": [
+        {
+          "k": {
+            "sq": "Turbina",
+            "en": "Turbine"
+          },
+          "v": {
+            "sq": "Francis",
+            "en": "Francis"
+          }
+        },
+        {
+          "k": {
+            "sq": "Fuqia",
+            "en": "Rating"
+          },
+          "v": {
+            "sq": "4,70 MW",
+            "en": "4.70 MW"
+          }
+        },
+        {
+          "k": {
+            "sq": "Rotori",
+            "en": "Runner"
+          },
+          "v": {
+            "sq": "Ø 1300 mm",
+            "en": "Ø 1300 mm"
+          }
+        }
+      ],
+      "products": [
+        "koch-francis"
+      ],
+      "host": "kochendoerfer.de"
+    },
+    {
+      "id": "kochendoerfer-melikom",
+      "partner": "kochendoerfer",
+      "sector": "hydro",
+      "title": {
+        "sq": "Hidrocentrali Melikom, Turqi",
+        "en": "Melikom power plant, Türkiye"
+      },
+      "place": {
+        "sq": "Melikom, Turqi",
+        "en": "Melikom, Türkiye"
+      },
+      "country": {
+        "sq": "Turqi",
+        "en": "Türkiye"
+      },
+      "img": {
+        "src": "kochendoerfer/r-melikom.webp",
+        "by": "kochendoerfer",
+        "alt": {
+          "sq": "Turbinë Francis blu në sallën e makinerive",
+          "en": "Blue Francis turbine in the machine hall"
+        }
+      },
+      "text": {
+        "sq": "Dy turbina Francis me fuqi të ndryshme në të njëjtin impiant.",
+        "en": "Two Francis turbines of different ratings in the same plant."
+      },
+      "facts": [
+        {
+          "k": {
+            "sq": "Turbinat",
+            "en": "Turbines"
+          },
+          "v": {
+            "sq": "2 × Francis",
+            "en": "2 × Francis"
+          }
+        },
+        {
+          "k": {
+            "sq": "Fuqia",
+            "en": "Rating"
+          },
+          "v": {
+            "sq": "5,30 + 2,60 MW",
+            "en": "5.30 + 2.60 MW"
+          }
+        }
+      ],
+      "products": [
+        "koch-francis"
+      ],
+      "host": "kochendoerfer.de"
+    },
+    {
+      "id": "kochendoerfer-mapragg",
+      "partner": "kochendoerfer",
+      "sector": "hydro",
+      "title": {
+        "sq": "Hidrocentrali me pompim Mapragg, Zvicër",
+        "en": "Mapragg pumped-storage plant, Switzerland"
+      },
+      "place": {
+        "sq": "Mapragg, Zvicër",
+        "en": "Mapragg, Switzerland"
+      },
+      "country": {
+        "sq": "Zvicër",
+        "en": "Switzerland"
+      },
+      "img": {
+        "src": "kochendoerfer/r-mapragg.webp",
+        "by": "kochendoerfer",
+        "alt": {
+          "sq": "Ndërtesa e hidrocentralit Mapragg",
+          "en": "The Mapragg power plant building"
+        }
+      },
+      "text": {
+        "sq": "Rregullatorë për tre agregatë pompë-turbinë.",
+        "en": "Governors for three pump-turbine sets."
+      },
+      "facts": [
+        {
+          "k": {
+            "sq": "Pajisjet",
+            "en": "Equipment"
+          },
+          "v": {
+            "sq": "3 rregullatorë",
+            "en": "3 governors"
+          }
+        },
+        {
+          "k": {
+            "sq": "Pompimi",
+            "en": "Pump capacity"
+          },
+          "v": {
+            "sq": "53 MW",
+            "en": "53 MW"
+          }
+        }
+      ],
+      "products": [
+        "koch-governor"
+      ],
+      "host": "kochendoerfer.de"
+    }
+  ]
+}

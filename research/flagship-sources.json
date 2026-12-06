@@ -1,0 +1,19 @@
+{
+  "solis-tengger": {
+    "project": "https://www.solisinverters.com/uk/ground/402880ed92e7d0c001932d947aaf3930",
+    "photograph": "https://www.stellar-om.com/wp-content/uploads/2025/05/solis-company-profile.pdf#page=49",
+    "scope": "The Solis project record gives 1 GW project capacity and identifies the inverter series."
+  },
+  "kochendoerfer-mapragg": {
+    "scope": "https://kochendoerfer.de/2023/10/17/pumpspeicherkraftwerk-mapragg-schweiz/",
+    "generating_capacity": "https://www.swissdams.ch/en/les-barrages/liste-des-barrages-suisses/Mapragg.pdf",
+    "photograph": "https://commons.wikimedia.org/wiki/File:Mapragg.jpg",
+    "credit": "Kecko · CC BY 2.0"
+  },
+  "atomsteel-porto": {
+    "project": "https://novaslinhas.metrodoporto.pt/noticias/obras-da-linha-rosa-mexem-no-transito/",
+    "scope": "https://www.atomsteel.eu/atom-steel-ltd-from-kocani-is-a-recognized-brand-for-steel-arches-for-tunnels/",
+    "photograph": "https://www.atomsteel.eu/wp-content/uploads/2023/09/351324039_966795311140554_9021900064375823522_n.jpg",
+    "capacity_note": "Approximately 3 km and four stations apply to the full Pink Line. Atom Steel documented its tunnel support work at Galiza."
+  }
+}
