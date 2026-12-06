@@ -25,31 +25,21 @@
   pointer-events:none;
 }
 .flight-field {width:100%;height:auto;display:block}
-.flight-sun {position:absolute;inset:0;overflow:hidden;pointer-events:none;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1086 362' preserveAspectRatio='none'%3E%3Cpath d='M90 185L657 218 824 266 263 301Z M716 232L753 229 957 235 986 248 797 255Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1086 362' preserveAspectRatio='none'%3E%3Cpath d='M90 185L657 218 824 266 263 301Z M716 232L753 229 957 235 986 248 797 255Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
-/* a 280 x 60 glow (in artwork units) centred on the point that travels along the panels */
-.flight-sunlight {position:absolute;left:-12.891%;top:-8.287%;width:25.783%;height:16.575%;animation:flight-sunlight 8.8s ease-in-out -3s infinite alternate}
-.flight-sunlight b {position:absolute;inset:0;transform:rotate(-7deg);background:radial-gradient(closest-side,#fffce2d4,#ffefc2a3 14%,#ffeaca4f 42%,#d4e7ff00)}
-.flight-sunlight b::before,.flight-sunlight b::after {content:"";position:absolute}
-.flight-sunlight b::before {left:35%;width:30%;top:43.333%;height:13.333%;background:radial-gradient(closest-side,#fffffff5,#fff9d8db 19%,#fff4cc00)}
-.flight-sunlight b::after {left:47.857%;width:4.286%;top:38.333%;height:23.333%;background:radial-gradient(closest-side,#fffffff5,#fff9d8db 19%,#fff4cc00)}
+.flight-sun {position:absolute;inset:0;display:block;width:100%;height:100%;mix-blend-mode:screen}
+.flight-sunlight {animation:flight-sunlight 8.8s ease-in-out -3s infinite alternate}
 @keyframes flight-sunlight {
-  0% {transform:translate(75.714%,373.333%);opacity:.38}
-  40% {transform:translate(143.571%,403.333%);opacity:.92}
-  72% {transform:translate(205.714%,416.667%);opacity:.72}
-  100% {transform:translate(268.929%,411.667%);opacity:.38}
+  0% {transform:translate(212px,224px);opacity:.38}
+  40% {transform:translate(402px,242px);opacity:.92}
+  72% {transform:translate(576px,250px);opacity:.72}
+  100% {transform:translate(753px,247px);opacity:.38}
 }
 .flight-turbines {position:absolute;inset:0;transform:scale(var(--turbine-scale,1));transform-origin:49% 80%;pointer-events:none}
-.flight-turbine {position:absolute;max-width:none;height:auto;aspect-ratio:210/280;bottom:13%;width:clamp(170px,25vw,450px)}
-.turbine-tower {position:absolute;inset:0;display:block;width:100%;height:100%}
-/* the rotor drawing is 210 x 210 artwork units centred on the hub at (105, 101) of the 210 x 280 tower */
-.flight-rotor svg {display:block;width:100%;height:100%;overflow:visible}
+.flight-turbine {position:absolute;max-width:none;height:auto;bottom:13%;width:clamp(170px,25vw,450px)}
 .turbine-1 {left:4%;width:clamp(160px,23vw,435px);bottom:19%}
 .turbine-2 {left:25%;width:clamp(125px,14vw,258px);bottom:18%;opacity:.78}
 .turbine-3 {right:14%;width:clamp(170px,23vw,426px);bottom:18%}
 .turbine-4 {right:-3%;width:clamp(130px,17vw,294px);bottom:20%;opacity:.8}
-.flight-rotor {position:absolute;left:0;top:-1.4286%;width:100%;height:75%;animation:flight-rotation 12s linear -3s infinite;transform-origin:50% 50%}
+.flight-rotor {animation:flight-rotation 12s linear -3s infinite;transform-origin:0 0}
 .turbine-2 .flight-rotor {animation-duration:17s;animation-delay:-6s}
 .turbine-3 .flight-rotor {animation-duration:14s;animation-delay:-4s}
 .turbine-4 .flight-rotor {animation-duration:16s;animation-delay:-11s}
@@ -175,12 +165,9 @@
 .scene-inspect {right:clamp(16px,3vw,54px);display:inline-flex;gap:9px;align-items:center;min-height:44px;background:#fcfffbf2;color:#223d2c;border:1px solid #b5c4b5;border-radius:32px;padding:6px 15px 6px 7px;font-size:.88rem;font-weight:600;box-shadow:0 3px 22px #122c1926}
 .scene-inspect:hover,.scene-inspect:focus-visible {background:#eaf6e7}
 .cabinet-lights {pointer-events:none}
-.cabinet-lights {overflow:hidden;container-type:size}
-/* the lights sit on the cabinet in the 1536 x 1024 artwork, framed like the photograph (cover, centred) */
-.cabinet-box {position:absolute;left:50%;top:50%;width:max(100cqw,150cqh);aspect-ratio:1536/1024;transform:translate(-50%,-50%)}
-.cabinet-lights i {position:absolute;left:71.615%;width:1.693%;height:.586%;border-radius:50%;background:#a3ff85;opacity:.04;animation:cabinet-glow 3.2s ease-in-out var(--delay) infinite alternate}
+.cabinet-lights ellipse {fill:#a3ff85;animation:cabinet-glow 3.2s ease-in-out var(--delay) infinite alternate}
 @keyframes cabinet-glow {from{opacity:.04}to{opacity:.72}}
-.scene-battery[inert] .cabinet-lights i,.flight-static .cabinet-lights i,.flight-away:not(:has(.scene-battery:not([inert]))) .cabinet-lights i {animation-play-state:paused}
+.scene-battery[inert] .cabinet-lights ellipse,.flight-static .cabinet-lights ellipse,.flight-away:not(:has(.scene-battery:not([inert]))) .cabinet-lights ellipse {animation-play-state:paused}
 .flight-static .scene-camera picture,.flight-static .cabinet-lights {transition:none}
 .flight-bar {gap:clamp(15px,4vw,70px);padding-inline:56px}
 .flight-exit {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;color:#284733;font-size:.86rem;font-weight:550;text-decoration:none}
@@ -258,13 +245,3 @@
 .flight-pause:hover,.flight-pause:focus-visible {background:#edf2e9}
 .scene-inspect {padding-inline:16px}
 @media(max-width:700px){.flight-bar .flight-pause {justify-self:end;font-size:.8rem}}
-
-/* Smooth on phones: everything that moves while scrolling lives on its own graphics layer, so a scroll step only moves
-   and fades finished pictures instead of redrawing them. */
-.flight:not(.flight-static) :is(.flight-meadow,.flight-turbines,.scene-camera,.flight-case img,.energy-plate) {will-change:transform}
-.flight:not(.flight-static) :is(.flight-intro,.flight-detail,.flight-case,.energy-scene) {will-change:opacity}
-.flight-rotor,.flight-sunlight {will-change:transform}
-.flight-past-solar :is(.flight-intro,.flight-detail) {visibility:hidden}
-@media (prefers-reduced-motion: reduce) {
-  .flight-rotor,.flight-sunlight,.cabinet-lights i {animation:none}
-}
