@@ -512,9 +512,21 @@
     $('.flagship-credit',box).innerHTML=credit(r.img,true);
     $('#ref-card',box).innerHTML=RefDisplay(r);
   }
+  function warmImages(scope, selector) {
+    var box = $(scope);
+    if (!box) return;
+    var go = function () { $$(selector, box).forEach(function (im) { im.loading = 'eager'; if (im.decode) im.decode().catch(function () {}); }); };
+    if (!('IntersectionObserver' in window)) return go();
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (en) { return en.isIntersecting; })) { io.disconnect(); go(); }
+    }, { rootMargin: '700px 0px' });
+    io.observe(box);
+  }
   function bindGallery() {
+    warmImages('[data-anchor="products"]', '[role="tabpanel"] img');
     var box = $('#refslider');
     if (!box) return;
+    warmImages('#refslider', '.flagship-image');
     var stage = $('.flagship-stage',box), start = null, suppressClick = false;
     stage.addEventListener('touchstart',function(e) {
       suppressClick=false;
@@ -1118,21 +1130,25 @@
   var REVEAL = !REDUCED;
   if (REVEAL) document.documentElement.classList.add('js-reveal');
   function revealAll() { $$('.rv').forEach(function (el) { el.classList.add('in'); }); }
+  var revealIO = REVEAL && 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); revealIO.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -6% 0px' }) : null;
   function revealCheck() {
     if (!REVEAL) return;
+    if (revealIO) { revealIO.disconnect(); $$('.rv:not(.in)').forEach(function (el) { revealIO.observe(el); }); return; }
     var vh = window.innerHeight || document.documentElement.clientHeight || 800;
     $$('.rv:not(.in)').forEach(function (el) { if (el.getBoundingClientRect().top < vh * 0.94) el.classList.add('in'); });
   }
   var scrollTick = false;
   function onScroll() {
     var hd = $('#site-header'); if (hd) hd.classList.toggle('scrolled', (window.pageYOffset || 0) > 12);
-    revealCheck();
+    if (!revealIO) revealCheck();
   }
   window.addEventListener('scroll', function () {
     if (scrollTick) return; scrollTick = true;
     (window.requestAnimationFrame || setTimeout)(function () { scrollTick = false; onScroll(); });
   }, { passive: true });
-  window.addEventListener('resize', revealCheck);
+  window.addEventListener('resize', function () { if (!revealIO) revealCheck(); });
   window.addEventListener('beforeprint', revealAll);
 
   /* ---------------------------------------------------------------- events */
