@@ -16,8 +16,11 @@
     sr: ['Панели','Батерије','Складиштење енергије','Батерије чувају вишак соларне енергије за периоде када производња опадне.','Погледајте батерије','Пелтонова турбина','Млаз воде удара у лопатице радног кола. Вратило се окреће и покреће генератор.','Погледајте турбине','Челични тунелски лукови','Наставите на сајт'],
     mk: ['Панели','Батерии','Складирање енергија','Батериите го складираат вишокот сончева енергија за периоди кога производството се намалува.','Погледнете ги батериите','Пелтонова турбина','Воден млаз удира во лопатките на работното коло. Вратилото се врти и го придвижува генераторот.','Погледнете ги турбините','Челични тунелски лакови','Продолжете кон страницата']
   };
-  const stopsAt = [0, .46, .69, .94];
-  const sectorStarts = [0, .35, .575, .795];
+  // Positions along the hero, in units of its original scroll length. The Tengger photograph has .1 more than at first, so
+  // the hero is 1.1 units long (solar-flight.css makes it taller by the same amount) and every chapter starts .1 later.
+  const flightLength = 1.1;
+  const stopsAt = [0, .56, .79, 1.04];
+  const sectorStarts = [0, .45, .675, .895];
   const sceneText = {
     sq: ['Pamje ilustruese','Modulet e baterisë','Kupat e rotorit','Lidhja me bulona','Pamja e plotë','Harqet ndjekin formën e tunelit dhe mbështesin shkëmbin gjatë gërmimit.','Projekti në Porto'],
     en: ['Illustrative view','Battery modules','Runner buckets','Bolted splice','Full view','Curved steel ribs follow the tunnel profile and support the rock as excavation advances.','View the Porto project'],
@@ -170,7 +173,7 @@
       if(e.touches.length || Math.abs(dx)<55 || Math.abs(dx)<Math.abs(dy)*1.7) return;
       const current=stops.findIndex(stop=>stop.getAttribute('aria-pressed')==='true');
       const next=current+(dx<0?1:-1);
-      if(next>=0 && next<stops.length) seek(stopsAt[next]);
+      if(next>=0 && next<stops.length) seek(stopsAt[next]/flightLength);
     }
     function cancelSwipe(){swipeStart=null;}
     function staticMode() { return motion.matches || paused; }
@@ -203,11 +206,12 @@
       const y = scrollY;
       const p = staticMode() ? manualProgress : Math.max(0,Math.min(1,(y-geo.start)/geo.span));
       progress = p;
-      const solar = Math.min(1,p/.31);
+      const at = p * flightLength;
+      const solar = Math.min(1,at/.31);
       setMode(timeline && !staticMode() ? 'timeline' : touch.matches && !motion.matches ? 'phone' : 'script');
-      if (mode === 'timeline') closeDetails(p); else scrub(p, solar);
+      if (mode === 'timeline') closeDetails(at); else scrub(at, solar);
       let chapter = 0;
-      for (let i=1;i<sectorStarts.length;i++) if (p>=sectorStarts[i]) chapter=i;
+      for (let i=1;i<sectorStarts.length;i++) if (at>=sectorStarts[i]) chapter=i;
       const active = chapter ? chapter+2 : solar < .22 ? 0 : solar < .71 ? 1 : 2;
       if (selected !== active) {
         selected = active;
@@ -216,8 +220,9 @@
       }
       const away = geo.docBottom - y <= geo.top || geo.docTop - y >= innerHeight;
       flag('flight-away', chapter>0 || away);
-      flag('flight-past-solar', p >= sectorStarts[1] + .04);
+      flag('flight-past-solar', at >= sectorStarts[1] + .04);
     }
+    // p here is the position along the hero in units (0 to flightLength), like sectorStarts.
     function scrub(p, solar) {
       const flight = ramp(0,.78,solar);
       if (flightMotion) {
@@ -238,7 +243,7 @@
       // While one picture dissolves into the next, the old words leave in the first half and the new ones arrive in the second, so two texts never overlap.
       put(caseCopy,'opacity',String(r3(caseWords*(1-ramp(sectorStarts[1]-.04,sectorStarts[1],p)))));
       scenes.forEach((scene,i)=>{
-        const start = sectorStarts[i+1], end = sectorStarts[i+2] || 1;
+        const start = sectorStarts[i+1], end = sectorStarts[i+2] || flightLength;
         const reveal = ramp(start-.04,start+.04,p);
         const travel = ramp(start-.04,end+.025,p);
         const shown = reveal > 0 && p <= end+.041;
@@ -259,7 +264,7 @@
     // A close-up left open is closed once its chapter is scrolled away (scrub does the same while the script moves the hero).
     function closeDetails(p) {
       scenes.forEach((scene,i)=>{
-        const start = sectorStarts[i+1], end = sectorStarts[i+2] || 1;
+        const start = sectorStarts[i+1], end = sectorStarts[i+2] || flightLength;
         if (p <= start-.04 || p > end+.041) setDetail(scene.el,false);
       });
     }
@@ -298,7 +303,7 @@
       const detail=e.target.closest('.scene-inspect');
       if(detail) return setDetail(detail.closest('.energy-scene'),detail.getAttribute('aria-pressed')!=='true');
       const stop = e.target.closest('[data-flight-stop]');
-      if (stop) return seek(stopsAt[Number(stop.dataset.flightStop)]);
+      if (stop) return seek(stopsAt[Number(stop.dataset.flightStop)]/flightLength);
       if (!e.target.closest('.flight-pause')) return;
       const position = progress;
       paused = !paused;
