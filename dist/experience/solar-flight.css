@@ -1,5 +1,9 @@
 .flight {
   --flight-top: calc(var(--header-h) + 1px + env(safe-area-inset-top, 0px));
+  /* The pinned picture's height (.flight-pin), and the extra scroll the Tengger photograph gets: the hero is longer than
+     its first design by a tenth of the distance it scrolls (flightLength in solar-flight.js), so every other part keeps its pace. */
+  --flight-pin-h: max(410px, 100svh - var(--flight-top));
+  --flight-hold: .1;
   height: 264vh;
   height: 264svh;
   color: #233e31;
@@ -117,6 +121,7 @@
   .flight-meadow {width:max(100%,115svh)}
 }
 @media(max-height:565px) and (orientation:landscape) {
+  .flight {--flight-pin-h: max(330px, 100svh - var(--flight-top))}
   .flight-pin {min-height:330px}
   .flight-intro {top:10px}
   .flight-intro h1 {font-size:2.7rem}
@@ -139,7 +144,7 @@
 }
 
 /* The chapter scenes share the solar opening's daylight and native scroll camera. */
-.flight:not(.flight-static) {height:320svh}
+.flight:not(.flight-static) {height:calc(320svh + var(--flight-hold) * (320svh - var(--flight-pin-h)))}
 .energy-scene {
   position:absolute;inset:0;z-index:4;isolation:isolate;overflow:hidden;
   background:#fff;color:#203e30;visibility:hidden;opacity:0;
@@ -203,7 +208,7 @@
   .scene-inspect {right:10px;bottom:10px}
 }
 @media(max-width:700px) {
-  .flight:not(.flight-static) {height:285svh}
+  .flight:not(.flight-static) {height:calc(285svh + var(--flight-hold) * (285svh - var(--flight-pin-h)))}
   .flight-bar {display:grid;grid-template-columns:1fr auto;gap:0;padding:0 12px}
   .flight-stops {grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-bottom:1px solid #e6ebe6}
   .flight-stops button {justify-content:center;font-size:.8rem;padding:2px 3px;overflow-wrap:anywhere}
@@ -219,6 +224,7 @@
   .scene-inspect {font-size:.78rem}
 }
 @media(max-height:540px) and (orientation:landscape) {
+  .flight {--flight-pin-h: calc(100svh - var(--flight-top))}
   .flight-pin {min-height:0}
   .energy-scene {display:block}
   .energy-plate {position:absolute;top:48%;left:4%;width:35%;padding:0;text-align:left;transform:translateY(-50%)}
@@ -294,28 +300,28 @@
 .flight-timeline .scene-steel .energy-plate {animation-name:fl-words-steel,fl-shift-steel}
 .flight-timeline .scene-steel :is(.scene-landscape figcaption,.scene-inspect) {animation-name:fl-words-steel}
 @media(max-height:540px) and (orientation:landscape) {.flight-timeline .scene-battery .energy-plate {animation-name:fl-words-battery} .flight-timeline .scene-hydro .energy-plate {animation-name:fl-words-hydro} .flight-timeline .scene-steel .energy-plate {animation-name:fl-words-steel}}
-@keyframes fl-meadow {0% {transform:translateX(-50%) scale(1) translateX(0%);animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 24.18% {transform:translateX(-50%) scale(2.42) translateX(-5%)} 100% {transform:translateX(-50%) scale(2.42) translateX(-5%)}}
-@keyframes fl-turbines {0% {transform:scale(1);animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 24.18% {transform:scale(1.32)} 100% {transform:scale(1.32)}}
-@keyframes fl-intro-fade {0% {opacity:1} 0.31% {opacity:1;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 6.51% {opacity:0} 100% {opacity:0}}
-@keyframes fl-intro-rise {0% {translate:0 0;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 7.75% {translate:0 -55px} 100% {translate:0 -55px}}
-@keyframes fl-detail {0% {opacity:0} 5.89% {opacity:0;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 10.54% {opacity:1} 18% {opacity:1;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 22% {opacity:0} 100% {opacity:0}}
-@keyframes fl-case {0% {opacity:0} 8% {opacity:0} 8.01% {opacity:.002} 18% {opacity:.002;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 26% {opacity:1} 100% {opacity:1}}
-@keyframes fl-case-zoom {0% {transform:scale(1)} 18% {transform:scale(1);animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 37.5% {transform:scale(1.13)} 100% {transform:scale(1.13)}}
-@keyframes fl-case-words {0% {opacity:0;translate:0 18px} 22% {opacity:0;translate:0 18px;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 26% {opacity:1;translate:0 0} 31% {opacity:1;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 35% {opacity:0} 100% {opacity:0;translate:0 0}}
-@keyframes fl-past-solar {0% {visibility:visible} 38.99% {visibility:visible} 39% {visibility:hidden} 100% {visibility:hidden}}
-@keyframes fl-scene-battery {0% {opacity:0} 21% {opacity:0} 21.01% {opacity:.002} 31% {opacity:.002;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 39% {opacity:1} 100% {opacity:1}}
-@keyframes fl-show-battery {0% {visibility:hidden} 21% {visibility:hidden} 21.01% {visibility:visible} 61.6% {visibility:visible} 61.61% {visibility:hidden} 100% {visibility:hidden}}
-@keyframes fl-camera-battery {0% {transform:scale(1)} 31% {transform:scale(1);animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 60% {transform:scale(1.13)} 100% {transform:scale(1.13)}}
-@keyframes fl-words-battery {0% {opacity:0} 35% {opacity:0;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 39% {opacity:1} 53.5% {opacity:1;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 57.5% {opacity:0} 100% {opacity:0}}
-@keyframes fl-shift-battery {0% {translate:0 18px} 35% {translate:0 18px;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 39% {translate:0 0} 100% {translate:0 0}}
-@keyframes fl-scene-hydro {0% {opacity:0} 43.5% {opacity:0} 43.51% {opacity:.002} 53.5% {opacity:.002;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 61.5% {opacity:1} 100% {opacity:1}}
-@keyframes fl-show-hydro {0% {visibility:hidden} 43.5% {visibility:hidden} 43.51% {visibility:visible} 83.6% {visibility:visible} 83.61% {visibility:hidden} 100% {visibility:hidden}}
-@keyframes fl-camera-hydro {0% {transform:scale(1)} 53.5% {transform:scale(1);animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 82% {transform:scale(1.13)} 100% {transform:scale(1.13)}}
-@keyframes fl-words-hydro {0% {opacity:0} 57.5% {opacity:0;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 61.5% {opacity:1} 75.5% {opacity:1;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 79.5% {opacity:0} 100% {opacity:0}}
-@keyframes fl-shift-hydro {0% {translate:0 18px} 57.5% {translate:0 18px;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 61.5% {translate:0 0} 100% {translate:0 0}}
-@keyframes fl-scene-steel {0% {opacity:0} 65.5% {opacity:0} 65.51% {opacity:.002} 75.5% {opacity:.002;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 83.5% {opacity:1} 100% {opacity:1}}
-@keyframes fl-show-steel {0% {visibility:hidden} 65.5% {visibility:hidden} 65.51% {visibility:visible} 100% {visibility:visible}}
-@keyframes fl-camera-steel {0% {transform:scale(1)} 75.5% {transform:scale(1)} 76.725% {transform:scale(1.0008)} 77.95% {transform:scale(1.003)} 79.175% {transform:scale(1.0066)} 80.4% {transform:scale(1.0113)} 81.625% {transform:scale(1.017)} 82.85% {transform:scale(1.0237)} 84.075% {transform:scale(1.031)} 85.3% {transform:scale(1.0389)} 86.525% {transform:scale(1.0473)} 87.75% {transform:scale(1.056)} 88.975% {transform:scale(1.0648)} 90.2% {transform:scale(1.0736)} 91.425% {transform:scale(1.0823)} 92.65% {transform:scale(1.0907)} 93.875% {transform:scale(1.0987)} 95.1% {transform:scale(1.1061)} 96.325% {transform:scale(1.1127)} 97.55% {transform:scale(1.1185)} 98.775% {transform:scale(1.1233)} 100% {transform:scale(1.1269)}}
-@keyframes fl-words-steel {0% {opacity:0} 79.5% {opacity:0;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 83.5% {opacity:1} 100% {opacity:1}}
-@keyframes fl-shift-steel {0% {translate:0 18px} 79.5% {translate:0 18px;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 83.5% {translate:0 0} 100% {translate:0 0}}
+@keyframes fl-meadow {0% {transform:translateX(-50%) scale(1) translateX(0%);animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 21.982% {transform:translateX(-50%) scale(2.42) translateX(-5%)} 100% {transform:translateX(-50%) scale(2.42) translateX(-5%)}}
+@keyframes fl-turbines {0% {transform:scale(1);animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 21.982% {transform:scale(1.32)} 100% {transform:scale(1.32)}}
+@keyframes fl-intro-fade {0% {opacity:1} 0.282% {opacity:1;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 5.918% {opacity:0} 100% {opacity:0}}
+@keyframes fl-intro-rise {0% {translate:0 0;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 7.045% {translate:0 -55px} 100% {translate:0 -55px}}
+@keyframes fl-detail {0% {opacity:0} 5.355% {opacity:0;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 9.582% {opacity:1} 16.364% {opacity:1;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 20% {opacity:0} 100% {opacity:0}}
+@keyframes fl-case {0% {opacity:0} 7.273% {opacity:0} 7.282% {opacity:.002} 16.364% {opacity:.002;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 23.636% {opacity:1} 100% {opacity:1}}
+@keyframes fl-case-zoom {0% {transform:scale(1)} 16.364% {transform:scale(1);animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 43.182% {transform:scale(1.13)} 100% {transform:scale(1.13)}}
+@keyframes fl-case-words {0% {opacity:0;translate:0 18px} 20% {opacity:0;translate:0 18px;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 23.636% {opacity:1;translate:0 0} 37.273% {opacity:1;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 40.909% {opacity:0} 100% {opacity:0;translate:0 0}}
+@keyframes fl-past-solar {0% {visibility:visible} 44.536% {visibility:visible} 44.545% {visibility:hidden} 100% {visibility:hidden}}
+@keyframes fl-scene-battery {0% {opacity:0} 28.182% {opacity:0} 28.191% {opacity:.002} 37.273% {opacity:.002;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 44.545% {opacity:1} 100% {opacity:1}}
+@keyframes fl-show-battery {0% {visibility:hidden} 28.182% {visibility:hidden} 28.191% {visibility:visible} 65.091% {visibility:visible} 65.1% {visibility:hidden} 100% {visibility:hidden}}
+@keyframes fl-camera-battery {0% {transform:scale(1)} 37.273% {transform:scale(1);animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 63.636% {transform:scale(1.13)} 100% {transform:scale(1.13)}}
+@keyframes fl-words-battery {0% {opacity:0} 40.909% {opacity:0;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 44.545% {opacity:1} 57.727% {opacity:1;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 61.364% {opacity:0} 100% {opacity:0}}
+@keyframes fl-shift-battery {0% {translate:0 18px} 40.909% {translate:0 18px;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 44.545% {translate:0 0} 100% {translate:0 0}}
+@keyframes fl-scene-hydro {0% {opacity:0} 48.636% {opacity:0} 48.645% {opacity:.002} 57.727% {opacity:.002;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 65% {opacity:1} 100% {opacity:1}}
+@keyframes fl-show-hydro {0% {visibility:hidden} 48.636% {visibility:hidden} 48.645% {visibility:visible} 85.091% {visibility:visible} 85.1% {visibility:hidden} 100% {visibility:hidden}}
+@keyframes fl-camera-hydro {0% {transform:scale(1)} 57.727% {transform:scale(1);animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 83.636% {transform:scale(1.13)} 100% {transform:scale(1.13)}}
+@keyframes fl-words-hydro {0% {opacity:0} 61.364% {opacity:0;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 65% {opacity:1} 77.727% {opacity:1;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 81.364% {opacity:0} 100% {opacity:0}}
+@keyframes fl-shift-hydro {0% {translate:0 18px} 61.364% {translate:0 18px;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 65% {translate:0 0} 100% {translate:0 0}}
+@keyframes fl-scene-steel {0% {opacity:0} 68.636% {opacity:0} 68.645% {opacity:.002} 77.727% {opacity:.002;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 85% {opacity:1} 100% {opacity:1}}
+@keyframes fl-show-steel {0% {visibility:hidden} 68.636% {visibility:hidden} 68.645% {visibility:visible} 100% {visibility:visible}}
+@keyframes fl-camera-steel {0% {transform:scale(1)} 77.727% {transform:scale(1)} 78.841% {transform:scale(1.0008)} 79.955% {transform:scale(1.003)} 81.068% {transform:scale(1.0066)} 82.182% {transform:scale(1.0113)} 83.295% {transform:scale(1.017)} 84.409% {transform:scale(1.0237)} 85.523% {transform:scale(1.031)} 86.636% {transform:scale(1.0389)} 87.75% {transform:scale(1.0473)} 88.864% {transform:scale(1.056)} 89.977% {transform:scale(1.0648)} 91.091% {transform:scale(1.0736)} 92.205% {transform:scale(1.0823)} 93.318% {transform:scale(1.0907)} 94.432% {transform:scale(1.0987)} 95.545% {transform:scale(1.1061)} 96.659% {transform:scale(1.1127)} 97.773% {transform:scale(1.1185)} 98.886% {transform:scale(1.1233)} 100% {transform:scale(1.1269)}}
+@keyframes fl-words-steel {0% {opacity:0} 81.364% {opacity:0;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 85% {opacity:1} 100% {opacity:1}}
+@keyframes fl-shift-steel {0% {translate:0 18px} 81.364% {translate:0 18px;animation-timing-function:cubic-bezier(.3333,0,.6667,1)} 85% {translate:0 0} 100% {translate:0 0}}
 }
