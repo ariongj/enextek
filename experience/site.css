@@ -1147,7 +1147,7 @@ input:disabled, select:disabled { background: var(--bg-2); color: var(--muted); 
 .flagship-stage{display:block;position:absolute;inset:0;overflow:hidden;touch-action:pan-y}
 .flagship-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .flagship-image.selected{opacity:1}
-.flagship-credit{position:absolute;bottom:.65rem;right:.65rem}.flagship-credit .credit{position:static;background:#10261dd9;color:#fff;border:0}
+.flagship-credit{position:absolute;z-index:2;bottom:.65rem;right:.65rem}.flagship-credit .credit{position:static;background:#10261dd9;color:#fff;border:0}
 .footer-build-credit{display:block;padding-bottom:1.5rem;font-size:.9rem}
 @media(prefers-reduced-motion:no-preference){
  .landscape-intro h1,.landscape-intro p,.landscape-intro .actions{animation:enx-rise .7s cubic-bezier(.2,.72,.25,1) backwards}
@@ -1156,8 +1156,8 @@ input:disabled, select:disabled { background: var(--bg-2); color: var(--muted); 
  .landscape-point i{animation:enx-beacon 2.2s ease-out 2}.point-hydro i{animation-delay:.35s}.point-steel i{animation-delay:.65s}
  .landscape-point,.landscape-primary,.landscape-secondary{transition:box-shadow .25s,background .25s}
  .landscape-primary:hover,.landscape-secondary:hover{box-shadow:0 5px 15px #1b432a29}
- .flagship-image{transform:scale(1.035);transition:opacity .14s ease,transform .18s cubic-bezier(.2,.65,.25,1)}
- .flagship-image.selected{transform:scale(1)}
+ .flagship-image{transform:scale(1.035);transition:opacity 0s linear .18s,transform 0s linear .18s}
+ .flagship-image.selected{z-index:1;transform:scale(1);transition:opacity .14s ease,transform .18s cubic-bezier(.2,.65,.25,1)}
  .flagship-picker::after{transition:transform .16s cubic-bezier(.22,.74,.16,1)}
  .flagship-copy h3,.flagship-copy .flagship-rating,.flagship-copy .flagship-scope{animation:enx-rise .16s cubic-bezier(.22,.74,.16,1) backwards}
  .route-home [role="tabpanel"]:not([hidden]) .pcard{animation:enx-rise .16s ease-out backwards}

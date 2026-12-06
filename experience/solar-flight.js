@@ -26,9 +26,10 @@
     sr: ['Илустрација','Батеријски модули','Лопатице кола','Вијчани спој','Цео приказ','Челични лукови прате профил тунела и подупиру стену током ископавања.','Пројекат у Порту'],
     mk: ['Илустрација','Батериски модули','Лопатки на колото','Спој со завртки','Целосен приказ','Челичните лакови го следат профилот на тунелот и ја потпираат карпата при ископувањето.','Проектот во Порто']
   };
+  // Each light is its own small element so its blinking is handled by the graphics layer, not redrawn with the photograph.
   function cabinetLights() {
     const lights = [267,335,404,472,541,609,678,747];
-    return `<svg class="cabinet-lights" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g>${lights.map((y,i)=>`<ellipse cx="1113" cy="${y}" rx="13" ry="3" style="--delay:${i*-.51}s"/>`).join('')}</g></svg>`;
+    return `<div class="cabinet-lights" aria-hidden="true"><div class="cabinet-box">${lights.map((y,i)=>`<i style="top:${((y-3)/10.24).toFixed(3)}%;--delay:${(i*-.51).toFixed(2)}s"></i>`).join('')}</div></div>`;
   }
   const sceneAlts = {
     sq:['Kabinet i hapur me module baterish pranë paneleve diellore.','Rotor Pelton me kupa të dyfishta metalike në sallën e turbinave.','Harqe çeliku të lidhura me bulona mbështesin hyrjen e tunelit.'],
@@ -61,24 +62,16 @@
       </article>`;
     }).join('');
   }
-  // Coordinates follow the glass faces in the meadow artwork at half resolution.
+  // The glint is masked to the glass faces of the meadow artwork (traced at half resolution) and moves on the graphics layer.
   function reflection() {
-    return `<svg class="flight-sun" viewBox="0 0 1086 362" aria-hidden="true" focusable="false">
-      <defs>
-        <clipPath id="flight-glass"><path d="M90 185L657 218 824 266 263 301Z M716 232L753 229 957 235 986 248 797 255Z"/></clipPath>
-        <radialGradient id="flight-glow"><stop stop-color="#fffce2" stop-opacity=".83"/><stop offset=".14" stop-color="#ffefc2" stop-opacity=".64"/><stop offset=".42" stop-color="#ffeaca" stop-opacity=".31"/><stop offset="1" stop-color="#d4e7ff" stop-opacity="0"/></radialGradient>
-        <radialGradient id="flight-flare"><stop stop-color="#fff" stop-opacity=".96"/><stop offset=".19" stop-color="#fff9d8" stop-opacity=".86"/><stop offset="1" stop-color="#fff4cc" stop-opacity="0"/></radialGradient>
-      </defs>
-      <g clip-path="url(#flight-glass)"><g class="flight-sunlight">
-        <ellipse cx="0" cy="0" rx="140" ry="30" fill="url(#flight-glow)" transform="rotate(-7)"/>
-        <ellipse cx="0" cy="0" rx="42" ry="4" fill="url(#flight-flare)" transform="rotate(-7)"/>
-        <ellipse cx="0" cy="0" rx="6" ry="7" fill="url(#flight-flare)"/>
-      </g></g></svg>`;
+    return '<div class="flight-sun" aria-hidden="true"><i class="flight-sunlight"><b></b></i></div>';
   }
   function turbine(i) {
     const id = 'turbine-' + i;
     const blades = [0,120,240].map(a => '<g transform="rotate(' + a + ')"><path fill="url(#' + id + 'b)" d="M-2.5 1Q-5 -10 -4 -23L.4 -96Q1 -101 2 -96L3 -22Q4 -9 2 0Z"/><path fill="#748274" opacity=".4" d="M-2.5 -2L0 -90L-3 -14Z"/></g>').join('');
-    return '<svg aria-hidden="true" class="flight-turbine turbine-' + i + '" viewBox="0 0 210 280"><defs><linearGradient id="' + id + 't"><stop stop-color="#9ca39a"/><stop offset=".43" stop-color="#f9f9ee"/><stop offset=".68" stop-color="#e3e5d8"/><stop offset="1" stop-color="#a3ada4"/></linearGradient><linearGradient id="' + id + 'b"><stop stop-color="#8a948a"/><stop offset=".4" stop-color="#c6ccbd"/><stop offset=".72" stop-color="#f3f3e8"/><stop offset="1" stop-color="#bec4b4"/></linearGradient></defs><path fill="url(#' + id + 't)" d="M102.5 100h5l3.3 180h-11.3Z"/><g transform="translate(105 101)"><g class="flight-rotor">' + blades + '<circle r="4.4" fill="#b5bcae"/><circle cx="-1" cy="-1" r="2.6" fill="#ebecdf"/></g></g></svg>';
+    // Tower and rotor are separate drawings: the rotor turns as a whole element, so the browser never repaints the blades.
+    return '<div class="flight-turbine turbine-' + i + '"><svg class="turbine-tower" viewBox="0 0 210 280" focusable="false"><defs><linearGradient id="' + id + 't"><stop stop-color="#9ca39a"/><stop offset=".43" stop-color="#f9f9ee"/><stop offset=".68" stop-color="#e3e5d8"/><stop offset="1" stop-color="#a3ada4"/></linearGradient></defs><path fill="url(#' + id + 't)" d="M102.5 100h5l3.3 180h-11.3Z"/></svg>' +
+      '<div class="flight-rotor"><svg viewBox="-105 -105 210 210" focusable="false"><defs><linearGradient id="' + id + 'b"><stop stop-color="#8a948a"/><stop offset=".4" stop-color="#c6ccbd"/><stop offset=".72" stop-color="#f3f3e8"/><stop offset="1" stop-color="#bec4b4"/></linearGradient></defs>' + blades + '<circle r="4.4" fill="#b5bcae"/><circle cx="-1" cy="-1" r="2.6" fill="#ebecdf"/></svg></div></div>';
   }
   function html(d) {
     const l = labels[d.lang] || labels.en;
@@ -94,7 +87,7 @@
         </div>
         <div class="flight-detail" inert aria-hidden="true"><h2>${l[3]}</h2><p>${l[4]}</p></div>
         <div class="flight-case" inert aria-hidden="true">
-          <picture><source media="(max-width:700px)" srcset="${d.base}assets/cases/flagship-solar-small.webp"><img alt="${d.photoAlt}" width="2000" height="827" src="${d.base}assets/cases/flagship-solar.webp" loading="lazy"></picture>
+          <picture><source media="(max-width:700px)" srcset="${d.base}assets/cases/flagship-solar-small.webp"><img alt="${d.photoAlt}" width="2000" height="827" src="${d.base}assets/cases/flagship-solar.webp" decoding="async" loading="lazy"></picture>
           <div class="flight-case-copy"><span>Solis <b aria-hidden="true">·</b> ${d.place}</span><h2>${d.project}</h2><p>${d.capacity}</p><a href="#project-${d.id}">${d.open}</a></div>
         </div>
         ${sectorScenes(d,c)}
@@ -111,16 +104,51 @@
   let cleanup = () => {};
   function mount(section) {
     const pin = section.querySelector('.flight-pin');
-    const scenes = Array.from(section.querySelectorAll('.energy-scene'));
+    const view = section.querySelector('.flight-view');
+    const meadow = section.querySelector('.flight-meadow');
+    const turbines = section.querySelector('.flight-turbines');
+    const intro = section.querySelector('.flight-intro');
+    const detail = section.querySelector('.flight-detail');
+    const flightCase = section.querySelector('.flight-case');
+    const caseImage = flightCase.querySelector('img');
+    const caseCopy = flightCase.querySelector('.flight-case-copy');
+    const scenes = Array.from(section.querySelectorAll('.energy-scene')).map(el => ({el, camera:el.querySelector('.scene-camera'), plate:el.querySelector('.energy-plate'), caption:el.querySelector('figcaption'), inspect:el.querySelector('.scene-inspect')}));
     for (const scene of scenes) {
-      const image = scene.querySelector('.scene-camera img');
+      const image = scene.el.querySelector('.scene-camera img');
       if (image.decode) image.decode().catch(() => {});
     }
-    const layers = [section.querySelector('.flight-intro'),section.querySelector('.flight-detail'),section.querySelector('.flight-case'),...scenes];
+    const layers = [intro,detail,flightCase,...scenes.map(scene=>scene.el)];
     const stops = Array.from(section.querySelectorAll('[data-flight-stop]'));
     const pause = section.querySelector('.flight-pause');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const view = section.querySelector('.flight-view');
+    // On phones each change of picture plays as a short CSS animation, which the phone runs on its graphics chip,
+    // instead of being redrawn on every scroll step. Desktops keep following the scroll frame by frame.
+    const touch = matchMedia('(hover: none) and (pointer: coarse)');
+    let frame = 0, selected = -1, paused = false, manualProgress = 0, progress = 0, geo = null;
+    // Sizes are read once, and again only when something is resized, so scrolling never makes the browser re-measure the page.
+    function measure() {
+      const bounds = section.getBoundingClientRect();
+      const top = parseFloat(getComputedStyle(pin).top) || 0;
+      const docTop = bounds.top + scrollY;
+      geo = {top, docTop, docBottom: docTop + bounds.height, start: docTop - top, span: Math.max(1, bounds.height - pin.offsetHeight)};
+    }
+    // Every value is written only when it changes; transforms and opacity go straight to the element that moves.
+    let written = new WeakMap();
+    function put(el, prop, value) {
+      let seen = written.get(el);
+      if (!seen) written.set(el, seen = {});
+      if (seen[prop] === value) return;
+      seen[prop] = value;
+      if (prop.charCodeAt(0) === 45) el.style.setProperty(prop, value); else el.style[prop] = value;
+    }
+    const flags = {};
+    function flag(name, on) {
+      if (flags[name] === on) return;
+      flags[name] = on;
+      section.classList.toggle(name, on);
+    }
+    const r3 = n => Math.round(n * 1000) / 1000;
+    const r1 = n => Math.round(n * 10) / 10;
     let swipeStart = null;
     function touchStart(e) {
       swipeStart = null;
@@ -138,48 +166,94 @@
       if(next>=0 && next<stops.length) seek(stopsAt[next]);
     }
     function cancelSwipe(){swipeStart=null;}
-    let frame = 0, selected = -1, paused = false, manualProgress = 0, progress = 0;
     function staticMode() { return motion.matches || paused; }
+    function stepped() { return touch.matches && !motion.matches; }
+    let step = -1, steppedOn = null, leaveTimer = 0;
+    // Drop every value the frame-by-frame mode wrote, so the stylesheet decides alone.
+    function clearInline() {
+      [meadow,turbines,intro,detail,flightCase,caseImage,caseCopy].forEach(el => el.removeAttribute('style'));
+      scenes.forEach(scene => [scene.el,scene.plate,scene.caption,scene.inspect,scene.camera].forEach(el => el.removeAttribute('style')));
+      scenes.forEach(scene => scene.el.classList.remove('is-current','is-leaving'));
+      written = new WeakMap();
+      step = -1;
+      delete section.dataset.step;
+    }
+    function stepTo(state) {
+      if (state === step) return;
+      const before = step;
+      step = state;
+      section.dataset.step = String(state);
+      scenes.forEach((scene,i) => {
+        const mine = state === i+3;
+        // The picture being left stays fully drawn underneath while the next one fades in over it.
+        if (before === i+3 && !mine && state >= 3) scene.el.classList.add('is-leaving');
+        if (mine) scene.el.classList.remove('is-leaving');
+        scene.el.classList.toggle('is-current', mine);
+        if (!mine) setDetail(scene.el,false);
+      });
+      clearTimeout(leaveTimer);
+      const settle = () => scenes.forEach(scene => scene.el.classList.remove('is-leaving'));
+      // Back on the meadow every chapter picture simply fades away; between chapters the old one goes once the new one covers it.
+      if (state < 3) settle(); else leaveTimer = setTimeout(settle, 520);
+    }
     function update() {
       frame = 0;
-      const bounds = section.getBoundingClientRect();
-      const top = parseFloat(getComputedStyle(pin).top) || 0;
-      const span = Math.max(1, bounds.height - pin.offsetHeight);
-      const p = staticMode() ? manualProgress : Math.max(0,Math.min(1,(top-bounds.top)/span));
+      if (!geo) measure();
+      const y = scrollY;
+      const p = staticMode() ? manualProgress : Math.max(0,Math.min(1,(y-geo.start)/geo.span));
       progress = p;
       const solar = Math.min(1,p/.31);
-      const set = (name,v)=>pin.style.setProperty('--'+name,v);
-      const flight = ramp(0,.78,solar);
-      set('flight-scale',1+1.42*flight);
-      set('flight-pan',(-5*flight)+'%');
-      set('turbine-scale',1+.32*flight);
-      set('intro-alpha',1-ramp(.01,.21,solar));
-      set('intro-y',(-55*ramp(0,.25,solar))+'px');
-      set('detail-alpha',ramp(.19,.34,solar)*(1-ramp(.55,.70,solar)));
-      set('case-alpha',ramp(.59,.84,solar));
-      set('case-scale',1.085-.085*ramp(.59,1,solar));
-      scenes.forEach((scene,i)=>{
-        const start = sectorStarts[i+1], end = sectorStarts[i+2] || 1;
-        const reveal = ramp(start-.04,start+.04,p);
-        const travel = ramp(start-.04,end+.025,p);
-        scene.style.opacity = reveal;
-        scene.style.visibility = reveal > 0 && p <= end+.041 ? 'visible' : 'hidden';
-        scene.style.setProperty('--scene-shift',(18*(1-reveal))+'px');
-        scene.style.setProperty('--scene-zoom',1+.13*travel);
-        if (reveal === 0 || p > end+.041) setDetail(scene,false);
-      });
+      const phone = stepped();
+      if (phone !== steppedOn) { steppedOn = phone; clearInline(); flag('flight-stepped', phone); }
+      if (!phone) scrub(p, solar);
       let chapter = 0;
       for (let i=1;i<sectorStarts.length;i++) if (p>=sectorStarts[i]) chapter=i;
       const active = chapter ? chapter+2 : solar < .22 ? 0 : solar < .71 ? 1 : 2;
+      if (phone) stepTo(active);
       if (selected !== active) {
         selected = active;
         layers.forEach((el,i)=>{el.inert=i!==active;el.setAttribute('aria-hidden',String(i!==active));});
         stops.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===chapter)));
       }
-      section.classList.toggle('flight-away', chapter>0 || bounds.bottom <= top || bounds.top >= innerHeight);
-      section.classList.toggle('flight-past-solar', p >= sectorStarts[1] + .04);
+      const away = geo.docBottom - y <= geo.top || geo.docTop - y >= innerHeight;
+      flag('flight-away', chapter>0 || away);
+      flag('flight-past-solar', phone ? active >= 3 : p >= sectorStarts[1] + .04);
+    }
+    function scrub(p, solar) {
+      const flight = ramp(0,.78,solar);
+      put(meadow,'transform','translateX(-50%) scale('+r3(1+1.42*flight)+') translateX('+r3(-5*flight)+'%)');
+      put(turbines,'transform','scale('+r3(1+.32*flight)+')');
+      put(intro,'opacity',String(r3(1-ramp(.01,.21,solar))));
+      put(intro,'--intro-y',r1(-55*ramp(0,.25,solar))+'px');
+      // The Tengger photograph arrives like the chapter pictures: it dissolves in, the words swap halves, and it slowly zooms in.
+      const caseAt = .22, caseIn = ramp(caseAt-.04,caseAt+.04,p), caseWords = ramp(caseAt,caseAt+.04,p);
+      put(detail,'opacity',String(r3(ramp(.19,.34,solar)*(1-ramp(caseAt-.04,caseAt,p)))));
+      put(flightCase,'opacity',caseIn > 0 ? String(r3(caseIn)) : !staticMode() && p > caseAt-.14 ? '0.002' : '0');
+      put(caseImage,'transform','scale('+r3(1+.13*ramp(caseAt-.04,sectorStarts[1]+.025,p))+')');
+      put(caseCopy,'transform','translateY('+r1(18*(1-caseWords))+'px)');
+      // While one picture dissolves into the next, the old words leave in the first half and the new ones arrive in the second, so two texts never overlap.
+      put(caseCopy,'opacity',String(r3(caseWords*(1-ramp(sectorStarts[1]-.04,sectorStarts[1],p)))));
+      scenes.forEach((scene,i)=>{
+        const start = sectorStarts[i+1], end = sectorStarts[i+2] || 1;
+        const reveal = ramp(start-.04,start+.04,p);
+        const travel = ramp(start-.04,end+.025,p);
+        const shown = reveal > 0 && p <= end+.041;
+        // The next chapter is drawn a little before it fades in, nearly transparent, so its photograph is ready in time.
+        const warm = !shown && !staticMode() && p > start-.14 && p <= start-.04;
+        put(scene.el,'visibility',shown || warm ? 'visible' : 'hidden');
+        put(scene.el,'opacity',shown ? String(r3(reveal)) : warm ? '0.002' : '0');
+        const next = sectorStarts[i+2];
+        const words = String(r3(ramp(start,start+.04,p)*(next ? 1-ramp(next-.04,next,p) : 1)));
+        put(scene.plate,'--scene-shift',r1(18*(1-ramp(start,start+.04,p)))+'px');
+        put(scene.plate,'opacity',words);
+        put(scene.caption,'opacity',words);
+        put(scene.inspect,'opacity',words);
+        put(scene.camera,'transform','scale('+r3(1+.13*travel)+')');
+        if (reveal === 0 || p > end+.041) setDetail(scene.el,false);
+      });
     }
     function queue() { if (!frame) frame = requestAnimationFrame(update); }
+    function remeasure() { measure(); queue(); }
     function setDetail(scene,open) {
       if (scene.classList.contains('is-detail') === open) return;
       scene.classList.toggle('is-detail',open);
@@ -192,12 +266,12 @@
       const scene=e.target.closest('.energy-scene.is-detail');
       if (scene) {setDetail(scene,false);scene.querySelector('.scene-inspect').focus({preventScroll:true});}
     }
+    // A chapter button or a swipe jumps straight to the chapter.
     function seek(position) {
       manualProgress = position;
       if (!staticMode()) {
-        const y = section.offsetHeight - pin.offsetHeight;
-        const top = parseFloat(getComputedStyle(pin).top) || 0;
-        window.scrollTo({top:scrollY + section.getBoundingClientRect().top-top+y*position, behavior:'instant'});
+        measure();
+        window.scrollTo({top:Math.round(geo.start + geo.span * position), behavior:'instant'});
       }
       update();
     }
@@ -206,6 +280,7 @@
       pause.hidden = motion.matches;
       pause.setAttribute('aria-pressed',String(paused));
       pause.title = pause.getAttribute('aria-label') || '';
+      measure();
       update();
     }
     function click(e) {
@@ -223,19 +298,26 @@
       seek(position);
       if(paused) section.scrollIntoView({block:'start',behavior:'instant'});
     }
+    const resized = typeof ResizeObserver === 'function' ? new ResizeObserver(remeasure) : null;
+    if (resized) resized.observe(section);
     section.addEventListener('click',click);
     view.addEventListener('touchstart',touchStart,{passive:true});
     view.addEventListener('touchend',touchEnd,{passive:true});
     view.addEventListener('touchcancel',cancelSwipe);
     section.addEventListener('keydown',keydown);
     addEventListener('scroll',queue,{passive:true});
-    addEventListener('resize',queue);
+    addEventListener('resize',remeasure);
+    addEventListener('load',remeasure);
     motion.addEventListener('change',applyMode);
+    touch.addEventListener('change',applyMode);
     applyMode();
     cleanup = () => {
       cancelAnimationFrame(frame);
-      removeEventListener('scroll',queue);removeEventListener('resize',queue);
+      if (resized) resized.disconnect();
+      removeEventListener('scroll',queue);removeEventListener('resize',remeasure);removeEventListener('load',remeasure);
       motion.removeEventListener('change',applyMode);
+      touch.removeEventListener('change',applyMode);
+      clearTimeout(leaveTimer);
       section.removeEventListener('click',click);
       view.removeEventListener('touchstart',touchStart);
       view.removeEventListener('touchend',touchEnd);
