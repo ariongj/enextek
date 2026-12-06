@@ -144,7 +144,8 @@
 }
 
 /* The chapter scenes share the solar opening's daylight and native scroll camera. */
-.flight:not(.flight-static) {height:calc(320svh + var(--flight-hold) * (320svh - var(--flight-pin-h)))}
+/* Behind @supports: a browser without svh would otherwise throw the whole height away (it contains var()) instead of keeping 264vh. */
+@supports (height:1svh) {.flight:not(.flight-static) {height:calc(320svh + var(--flight-hold) * (320svh - var(--flight-pin-h)))}}
 .energy-scene {
   position:absolute;inset:0;z-index:4;isolation:isolate;overflow:hidden;
   background:#fff;color:#203e30;visibility:hidden;opacity:0;
@@ -208,7 +209,7 @@
   .scene-inspect {right:10px;bottom:10px}
 }
 @media(max-width:700px) {
-  .flight:not(.flight-static) {height:calc(285svh + var(--flight-hold) * (285svh - var(--flight-pin-h)))}
+  @supports (height:1svh) {.flight:not(.flight-static) {height:calc(285svh + var(--flight-hold) * (285svh - var(--flight-pin-h)))}}
   .flight-bar {display:grid;grid-template-columns:1fr auto;gap:0;padding:0 12px}
   .flight-stops {grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-bottom:1px solid #e6ebe6}
   .flight-stops button {justify-content:center;font-size:.8rem;padding:2px 3px;overflow-wrap:anywhere}
