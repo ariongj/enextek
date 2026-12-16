@@ -73,7 +73,7 @@ body .atlas-plane {transition-duration:.18s}
 .ed-area:hover h3{color:var(--signal)}.ed-area:last-child{border-bottom:1px solid #536456}
 .ed-end{display:flex;justify-content:space-between;gap:2rem;align-items:center;padding-block:clamp(3.5rem,6vw,7rem)}
 .ed-end h2{margin-bottom:0}.ed-studio-link{padding-block:1.4rem}
-.cat-hero{background:#ecf0e5}.cat-hero figure{border-color:#aac65c}.cat-hero .cat-lead h1{font-weight:540}
+.cat-hero{background:#ecf0e5}.cat-hero figure{border-color:var(--signal)}.cat-hero .cat-lead h1{font-weight:540}
 .cat-hero picture{display:block}.cat-hero figcaption{background:#15251fd9;color:white}.cat-rail{background:var(--paper)}
 .cat-bar select,.cat-photo,.cat-item,.cat-ref{border-radius:0}
 .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -100,7 +100,7 @@ body:is([data-page="brief"],[data-page="partners"],[data-page="sectors"]) .leadl
   .ed-network{display:block}.ed-logos{justify-content:space-between;gap:.65rem;margin-top:1rem}.ed-logos img{width:clamp(48px,16vw,90px);height:28px}
   .ed-focus{grid-template-columns:1fr;gap:1.6rem;padding-block:3.5rem}.ed-focus figure img{aspect-ratio:1.4}
   .ed-area{grid-template-columns:1fr auto;gap:.65rem}.ed-area p{grid-column:1;grid-row:2}.ed-go{grid-column:2;grid-row:1/3}
-  .ed-end{align-items:start;flex-direction:column}.cat-grid{grid-template-columns:1fr}.cat-hero figure{border-color:#aac65c}
+  .ed-end{align-items:start;flex-direction:column}.cat-grid{grid-template-columns:1fr}.cat-hero figure{border-color:var(--signal)}
 }
 @media(max-width:360px){.cover-bottom nav{gap:.8rem}.cover-title{font-size:3.4rem}.cat-item{grid-template-columns:75px minmax(0,1fr)}}
 .ed-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
@@ -126,4 +126,118 @@ body:is([data-page="brief"],[data-page="partners"],[data-page="sectors"]) .leadl
   body .atlas-sectors a[aria-current="page"] {background:var(--signal);color:#04070b}
   body .atlas-spread {border-radius:0}
   body .detailtop .feature .textlink {text-decoration-color:var(--signal);text-underline-offset:.3em}
+}
+
+/* Shared palette for standalone installations, the equipment studio and the project catalogue. */
+@media screen {
+  html {background:#060809;color-scheme:dark}
+  body {
+    --ink:#f6f8fb; --paper:#060809; --mist:#10161c; --muted:#b7c2cb; --rule:#ffffff26;
+    --blue:var(--signal); color:var(--ink);background:var(--paper)
+  }
+  body:is([data-page$="-hydro"],[data-page*="koch-"]) {--signal:#69c6ff;--horizon:#082942}
+  body:is([data-page$="-steel"],[data-page*="atom"],[data-page$="cemesan"],[data-page$="eurotray"]) {--signal:#f1f3f5;--horizon:#272b2e}
+  body[data-page] {--blue:var(--signal)}
+  body :is(input,textarea,select,button) {color:inherit}
+  body :is(.pageintro,.cat-hero,.detailtop,.atlas-page) {background:radial-gradient(ellipse 68% 540px at 93% 28%,var(--horizon),transparent),#060809}
+  body :is(.briefband,.equipment,.pale,.cat-rail,.field,.ed-end) {background:#0d1318;color:var(--ink);border-color:var(--rule)}
+  .pageintro .crumb,body .cat-lead p,.briefgrid label,body .cat-item p,body .cat-ref p,body .cat-ref figure figcaption,
+  body :is(.component-note p,.atlas-brief p,.kit-list small,.ed-focus-copy>p:not(.ed-label)) {color:var(--muted)}
+  body :is(.cat-maker,.cat-lead .label,.cat-body .label,.briefband .label,.kit-list button,.atlas-suppliers h3,.ed-label,.cat-rail a:hover,.cat-related a:hover) {color:var(--signal)}
+  body .btn.ink,body .btn.accent,body .filters [aria-pressed=true],body .tour-stops button[aria-pressed=true] {background:var(--signal);color:#060809;border-color:var(--signal)}
+  body .btn.ink:hover,body .btn.accent:hover {background:white;color:#060809}
+  body :is(.cat-path,.cat-bar select,.cat-item,.cat-ref,.cat-basket,.filters button,.outline,.search,.kit-list,.partner,.system-view,
+    .briefgrid aside,.briefgrid input,.briefgrid textarea,.briefgrid select,.detailtop .photo-choices,.atlas-spread,.plate-controls) {
+    background:#11181e;color:var(--ink);border-color:var(--rule)
+  }
+  body .search input {color:white;background:transparent}
+  body .briefgrid :is(input,select,textarea) {border-color:#57636d}
+  body .cat-path:is(:hover,:focus-visible),body .filters button:hover,body .outline:hover {background:#1c2933;color:white}
+  body .directory-logo {background:white;padding:8px}
+  body .cat-rail {border-bottom:1px solid var(--rule)}
+  body .cat-hero .cat-lead h1,body .leadlayout h1 {font-weight:550;letter-spacing:-.047em;line-height:1.05}
+  body .atlas-spread {box-shadow:none;border:1px solid var(--rule)}
+  body .atlas-sidebar {background:linear-gradient(150deg,#11191f,#090d10);border-color:var(--rule)}
+  body .atlas-board figcaption {background:#0b0e12;color:#bfd0d7;border-color:var(--rule)}
+  body .atlas-legend {background:#0b0e12}
+  body .atlas-legend a,body .detailtop .photo-choices button {border-color:var(--rule);min-height:42px}
+  body .atlas-legend a span {color:var(--signal)}
+  body .atlas-legend a:is(:hover,[aria-current="true"]),body .detailtop .photo-choices button:is(:hover,[aria-pressed="true"]),
+  body .plate-controls button:is(:hover,[aria-pressed=true]) {background:#ffffff0d;border-color:var(--signal);color:var(--signal)}
+  body .atlas-pin {background:#060809;box-shadow:0 0 0 5px #0004}
+  body .atlas-pin:is(:hover,[aria-current="true"]) {color:var(--dark);background:var(--signal);border-color:#060809;box-shadow:0 0 0 5px #ffffff55}
+  body .atlas-add,body .atlas-sidebar .atlas-add {color:var(--signal);border-color:var(--signal);background:transparent;min-height:44px}
+  body .atlas-add[aria-pressed=true] {background:var(--signal);color:var(--dark)}
+  body .atlas-part-title img {border-radius:2px}
+  body .atlas-brief {border-color:var(--rule)}
+  body .atlas-picture {background:#211f1d}
+  body .atlas-picture #atlas-zoom {background:#070b0fdd;color:white;border-color:#ffffff66}
+  body .cat-photo.contain {background:#e3e9eb}
+  body .model-control button,body .tour-stops button {color:white;background:#11181e;border:1px solid #ffffff44}
+  body .model-control button:is(:hover,:focus-visible),body .tour-stops button:hover {background:#26313b}
+  body .model-control #tour {background:var(--signal);color:#060809}
+  body .atlas-download a {color:white}
+  body .enextek-exhibit {
+    --paper:#060809;--ink:#fff;--deep:#080d10;--muted:#bec8ce;
+    --line:#ffffff26;--copper:var(--signal);--rust:var(--signal);
+    color:var(--ink);background:var(--paper);
+  }
+  body .enextek-exhibit:has(.study-tile:nth-child(2)[aria-pressed=true]) {--signal:#69c6ff}
+  body .enextek-exhibit:has(.study-tile:nth-child(3)[aria-pressed=true]) {--signal:#f1f3f5}
+  body .enextek-exhibit .action-solid:hover {background:white}
+  body .enextek-exhibit :is(.bench,.bench-side,.bench-head button,.study-film-button:hover,.cta,.secondary) {
+    background:#11181e;border-color:#ffffff36;color:white
+  }
+  body .enextek-exhibit .work-surface {background:#121a20 radial-gradient(#34434a .8px,transparent 1px);background-size:14px 14px}
+  body .enextek-exhibit :is(.bench-head .meta,.bench-foot,.bench-side>.meta) {color:#cfdae2}
+  body .enextek-exhibit .component-list [aria-pressed=true],body .enextek-exhibit .part-copy .end-link {color:var(--signal)}
+  body .enextek-exhibit .component-list [aria-pressed=true] i {background:var(--signal);border-color:var(--signal)}
+  body .enextek-exhibit .bench-side {border-left:1px solid var(--rule)}
+  @media(max-width:700px) {
+    body .atlas-legend {display:grid;grid-template-columns:1fr 1fr;padding:12px}
+    body .atlas-legend a {padding:.5rem;font-size:.84rem;overflow-wrap:anywhere}
+    body .atlas-sidebar {border-left:0}
+    body .cat-hero h1 {overflow-wrap:anywhere}
+  }
+}
+
+@media screen {
+  body .skip {color:#060809}
+  body .cat-hero {color:var(--ink);border-color:var(--rule)}
+  body .cat-item {padding:clamp(14px,1.4vw,24px)}
+  body .cat-item dl div {border-color:var(--rule)}
+  body .cat-item .cat-photo {margin:0;align-self:start}
+  body .cat-item .cat-item-copy {padding:0}
+  body .pin i {color:#060809}
+  body .model-control span {color:var(--muted)}
+  body .filters button[aria-pressed=true] {color:var(--dark);background:var(--signal);border-color:var(--signal)}
+  body .partner {padding:clamp(16px,2vw,34px);border:1px solid var(--rule)}
+  body .partner:hover {border-color:var(--signal)}
+  body .partner .directory-logo {background:#edf1f3;width:fit-content;max-width:100%;height:62px;padding:9px 15px}
+  body .directory-logo img {max-height:44px;max-width:100%;mix-blend-mode:multiply}
+  body .directory-logo:has(img[src*="solarkit"]) {background:#10191c}
+  body .directory-logo img[src*="solarkit"] {mix-blend-mode:normal}
+  body .partner .titlerow {margin-top:14px}
+  body .photo-stage.studio {background:#d7dfe4}
+  body .photo-stage.studio img {mix-blend-mode:multiply}
+  body .detailtop .photo-choices button:not([aria-pressed=true]),body .plate-controls button:not([aria-pressed=true]) {color:#ced9e0}
+  body .atlas-legend a {color:#d6dfe3}
+  @media(max-width:600px) {
+    body .cat-item {gap:14px;grid-template-columns:minmax(0,1fr)}
+    body .cat-item .cat-photo {width:100%;aspect-ratio:1.7}
+  }
+}
+
+@media screen {
+  body .cat-path, body .cat-path:is(:hover,:focus-visible) {background:linear-gradient(90deg,#02060af0,#070a0dc7 52%,#080c1154),var(--setting) center / cover;min-height:190px;display:flex;flex-direction:column;align-items:start;justify-content:end;padding:clamp(18px,2vw,32px);border-top:0;border-bottom:2px solid #ffffff28}
+  body .cat-path:is(:hover,:focus-within) {border-color:var(--signal)}
+  body .cat-path span:last-child {color:var(--signal)}
+  body[data-page=sector-hydro] .cat-path:first-child {--setting:url(assets/catalog/kochendoerfer/hall.webp)}
+  body[data-page=sector-hydro] .cat-path:nth-child(2) {--setting:url(assets/manufacturers/kochendoerfer/kaplan-turbinen-1.webp)}
+  body[data-page=sector-solar] .cat-path:first-child {--setting:url(assets/manufacturers/solis/roof.webp)}
+  body[data-page=sector-solar] .cat-path:nth-child(2) {--setting:url(assets/manufacturers/solis/ci-roofs.webp)}
+  body[data-page=sector-solar] .cat-path:nth-child(3) {--setting:url(assets/editorial/solar.webp)}
+  body[data-page=sector-steel] .cat-path:first-child {--setting:url(assets/partners/atompoles.webp)}
+  body[data-page=sector-steel] .cat-path:nth-child(2) {--setting:url(assets/partners/eurotray.webp)}
+  body[data-page=sector-steel] .cat-path:nth-child(3) {--setting:url(assets/manufacturers/atomsteel/welding.webp)}
 }

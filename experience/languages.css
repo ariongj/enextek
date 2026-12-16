@@ -22,3 +22,8 @@ html:is(:lang(sr),:lang(mk)){--font-display:"IBM Plex Sans","Segoe UI",sans-seri
 html:is(:lang(sr),:lang(mk)) .display,html:is(:lang(sr),:lang(mk)) .h2{font-family:var(--font-display)}
 html:is(:lang(sr),:lang(mk)) body{font-family:"IBM Plex Sans","Segoe UI",sans-serif}
 html:is(:lang(de),:lang(it),:lang(sr),:lang(mk)) :is(h1,h2,h3,.display){overflow-wrap:break-word;hyphens:auto}
+@media screen {
+  .locale-menu .locale-list {background:#10161c;color:#f1f5f7;border:1px solid #ffffff38;box-shadow:0 16px 50px #0006}
+  .locale-menu .locale-list :is([aria-current=true],[aria-pressed=true]) {background:#213029}
+  .locale-menu .locale-list :is(button,a):is(:hover,:focus-visible) {background:#26333d}
+}

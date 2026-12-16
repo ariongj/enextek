@@ -1,12 +1,12 @@
 (function () {
   'use strict';
   const labels = {
-    sq: ['Peizazhi', 'Panelet', 'Projekti', 'Fusha fotovoltaike', 'Qelizat e modulit e kthejnë dritën në energji elektrike. Inverteri e përshtat rrymën për rrjetin.', 'Ndalo lëvizjen', 'Rifillo lëvizjen', 'Panele diellore dhe turbina ere në mal në agim. Pamje ilustruese.'],
-    en: ['Landscape', 'Panels', 'Project', 'The photovoltaic array', 'The cells in each module turn sunlight into electricity. An inverter converts the current for the grid.', 'Pause motion', 'Resume motion', 'Illustrative view of solar panels and wind turbines on a mountainside at sunrise.'],
-    it: ['Paesaggio', 'Pannelli', 'Progetto', 'Il campo fotovoltaico', 'Le celle di ogni modulo trasformano la luce solare in energia elettrica. Un inverter converte la corrente per la rete.', 'Pausa animazione', 'Riprendi animazione', 'Pannelli solari e turbine eoliche in montagna all’alba. Vista illustrativa.'],
-    de: ['Landschaft', 'Module', 'Projekt', 'Das Solarfeld', 'Die Zellen jedes Moduls wandeln Sonnenlicht in Strom um. Ein Wechselrichter erzeugt daraus Wechselstrom für das Netz.', 'Bewegung anhalten', 'Bewegung fortsetzen', 'Solarmodule und Windräder am Berghang bei Sonnenaufgang. Beispielansicht.'],
-    sr: ['Predeo', 'Paneli', 'Projekat', 'Fotonaponsko polje', 'Ćelije svakog modula pretvaraju sunčevu svetlost u električnu energiju. Inverter pretvara jednosmernu struju u naizmeničnu za mrežu.', 'Zaustavi animaciju', 'Nastavi animaciju', 'Solarni paneli i vetroturbine na planinskoj padini u zoru. Ilustracija.'],
-    mk: ['Пејзаж', 'Панели', 'Проект', 'Фотоволтаично поле', 'Ќелиите во секој модул ја претвораат сончевата светлина во електрична енергија. Инвертерот ја претвора струјата во наизменична за мрежата.', 'Запри го движењето', 'Продолжи го движењето', 'Соларни панели и ветерни турбини на планинска падина во зори. Илустрација.']
+    sq: ['Peizazhi', 'Panelet', 'Projekti', 'Fusha fotovoltaike', 'Qelizat e modulit e kthejnë dritën në energji elektrike. Inverteri e përshtat rrymën për rrjetin.', 'Ndalo lëvizjen', 'Rifillo lëvizjen', 'Panele diellore në një livadh me pemë. Peizazh ilustrues.'],
+    en: ['Landscape', 'Panels', 'Project', 'The photovoltaic array', 'The cells in each module turn sunlight into electricity. An inverter converts the current for the grid.', 'Pause motion', 'Resume motion', 'Solar panels in a tree-lined meadow. Illustrative landscape.'],
+    it: ['Paesaggio', 'Pannelli', 'Progetto', 'Il campo fotovoltaico', 'Le celle di ogni modulo trasformano la luce solare in energia elettrica. Un inverter converte la corrente per la rete.', 'Pausa animazione', 'Riprendi animazione', 'Pannelli solari in un prato alberato. Paesaggio illustrativo.'],
+    de: ['Landschaft', 'Module', 'Projekt', 'Das Solarfeld', 'Die Zellen jedes Moduls wandeln Sonnenlicht in Strom um. Ein Wechselrichter erzeugt daraus Wechselstrom für das Netz.', 'Bewegung anhalten', 'Bewegung fortsetzen', 'Solarmodule auf einer Wiese mit Bäumen. Illustrative Landschaft.'],
+    sr: ['Predeo', 'Paneli', 'Projekat', 'Fotonaponsko polje', 'Ćelije svakog modula pretvaraju sunčevu svetlost u električnu energiju. Inverter pretvara jednosmernu struju u naizmeničnu za mrežu.', 'Zaustavi animaciju', 'Nastavi animaciju', 'Solarni paneli na livadi okruženoj drvećem. Ilustrativni prikaz.'],
+    mk: ['Пејзаж', 'Панели', 'Проект', 'Фотоволтаично поле', 'Ќелиите во секој модул ја претвораат сончевата светлина во електрична енергија. Инвертерот ја претвора струјата во наизменична за мрежата.', 'Запри го движењето', 'Продолжи го движењето', 'Соларни панели на ливада со дрвја. Илустративен пејзаж.']
   };
   const chapters = {
     sq: ['Panele','Bateri','Ruajtja e energjisë','Bateritë ruajnë energjinë e tepërt diellore për përdorim kur prodhimi bie.','Shiko bateritë','Turbina Pelton','Uji del nga gryka me shpejtësi dhe godet kupat e rotorit. Rrotullimi i tij vë në lëvizje gjeneratorin.','Shiko turbinat','Harqet prej çeliku','Vazhdo te faqja'],
@@ -65,7 +65,7 @@
       </article>`;
     }).join('');
   }
-  // The highlight follows the central row of glass on the hillside.
+  // The mask follows the glass faces of the meadow array.
   function reflection() {
     return '<div class="flight-sun" aria-hidden="true"><i class="flight-sunlight"><b></b></i></div>';
   }
@@ -80,14 +80,12 @@
     const l = labels[d.lang] || labels.en;
     const c = chapters[d.lang] || chapters.en;
     const hydroLabel = { it: 'Idro', mk: 'Хидро', sr: 'Хидро' }[d.lang] || d.hydro;
-    const thumbnails = ['sunrise', 'battery-scene-small', 'hydro-scene-small', 'steel-scene-small'];
+    const thumbnails = ['solar-meadow-small', 'battery-scene-small', 'hydro-scene-small', 'steel-scene-small'];
     return `<section class="flight" id="hero"><div class="flight-pin">
       <div class="flight-view">
-        <div class="flight-meadow">
-          <img class="flight-field" width="1840" height="855" fetchpriority="high" alt="${l[7]}" src="${d.base}assets/landscape/sunrise.webp">
-          <div class="flight-turbines" aria-hidden="true">${[1,2,3].map(turbine).join('')}</div>
-          ${reflection()}
-        </div>
+        <canvas class="sky-lines" width="2000" height="880" aria-hidden="true"></canvas>
+        <div class="flight-turbines" aria-hidden="true">${[1,2,3,4].map(turbine).join('')}</div>
+        <div class="flight-meadow"><img class="flight-field" width="2172" height="724" fetchpriority="high" alt="${l[7]}" src="${d.base}assets/landscape/solar-meadow.webp">${reflection()}</div>
         <div class="flight-intro">
           <a class="flight-sector" href="#solar">${d.solar}</a>
           <h1 id="page-title" tabindex="-1">${d.title}</h1><p>${d.lead}</p>
@@ -142,6 +140,7 @@
     }
   }
   function mount(section) {
+    drawSky(section.querySelector('.sky-lines'));
     const pin = section.querySelector('.flight-pin');
     const view = section.querySelector('.flight-view');
     const meadow = section.querySelector('.flight-meadow');
