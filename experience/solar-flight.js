@@ -1,12 +1,12 @@
 (function () {
   'use strict';
   const labels = {
-    sq: ['Peizazhi', 'Panelet', 'Projekti', 'Fusha fotovoltaike', 'Qelizat e modulit e kthejnë dritën në energji elektrike. Inverteri e përshtat rrymën për rrjetin.', 'Ndalo lëvizjen', 'Rifillo lëvizjen', 'Panele diellore në një livadh me pemë. Peizazh ilustrues.'],
-    en: ['Landscape', 'Panels', 'Project', 'The photovoltaic array', 'The cells in each module turn sunlight into electricity. An inverter converts the current for the grid.', 'Pause motion', 'Resume motion', 'Solar panels in a tree-lined meadow. Illustrative landscape.'],
-    it: ['Paesaggio', 'Pannelli', 'Progetto', 'Il campo fotovoltaico', 'Le celle di ogni modulo trasformano la luce solare in energia elettrica. Un inverter converte la corrente per la rete.', 'Pausa animazione', 'Riprendi animazione', 'Pannelli solari in un prato alberato. Paesaggio illustrativo.'],
-    de: ['Landschaft', 'Module', 'Projekt', 'Das Solarfeld', 'Die Zellen jedes Moduls wandeln Sonnenlicht in Strom um. Ein Wechselrichter erzeugt daraus Wechselstrom für das Netz.', 'Bewegung anhalten', 'Bewegung fortsetzen', 'Solarmodule auf einer Wiese mit Bäumen. Illustrative Landschaft.'],
-    sr: ['Predeo', 'Paneli', 'Projekat', 'Fotonaponsko polje', 'Ćelije svakog modula pretvaraju sunčevu svetlost u električnu energiju. Inverter pretvara jednosmernu struju u naizmeničnu za mrežu.', 'Zaustavi animaciju', 'Nastavi animaciju', 'Solarni paneli na livadi okruženoj drvećem. Ilustrativni prikaz.'],
-    mk: ['Пејзаж', 'Панели', 'Проект', 'Фотоволтаично поле', 'Ќелиите во секој модул ја претвораат сончевата светлина во електрична енергија. Инвертерот ја претвора струјата во наизменична за мрежата.', 'Запри го движењето', 'Продолжи го движењето', 'Соларни панели на ливада со дрвја. Илустративен пејзаж.']
+    sq: ['Peizazhi', 'Panelet', 'Projekti', 'Fusha fotovoltaike', 'Qelizat e modulit e kthejnë dritën në energji elektrike. Inverteri e përshtat rrymën për rrjetin.', 'Ndalo lëvizjen', 'Rifillo lëvizjen', 'Panele diellore dhe turbina ere në mal në agim. Pamje ilustruese.'],
+    en: ['Landscape', 'Panels', 'Project', 'The photovoltaic array', 'The cells in each module turn sunlight into electricity. An inverter converts the current for the grid.', 'Pause motion', 'Resume motion', 'Illustrative view of solar panels and wind turbines on a mountainside at sunrise.'],
+    it: ['Paesaggio', 'Pannelli', 'Progetto', 'Il campo fotovoltaico', 'Le celle di ogni modulo trasformano la luce solare in energia elettrica. Un inverter converte la corrente per la rete.', 'Pausa animazione', 'Riprendi animazione', 'Pannelli solari e turbine eoliche in montagna all’alba. Vista illustrativa.'],
+    de: ['Landschaft', 'Module', 'Projekt', 'Das Solarfeld', 'Die Zellen jedes Moduls wandeln Sonnenlicht in Strom um. Ein Wechselrichter erzeugt daraus Wechselstrom für das Netz.', 'Bewegung anhalten', 'Bewegung fortsetzen', 'Solarmodule und Windräder am Berghang bei Sonnenaufgang. Beispielansicht.'],
+    sr: ['Predeo', 'Paneli', 'Projekat', 'Fotonaponsko polje', 'Ćelije svakog modula pretvaraju sunčevu svetlost u električnu energiju. Inverter pretvara jednosmernu struju u naizmeničnu za mrežu.', 'Zaustavi animaciju', 'Nastavi animaciju', 'Solarni paneli i vetroturbine na planinskoj padini u zoru. Ilustracija.'],
+    mk: ['Пејзаж', 'Панели', 'Проект', 'Фотоволтаично поле', 'Ќелиите во секој модул ја претвораат сончевата светлина во електрична енергија. Инвертерот ја претвора струјата во наизменична за мрежата.', 'Запри го движењето', 'Продолжи го движењето', 'Соларни панели и ветерни турбини на планинска падина во зори. Илустрација.']
   };
   const chapters = {
     sq: ['Panele','Bateri','Ruajtja e energjisë','Bateritë ruajnë energjinë e tepërt diellore për përdorim kur prodhimi bie.','Shiko bateritë','Turbina Pelton','Uji del nga gryka me shpejtësi dhe godet kupat e rotorit. Rrotullimi i tij vë në lëvizje gjeneratorin.','Shiko turbinat','Harqet prej çeliku','Vazhdo te faqja'],
@@ -14,7 +14,7 @@
     it: ['Pannelli','Batterie','Accumulo a batterie','Le batterie accumulano l’energia solare in eccesso per usarla quando la produzione diminuisce.','Esplora le batterie','La turbina Pelton','Un getto d’acqua colpisce le pale a doppio cucchiaio della girante. L’albero in rotazione aziona il generatore.','Esplora le turbine','Centine in acciaio','Continua sul sito'],
     de: ['Module','Batterien','Batteriespeicher','Batterien speichern überschüssigen Solarstrom für Zeiten, in denen die Anlage weniger Strom erzeugt.','Batterien ansehen','Die Peltonturbine','Ein Wasserstrahl trifft auf die Becher des Laufrads. Die rotierende Welle treibt einen Generator an.','Turbinen ansehen','Stahlbögen im Tunnelbau','Weiter zur Website'],
     sr: ['Панели','Батерије','Складиштење енергије','Батерије чувају вишак соларне енергије за периоде када производња опадне.','Погледајте батерије','Пелтонова турбина','Млаз воде удара у лопатице радног кола. Вратило се окреће и покреће генератор.','Погледајте турбине','Челични тунелски лукови','Наставите на сајт'],
-    mk: ['Панели','Батерии','Складирање енергија','Батериите го складираат вишокот сончева енергија за периоди кога производството се намалува.','Погледнете ги батериите','Пелтонова турбина','Воден млаз удира во лопатките на работното коло. Вратилото се врти и го придвижува генераторот.','Погледнете ги турбините','Челични тунелски лакови','Продолжете кон страницата']
+    mk: ['Панели','Батерии','Складирање енергија','Батериите го складираат вишокот сончева енергија за периоди кога производството се намалува.','Погледнете ги батериите','Пелтонова турбина','Воден млаз удира во лопатките на работното коло. Вратилото се врти и го придвижува генераторот.','Погледнете ги турбините','Челични тунелски лакови','Кон страницата']
   };
   // Positions along the hero, in units of its original scroll length. The Tengger photograph has .1 more than at first, so
   // the hero is 1.1 units long (solar-flight.css makes it taller by the same amount) and every chapter starts .1 later.
@@ -65,7 +65,7 @@
       </article>`;
     }).join('');
   }
-  // The glint is masked to the glass faces of the meadow artwork (traced at half resolution) and moves on the graphics layer.
+  // The highlight follows the central row of glass on the hillside.
   function reflection() {
     return '<div class="flight-sun" aria-hidden="true"><i class="flight-sunlight"><b></b></i></div>';
   }
@@ -79,11 +79,15 @@
   function html(d) {
     const l = labels[d.lang] || labels.en;
     const c = chapters[d.lang] || chapters.en;
+    const hydroLabel = { it: 'Idro', mk: 'Хидро', sr: 'Хидро' }[d.lang] || d.hydro;
+    const thumbnails = ['sunrise', 'battery-scene-small', 'hydro-scene-small', 'steel-scene-small'];
     return `<section class="flight" id="hero"><div class="flight-pin">
       <div class="flight-view">
-        <canvas class="sky-lines" width="2000" height="880" aria-hidden="true"></canvas>
-        <div class="flight-turbines" aria-hidden="true">${[1,2,3,4].map(turbine).join('')}</div>
-        <div class="flight-meadow"><img class="flight-field" width="2172" height="724" fetchpriority="high" alt="${l[7]}" src="${d.base}assets/landscape/solar-meadow.webp" srcset="${d.base}assets/landscape/solar-meadow-small.webp 1101w, ${d.base}assets/landscape/solar-meadow.webp 2172w" sizes="(max-width:700px) 190vw, 100vw">${reflection()}</div>
+        <div class="flight-meadow">
+          <img class="flight-field" width="1840" height="855" fetchpriority="high" alt="${l[7]}" src="${d.base}assets/landscape/sunrise.webp">
+          <div class="flight-turbines" aria-hidden="true">${[1,2,3].map(turbine).join('')}</div>
+          ${reflection()}
+        </div>
         <div class="flight-intro">
           <a class="flight-sector" href="#solar">${d.solar}</a>
           <h1 id="page-title" tabindex="-1">${d.title}</h1><p>${d.lead}</p>
@@ -96,7 +100,7 @@
         </div>
         ${sectorScenes(d,c)}
       </div>
-      <div class="flight-bar"><div class="flight-stops" role="group" aria-label="${d.sectors}">${[c[0],c[1],d.hydro,d.steel].map((s,i)=>`<button type="button" data-flight-stop="${i}" aria-pressed="${i===0}"><i></i>${s}</button>`).join('')}</div>
+      <div class="flight-bar"><div class="flight-stops" role="group" aria-label="${d.sectors}">${[c[0],c[1],hydroLabel,d.steel].map((s,i)=>`<button type="button" data-flight-stop="${i}" aria-pressed="${i===0}"><img src="${d.base}assets/landscape/${thumbnails[i]}.webp" alt="" decoding="async"><span>${s}</span></button>`).join('')}</div>
         <a class="flight-exit" href="#home-explore"><span>${c[9]}</span></a>
         <button class="flight-pause" type="button" aria-label="${l[5]}" title="${l[5]}" data-resume="${l[6]}" data-pause="${l[5]}" aria-pressed="false"><span>${l[5]}</span></button>
       </div></div></section>`;
@@ -138,11 +142,9 @@
     }
   }
   function mount(section) {
-    drawSky(section.querySelector('.sky-lines'));
     const pin = section.querySelector('.flight-pin');
     const view = section.querySelector('.flight-view');
     const meadow = section.querySelector('.flight-meadow');
-    const turbines = section.querySelector('.flight-turbines');
     const intro = section.querySelector('.flight-intro');
     const detail = section.querySelector('.flight-detail');
     const flightCase = section.querySelector('.flight-case');
@@ -212,7 +214,7 @@
     function staticMode() { return motion.matches || paused; }
     let flightMotion = null, flightAt = -1, phoneOn = null, mode = '';
     // Everything the script writes while it moves the hero itself, cleared whenever the way of moving changes.
-    const moved = [[meadow,'transform'],[turbines,'transform'],[intro,'opacity','--intro-y'],[detail,'opacity'],[flightCase,'opacity'],
+    const moved = [[meadow,'transform'],[intro,'opacity','--intro-y'],[detail,'opacity'],[flightCase,'opacity'],
       [caseImage,'transform'],[caseCopy,'transform','opacity'],
       ...scenes.flatMap(scene => [[scene.el,'visibility','opacity'],[scene.plate,'--scene-shift','opacity'],[scene.caption,'opacity'],[scene.inspect,'opacity'],[scene.camera,'transform']])];
     function setMode(next) {
@@ -227,8 +229,7 @@
       phoneOn = next === 'phone';
       if (phoneOn && typeof meadow.animate === 'function') {
         flightMotion = [
-          meadow.animate([{transform:'translateX(-50%) scale(1) translateX(0%)'},{transform:'translateX(-50%) scale(2.42) translateX(-5%)'}],{duration:1000,fill:'both'}),
-          turbines.animate([{transform:'scale(1)'},{transform:'scale(1.32)'}],{duration:1000,fill:'both'})
+          meadow.animate([{transform:'translateX(-50%) scale(1) translateX(0%)'},{transform:'translateX(-50%) scale(1.72) translateX(0%)'}],{duration:1000,fill:'both'}),
         ];
         flightMotion.forEach(a => a.pause());
       }
@@ -262,8 +263,7 @@
         const at = Math.round(flight*10000)/10;
         if (at !== flightAt) { flightAt = at; flightMotion.forEach(a => { a.currentTime = at; }); }
       } else {
-        put(meadow,'transform','translateX(-50%) scale('+r3(1+1.42*flight)+') translateX('+r3(-5*flight)+'%)');
-        put(turbines,'transform','scale('+r3(1+.32*flight)+')');
+        put(meadow,'transform','translateX(-50%) scale('+r3(1+.72*flight)+') translateX(0%)');
       }
       put(intro,'opacity',String(r3(1-ramp(.01,.21,solar))));
       put(intro,'--intro-y',r1(-55*ramp(0,.25,solar))+'px');
