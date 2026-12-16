@@ -1,0 +1,57 @@
+@media screen {
+  .shero.motion-scene {--scene-height:100%}
+  .shero.motion-scene > .art-directed {
+    display:block;position:absolute;right:0;top:0;width:100%;height:var(--scene-height);
+    z-index:-2;overflow:hidden;isolation:isolate;
+  }
+  body .motion-scene.shero > .art-directed > img.cover {
+    height:100%;mask-image:none;animation:none;z-index:0;
+  }
+  .motion-scene canvas.live-detail,.apps canvas.live-detail {
+    position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  }
+  .motion-scene .live-detail {z-index:1}
+  .route-steel canvas.live-detail {mix-blend-mode:screen}
+  .motion-scene .sector-lines {opacity:.28}
+  .motion-scene .scene-toggle {
+    position:absolute;right:max(5.5vw,20px);bottom:30px;width:44px;height:44px;
+    display:grid;place-items:center;z-index:2;cursor:pointer;
+    border-radius:50%;border:1px solid #ffffff70;background:#05090da8;color:white;
+  }
+  .scene-toggle:hover,.scene-toggle:focus-visible {border-color:var(--light);color:var(--light)}
+  .scene-toggle::before {content:"";width:10px;height:14px;border-inline:3px solid currentColor}
+  .scene-toggle.paused::before {width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;border-right:0;margin-left:3px}
+  .route-hydro .motion-scene > .art-directed {width:74%}
+  .route-hydro .shero.motion-scene > .art-directed > img.cover {object-position:50% 96% !important}
+  .route-hydro .shero.motion-scene::before {
+    background:linear-gradient(90deg,#060809 26%,#060809ec 32%,#0608098c 46%,transparent 66%);
+  }
+  .route-hydro .shero.motion-scene::after {inset:85% 0 -1px;background:linear-gradient(transparent,#06080933 50%,#060809)}
+  .route-hydro .shero.motion-scene .lead {max-width:42ch}
+  .route-steel .shero.motion-scene::before {background:linear-gradient(90deg,#040609fa,#040609c9 33%,#04060928 75%),linear-gradient(transparent 55%,#060809ad)}
+  .route-steel .apps [data-app=components] .setting-photo {object-position:100% 52%}
+  .apps [data-app=components] .live-detail {z-index:-1}
+  .apps [data-app=components]:is(:hover,[aria-selected=true]) .setting-photo {transform:none}
+  @media(prefers-reduced-motion:no-preference) {
+    .motion-scene > .art-directed {animation:sector-focus 1s ease-out both;transform-origin:75% center}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .motion-scene .scene-toggle,.live-detail {display:none}
+  }
+  @media(max-width:900px) {
+    body .shero.motion-scene {--scene-height:clamp(234px,72vw,380px)}
+    body .shero.motion-scene > .art-directed {width:100%}
+    body .shero.motion-scene .shero-in {padding-top:calc(var(--scene-height) + 10px)}
+    body:is(.route-steel,.route-hydro) .shero.motion-scene::before {height:var(--scene-height);background:linear-gradient(transparent 82%,#06080944 92%,var(--night))}
+    body .shero.motion-scene::after {display:none}
+    body .shero.motion-scene {background:var(--night)}
+    body .shero.motion-scene .sector-lines {height:48%;opacity:.32}
+    .route-hydro .shero.motion-scene > .art-directed > img.cover {object-position:16% 96% !important}
+    .route-steel .shero.motion-scene > .art-directed > img.cover {object-position:70% 49% !important}
+    .motion-scene .scene-toggle {right:14px;top:calc(var(--scene-height) - 54px);bottom:auto}
+    .shero.motion-scene .shero-copy {gap:13px}
+  }
+  @media(max-height:500px) and (orientation:landscape) {
+    body .shero.motion-scene {--scene-height:62svh}
+  }
+}
