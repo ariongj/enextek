@@ -112,3 +112,18 @@ body:is([data-page="brief"],[data-page="partners"],[data-page="sectors"]) .leadl
 @media(min-width:741px){.sectorrows article:nth-child(even)>figure,.projectrows article:nth-child(even)>figure{order:1}}
 
 @media(max-width:600px){html[lang="de"] [data-page="sectors"] .leadlayout h1{max-width:none;font-size:clamp(2rem,9vw,3.1rem)}}
+
+@media screen {
+  body .mast .headbrief {background:#ffffff0d;color:white;border:1px solid #ffffff81;border-radius:4px}
+  body .atlas-page,body .detailtop {
+    background:linear-gradient(116deg,transparent 58%,var(--horizon) 130%),var(--dark);
+  }
+  body .atlas-heading h1,body .detailtop .feature h1 {font-weight:550;letter-spacing:-.045em;line-height:1.04;text-wrap:balance}
+  body .atlas-heading h1::before,body .detailtop .feature .label::before {
+    display:inline-block;content:"";width:36px;height:2px;margin-right:12px;vertical-align:middle;background:var(--signal)
+  }
+  body .atlas-heading h1::before {display:block;margin-bottom:22px}
+  body .atlas-sectors a[aria-current="page"] {background:var(--signal);color:#04070b}
+  body .atlas-spread {border-radius:0}
+  body .detailtop .feature .textlink {text-decoration-color:var(--signal);text-underline-offset:.3em}
+}

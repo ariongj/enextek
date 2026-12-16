@@ -276,10 +276,6 @@
           '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2 5.5h16M2 10h16M2 14.5h16"/></svg><span class="vh">' + h(C.ui.menu) + '</span></button>' +
       '</div></div>';
   }
-  function PreviewBar() {
-    if (!BUILD.preview) return '';
-    return '<div class="wrap"><span>Enextek · ' + (phrase('Energji dhe infrastrukturë', 'Energy and infrastructure')) + '</span><a href="' + nativePage('studio') + '">' + (phrase('Studio e pajisjeve', 'Equipment studio')) + '</a></div>';
-  }
   function setMenu(open) {
     S.menuOpen = open;
     var nav = $('#nav'), button = $('#menu-btn');
@@ -307,6 +303,23 @@
     if (Array.from(select.options).some(function(o){return o.value===location.hash;})) select.value=location.hash;
     select.addEventListener('change',function(){if(select.value)go(select.value);});
     $('.wrap',bar).appendChild(select);
+    var entries = $$('.wrap > a:not(.btn)',bar).map(function (link) {
+      var key = link.hash.split('-').pop();
+      return { link: link, section: $('[data-anchor="' + key + '"]') };
+    }).filter(function (item) { return item.section; });
+    var last;
+    trackSection = function () {
+      var boundary = bar.getBoundingClientRect().bottom + 50;
+      var current = entries.filter(function (item) {
+        var bounds = item.section.getBoundingClientRect();
+        return bounds.top <= boundary && bounds.bottom >= boundary;
+      })[0];
+      if (current === last) return;
+      if (last) last.link.removeAttribute('aria-current');
+      if (current) current.link.setAttribute('aria-current','location');
+      if (document.activeElement !== select) select.value = current ? current.link.hash : '';
+      last = current;
+    };
   }
   document.addEventListener('focusin',function(e) {
     if(S.menuOpen && !e.target.closest('#site-header')) setMenu(false);
@@ -321,7 +334,7 @@
     };
     return '<div class="wrap"><div class="foot-top"><div class="foot-brand"><a class="brand" href="#home" aria-label="' + h(C.ui.brandHome) + '">' + brandImage(true) + '</a><p>' + h(F.tagline) + '</p></div>' +
       col(F.sectors, SECTORS.map(function (s) { return [s, C.sectors[s].name]; })) +
-      col(F.company, [['projects', N.projects], ['partners', N.partners], ['about', N.about]]) +
+      col(F.company, [['projects', N.projects], ['partners', N.partners], ['about', N.about]], BUILD.preview ? '<li><a href="' + nativePage('studio') + '">' + phrase('Studio e pajisjeve','Equipment studio') + '</a></li>' : '') +
       col(F.enquiry, [['contact', N.contact], ['dossier', N.dossier]],
         '<li><a href="' + nativePage('installation-solar') + '">' + (phrase('Instalimet', 'Installations')) + '</a></li><li><a href="' + window.ENX_BASE + 'assets/Enextek-Prezantim.pdf" download>' + (phrase('Prezantimi (PDF)', 'Presentation (PDF, Albanian)')) + '</a></li>') +
       '</div>' + (vPartners().length ? '<p class="foot-partners"><span>' + h(T.footer.partners) + '</span>' + vPartners().map(function (p) { return '<a href="#partner-' + p.id + '">' + esc(p.name) + '</a>'; }).join('') + '</p>' +
@@ -589,10 +602,10 @@
     });
   }
   function Home() {
-    return Hero() + LogoStrip() + RefSlider() +
+    return Hero() + LogoStrip() +
       '<section class="band" data-anchor="sectors"><div class="wrap">' +
         secHead(T.sectors.eyebrow) + SectorPanels() + '</div></section>' +
-      Showcase();
+      RefSlider() + Showcase();
   }
 
   /* --------------------------------------------------------------- sectors */
@@ -1153,10 +1166,10 @@
     document.documentElement.lang = S.lang;
     document.body.className = 'route-' + S.route.name + (HERO_ROUTES[S.route.name] ? ' has-hero' : '') + (BUILD.preview ? ' is-preview' : '');
     document.body.dataset.sector = S.route.partner?.sector || S.route.ref?.sector || S.route.name;
-    var bar = $('#preview-bar'); bar.innerHTML = PreviewBar(); bar.hidden = !BUILD.preview;
     $('#skip').textContent = t(C.ui.skip);
     var hd = $('#site-header'); hd.innerHTML = Header(); hd.classList.toggle('menu-open', S.menuOpen);
     window.EnextekFlight.unmount();
+    trackSection = null;
     $('#main').innerHTML = Page();
     $$('.shero, .cta-photo').forEach(function (section) {
       var lines = document.createElement('canvas');
@@ -1189,9 +1202,10 @@
     var vh = window.innerHeight || document.documentElement.clientHeight || 800;
     $$('.rv:not(.in)').forEach(function (el) { if (el.getBoundingClientRect().top < vh * 0.94) el.classList.add('in'); });
   }
-  var scrollTick = false;
+  var trackSection, scrollTick = false;
   function onScroll() {
     var hd = $('#site-header'); if (hd) hd.classList.toggle('scrolled', (window.pageYOffset || 0) > 12);
+    if (trackSection) trackSection();
     if (!revealIO) revealCheck();
   }
   window.addEventListener('scroll', function () {
