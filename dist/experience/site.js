@@ -1307,6 +1307,7 @@
     $('#skip').textContent = t(C.ui.skip);
     var hd = $('#site-header'); hd.innerHTML = Header(); hd.classList.toggle('menu-open', S.menuOpen);
     window.EnextekFlight.unmount();
+    window.EnextekSectorMotion?.unmount();
     trackSection = null;
     $('#main').innerHTML = Page();
     $$('.shero, .cta-photo').forEach(function (section) {
@@ -1318,6 +1319,9 @@
       section.prepend(lines);
       window.EnextekFlight.drawSky(lines, document.body.dataset.sector);
     });
+    if (S.route.name === 'steel' || S.route.name === 'hydro') {
+      window.EnextekSectorMotion?.mount(S.route.name, window.EnextekFlight.motionLabels(S.lang));
+    }
     bindCatalogue();
     bindPageIndex();
     if (S.route.name === 'home') window.EnextekFlight.mount($('#hero'));

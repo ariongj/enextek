@@ -373,5 +373,5 @@
       section.removeEventListener('keydown',keydown);
     };
   }
-  window.EnextekFlight = {html,mount,drawSky,unmount(){cleanup();cleanup=()=>{};}};
+  window.EnextekFlight = {html,mount,drawSky,motionLabels(lang){return (labels[lang] || labels.en).slice(5,7);},unmount(){cleanup();cleanup=()=>{};}};
 })();
