@@ -1,0 +1,378 @@
+@media screen {
+  body {
+    --night: #060809;
+    --solar: #bbee65;
+    --hydro: #69c6ff;
+    --steel: #f1f3f5;
+    --light: var(--solar);
+    --tint: #123c30;
+    --bg: #f7f8f9;
+    --bg-2: #edf0f2;
+    --panel: #f1f3f4;
+    --panel-2: #e8ecef;
+    --panel-3: #dde2e5;
+    --panel-line: #ccd3d7;
+    --ink: #0c1014;
+    --on-panel: #101417;
+    --on-panel-muted: #47525a;
+    --muted: #49545b;
+    --rule: #d9dfe3;
+    --rule-strong: #b1bcc3;
+  }
+  [data-sector="hydro"], .scene-hydro, [data-flight-stop="2"] {
+    --light: var(--hydro);
+    --tint: #032d54;
+    --accent: #005995;
+    --accent-btn: #005995;
+    --accent-btn-hover: #023a65;
+    --accent-2: #00619d;
+    --accent-deep: #004875;
+  }
+  [data-sector="steel"], .scene-steel, [data-flight-stop="3"] {
+    --light: var(--steel);
+    --tint: #26292d;
+    --accent: #121416;
+    --accent-btn: #121416;
+    --accent-btn-hover: #363a40;
+    --accent-2: #121416;
+    --accent-deep: #090b0c;
+  }
+  body #site-header, body .site-footer, .site-header .nav.open {
+    --panel: var(--night);
+    --panel-line: #ffffff30;
+    --on-panel: white;
+    --on-panel-muted: #cbd1d5;
+    color: white;
+    background: var(--night);
+    border-color: #ffffff25;
+  }
+  .site-header #nav a:not(.btn), .site-header .menu-btn, .site-header #locale-trigger {
+    color: #f1f3f5;
+    background-color: transparent;
+    border-color: transparent;
+  }
+  .site-header #nav a:is(:hover,[aria-current="page"]):not(.btn) {border-color: var(--light)}
+  .site-header #nav .nav-sectors a::before {background:linear-gradient(0deg,#030608f2,transparent)}
+  body .preview-bar {background:#151819;color:#d5d9dc}
+  body .preview-bar a {color:#fafafa}
+  .site-header .nav a[href="#hydro"] {--light: var(--hydro)}
+  .site-header .nav a[href="#steel"] {--light: var(--steel)}
+  .site-header .nav a[href="#solar"] {--light: var(--solar)}
+  .route-home:has([data-flight-stop="2"][aria-pressed="true"]) .header-cta {--light:var(--hydro)}
+  .route-home:has([data-flight-stop="3"][aria-pressed="true"]) .header-cta {--light:var(--steel)}
+  .site-header .btn.btn-primary, body .shero .btn-primary, .flight-actions a:first-child {
+    background: var(--light);
+    color: #050807;
+    border: 1px solid var(--light);
+    border-radius: 4px;
+    font-weight: 650;
+  }
+  .site-header .btn.btn-primary:hover, .flight-actions a:first-child:hover {background: white}
+  .flight, .flight-pin, .flight-bar {background: var(--night); color: white}
+  .flight-view {
+    background: radial-gradient(ellipse at 9% 79%,#1a503e,transparent 50%),
+                radial-gradient(ellipse at 94% 78%,#104c70,transparent 53%),#030506;
+  }
+  .sky-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 90%;
+    pointer-events: none;
+    animation: drift-lines 15s ease-in-out infinite alternate;
+  }
+  @keyframes drift-lines {to {transform: translateY(5%) scaleX(1.09);opacity: .65}}
+  .flight-away .sky-lines, .flight-static .sky-lines {animation-play-state: paused}
+  .flight-turbines {opacity: .72}
+  .flight-meadow {
+    mask-image: linear-gradient(transparent, #0008 18%, black 45%, black 77%, transparent 98%);
+  }
+  .flight-field {filter: brightness(.76) saturate(.85)}
+  .flight-intro h1, .flight-detail h2 {color: white; font-weight: 550}
+  .flight-intro p, .flight-detail p {color: #e1e8e9}
+  .flight-detail {text-shadow: 0 2px 15px #000}
+  .flight-view .flight-case::after {
+    background:linear-gradient(45deg,#020405ed,transparent 73%),linear-gradient(0deg,#030506aa,transparent 32%);
+  }
+  .flight-case-copy a {border-radius:4px;background:var(--solar);color:var(--night)}
+  .flight-case-copy p {color:var(--solar)}
+  .flight-view .flight-case-copy a:hover {color:#050607;background:white}
+  @media(min-width:951px) and (min-height:650px) {
+    .flight-intro {top:7%;width:min(83%,900px)}
+    .flight-intro h1 {font-size:clamp(4rem,min(6.65vw,10.3svh),7.3rem);line-height:.97}
+    .flight-intro p {max-width:49ch}
+    .flight-actions {gap:14px;margin-top:24px}
+    .flight-actions a {min-height:48px;padding-inline:24px}
+    .flight-pin .flight-bar {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto auto;
+      padding:0 max(5vw,calc((100% - 1440px)/2));
+      gap:clamp(20px,3vw,50px);
+      border-top:1px solid #ffffff24;
+    }
+    .flight-bar .flight-stops {display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+    .flight-bar .flight-stops button {
+      position:relative;
+      min-height:72px;
+      justify-content:flex-start;
+      padding-inline:14px;
+      font-size:clamp(.95rem,1.17vw,1.18rem);
+      font-weight:550;
+      border-inline-start:1px solid #ffffff1f;
+    }
+    .flight-stops button:last-child {border-right:1px solid #ffffff1f}
+    .flight-stops button i, .flight-stops [aria-pressed="true"] i {
+      position:absolute;
+      inset:-1px 0 auto;
+      height:2px;
+      width:100%;
+      background:var(--light);
+      transform:scaleX(0);
+      transform-origin:left;
+      transition:transform .16s ease-out;
+    }
+    .flight-stops button[aria-pressed="true"] i {transform:scaleX(1)}
+    .flight-stops button:hover i {transform:scaleX(.4)}
+    .flight-stops button[aria-pressed="true"]::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(var(--light),transparent);
+      opacity:.09;
+    }
+  }
+  .flight-sector, .shero .shero-copy .eyebrow {
+    color: var(--light);
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    font-size: .78rem;
+  }
+  .flight-sector::before, .shero .shero-copy .eyebrow::before {
+    content: "";
+    width: 32px;
+    height: 2px;
+    background: var(--light);
+  }
+  .flight-actions a:nth-child(2), .shero .shero-copy .btn-ghost, .scene-inspect {
+    background: #05090bc9;
+    color: white;
+    border: 1px solid #ffffff70;
+    border-radius: 4px;
+  }
+  .flight-actions a:nth-child(2):hover, .shero .shero-copy .btn-ghost:hover,
+  .scene-inspect:is(:hover,:focus-visible) {background:#252c33;color:white}
+  .flight-bar {border-color: #ffffff26}
+  .flight-bar button, .flight-bar .flight-pause, .flight-exit {color: #d5dcde}
+  .flight-bar button:is(:hover,:focus-visible), .flight-exit:hover {color: white;background:#ffffff10}
+  .flight-stops i {background: #ffffff60}
+  .flight-bar .flight-stops button[aria-pressed="true"] {background: transparent; color: var(--light)}
+  .flight-stops [aria-pressed="true"] i {background: var(--light)}
+  .energy-scene {background: var(--night);color: white}
+  .energy-plate p {color: #d2d8dc}
+  .energy-plate h2::before {
+    content: "";
+    display: block;
+    width: 46px;
+    height: 3px;
+    margin-bottom: 20px;
+    background: var(--light);
+  }
+  .energy-link {border-radius: 5px;background: var(--light);border-color: transparent;color:#080b0d}
+  .energy-link small {color: #253439}
+  .energy-link:hover {background: white}
+  .scene-landscape::after {
+    background: linear-gradient(90deg,var(--night),#060809f0 12%,#0608099c 25%,transparent 49%),
+                linear-gradient(0deg,#0608098a,transparent 25%);
+  }
+  .scene-landscape figcaption {color:white;background:#060809bb;border-radius:3px}
+  body .shero {background:radial-gradient(ellipse at 0% 118%,var(--tint),transparent 53%),var(--night);color:white}
+  .shero .shero-copy :is(.lead,.crumbs,.link-arrow), .shero .crumbs a:hover {color:#e4ebed}
+  .shero .shero-copy .display {color:white;letter-spacing:-.045em;line-height:1.03;text-transform:none}
+  .shero .shero-facts {color:#081017;border-top-color:var(--light)}
+  .shero .shero-facts dt {color:#485158}
+  body .shero::before {background: linear-gradient(90deg,var(--night),transparent);width:19%}
+  .route-solar .shero::before {width:100%;background:linear-gradient(#05080acc,#05080a88,#05080ad9)}
+  body .shero > img.cover, body .shero > .art-directed > img.cover {border-color: var(--light)}
+  .sector-lines {
+    position:absolute;
+    z-index:-1;
+    pointer-events:none;
+    inset:auto 0 0;
+    width:100%;
+    height:66%;
+    opacity:.58;
+    mask-image:linear-gradient(90deg,black,transparent 52%);
+  }
+  .shero .shero-in, .cta-photo .wrap {position:relative}
+  .shero .shero-copy .lead {line-height:1.5}
+  .route-solar .shero .sector-lines {mask-image:none}
+  .route-solar .shero .shero-copy .eyebrow {color:var(--solar)}
+  .cta-photo {--shade:5,8,10}
+  .cta-photo::before {background:linear-gradient(95deg,#030506 4%,#050709ef 38%,#03050855 100%)}
+  .cta-photo .display {text-transform:none;letter-spacing:-.045em;line-height:1.04}
+  .cta-photo .btn-primary {background:var(--light);border-color:var(--light);color:#050708;border-radius:4px}
+  .cta-photo .btn-primary:hover {background:white;color:black}
+  @media(min-width:901px) {
+    .shero:not(.shero-sm) {min-height:clamp(490px,68svh,790px)}
+    body:not(.route-solar) .shero .shero-in {align-items:center}
+    body:not(.route-solar) .shero .shero-copy {padding-block:24px}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .sector-lines {animation:sector-drift 13s ease-in-out alternate infinite}
+    @keyframes sector-drift {to {transform:scale(1.09) translateY(-6%)}}
+    .shero > img.cover, .shero > picture > img.cover {transform-origin:left center;animation:sector-focus 1s ease-out both}
+    @keyframes sector-focus {from {transform:scale(1.035)} to {transform:scale(1)}}
+  }
+  .route-home .logos .wrap {padding-block:clamp(24px,3.5vw,52px)}
+  .route-home .refs {background:#f4f6f7}
+  .flagship {
+    background:radial-gradient(ellipse at 0 100%,var(--tint),transparent 58%),var(--night);
+    border-radius:4px;
+    color:white;
+  }
+  .flagship-picker {background:var(--night);border-color:#ffffff29}
+  .flagship-picker button, .flagship-copy .reference-place, .flagship-rating dt {color:#c3cbd0}
+  .flagship-picker button[aria-pressed="true"], .flagship-rating dd {color:var(--light)}
+  .flagship-picker::after {background:var(--light)}
+  .flagship-scope {color:#e0e5e8}
+  .flagship-open {text-decoration-color:var(--light);padding-block:10px}
+  .flagship-media {background:var(--night)}
+  .flagship-credit .credit {background:#060809dc}
+  .spanels {gap:3px}
+  .spanel {background:var(--night);border:0;color:white}
+  .spanel .spanel-body {
+    background:linear-gradient(transparent,#060809eb 32%,var(--night));
+    padding:100px clamp(16px,2vw,32px) 28px;
+    border:0;
+  }
+  .spanel-name {text-transform:none;letter-spacing:-.045em}
+  .spanel .spanel-go {color:var(--light);min-height:44px;align-items:center}
+  .spanel .on-photo .chip {background:transparent;color:#e1e7eb;border-color:#ffffff40}
+  .spanel .spanel-body::after {
+    content:"";
+    width:44px;
+    height:2px;
+    background:var(--light);
+  }
+  .partner-sector {border-top:1px solid #ccd1d4}
+  .partner-sector-head .h2::before {
+    content:"";
+    width: .26em;
+    height:.75em;
+    background:var(--accent);
+  }
+  .partner-sector .link-arrow, .showcase-foot .link-arrow, .pcard .product-pick {color:var(--accent-deep)}
+  .partner-sector .pblock, .pcard {border-radius:4px}
+  .pblock .pblock-logo {border-bottom:3px solid var(--accent)}
+  .route-home [data-anchor="products"] {background:#f4f6f7}
+  .route-home .tabs-line {border-color:#c3cbd0}
+  .route-home .tabs-line [role="tab"] {color:#39424a}
+  .route-home .tabs-line [aria-selected="true"] {color:var(--accent-deep);border-color:var(--accent)}
+  .pcard-body {display:flex;flex-direction:column;align-items:stretch}
+  .pcard-body .product-pick {align-self:flex-start;margin-top:auto;min-height:44px}
+  .pcard-by, .rcard-tags .t-sector {background:var(--accent);color:white}
+  .pcard-media.contain img {padding:36px 20px 12px}
+  .pcard button.pcard-media {
+    display:block;
+    width:100%;
+    padding:0;
+    border:0;
+    border-bottom:1px solid var(--rule);
+    cursor:zoom-in;
+    z-index:1;
+  }
+  .inspect-label {
+    position:absolute;
+    right:8px;
+    bottom:8px;
+    padding:6px 10px;
+    background:#05070bd9;
+    color:white;
+    font-size:.78rem;
+    font-weight:550;
+    border-radius:3px;
+  }
+  .pcard-media:is(:hover,:focus-visible) .inspect-label {background:var(--light);color:black}
+  html:has(.equipment-viewer[open]) {overflow:hidden}
+  .equipment-viewer {
+    position:fixed;
+    margin:auto;
+    width:min(94vw,1050px);
+    max-height:90dvh;
+    border:0;
+    padding:0;
+    background:#090c0e;
+    color:white;
+    overscroll-behavior:contain;
+    border-radius:6px;
+  }
+  .equipment-viewer[open] {
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    align-items:stretch;
+  }
+  .equipment-viewer::backdrop {background:#020408d9}
+  .equipment-viewer form {position:absolute;top:10px;right:12px;z-index:1}
+  .equipment-viewer form button {
+    min-height:44px;
+    background:#101315;
+    border:1px solid #79828b;
+    border-radius:4px;
+    color:white;
+    padding:0 16px;
+    font-size:.88rem;
+  }
+  .equipment-viewer figure {margin:0;display:grid;place-items:center;background:#090c0e;min-width:0}
+  .equipment-viewer figure.isolated {background:white}
+  .equipment-photo {width:auto;height:auto;max-width:100%;max-height:68dvh;object-fit:contain}
+  .equipment-summary {padding:76px clamp(22px,3vw,48px) 42px;align-self:center;overflow-wrap:anywhere}
+  .equipment-summary a {color:var(--light);text-underline-offset:.25em}
+  .equipment-summary .h2 {font-size:clamp(1.8rem,3.2vw,3rem);line-height:1.04;margin:18px 0;color:white}
+  .equipment-summary p {color:#d7dfe3;line-height:1.5}
+  .equipment-summary .specs {margin-top:24px;--rule:#ffffff30;--muted:#c1c9cf}
+  .equipment-summary .product-pick {
+    margin-top:24px;
+    background:var(--light);
+    color:#080b0d;
+    padding:12px 18px;
+    border-radius:3px;
+    min-height:46px;
+  }
+  @media(max-width:760px) {
+    .equipment-viewer[open] {display:block}
+    .equipment-viewer form {position:sticky;top:0;display:flex;justify-content:flex-end;padding:5px 8px;background:var(--night)}
+    .equipment-viewer figure {height:30svh}
+    .equipment-photo {max-height:30svh}
+    .equipment-summary {padding:24px 20px}
+  }
+  .pcard .specs {margin-bottom:8px}
+  .pcard:hover, .pblock:hover {border-color:var(--accent);box-shadow:0 8px 24px #06080912}
+  @media (prefers-reduced-motion:no-preference) {
+    .spanel {transition:flex-grow .22s ease-out}
+    .spanel img, .pblock-media img, .pcard-media img {transition:transform .22s ease-out}
+    .spanel .spanel-body::after {transition:width .18s ease-out}
+    .spanel:is(:hover,:focus-visible) .spanel-body::after {width:100%}
+  }
+  @media (max-width:700px) {
+    .route-home .tabs-line {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .route-home .tabs-line [role="tab"] {padding-inline:4px;justify-content:center;overflow-wrap:anywhere}
+    .spanels {gap:12px}
+    .spanel {min-height:380px}
+    .spanel .spanel-body {padding-bottom:18px}
+  }
+  @media(max-width:700px), (max-width:950px) and (orientation:portrait) {
+    .energy-plate h2::before {margin: 0 auto 12px}
+    .scene-landscape::after {background:linear-gradient(var(--night),transparent 22%,transparent 76%,#06080980)}
+    .flight-bar .flight-stops button[aria-pressed="true"] {border-radius:0;box-shadow:inset 0 -2px var(--light)}
+    .flight-bar .flight-stops {border-color: #ffffff24}
+    .flight-bar .flight-stops button {color:#ced5da}
+    .sky-lines {top: 20%;height: 64%}
+  }
+  @media(max-height:540px) and (orientation:landscape) {
+    .energy-plate h2::before {display:none}
+    .scene-landscape::after {background:linear-gradient(90deg,var(--night),#060809c9 21%,transparent 55%)}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .sky-lines {animation:none}
+  }
+}

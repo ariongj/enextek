@@ -1,9 +1,38 @@
 :root {
-  --ink:#192820; --dark:#14271e; --paper:#f8f8f1; --mist:#eef0e7;
-  --rule:#ccd2c6; --muted:#526156; --blue:#345c42; --signal:#d1f473;
+  --ink:#0c1014; --dark:#060809; --paper:#fff; --mist:#f2f4f6;
+  --rule:#d9dfe3; --muted:#48525b; --blue:#226331; --signal:#bbee65;
+  --horizon:#103629;
 }
-body>header,body>footer{background:#14271e;color:#f5f6ee}
-body>header{border-bottom:1px solid #3e4f42}
+body:has(.atlas-sectors [aria-current="page"][href*="installation-hydro"],.detailtop .textlink[href*="sector-hydro"]) {
+  --blue:#005995; --signal:#69c6ff; --horizon:#082942;
+}
+body:has(.atlas-sectors [aria-current="page"][href*="installation-steel"],.detailtop .textlink[href*="sector-steel"]) {
+  --blue:#121416; --signal:#f1f3f5; --horizon:#272b2e;
+}
+body>header,body>footer,body #mobile{background:var(--dark);color:white}
+body>header{border-bottom:1px solid #ffffff24}
+body .mast .headbrief:hover {background:white;color:var(--dark)}
+body .atlas-page,body .detailtop {
+  color:white;
+  background:radial-gradient(ellipse at 5% 100%,var(--horizon),transparent 62%),var(--dark);
+}
+body .atlas-heading h1,body .detailtop .feature h1,body .detailtop .feature .textlink {color:white}
+body .atlas-heading>p,body .detailtop .feature>div>p,body .detailtop .crumb,
+body .detailtop figcaption,body .detailtop .photo-tools button {color:#d1d8db}
+body .detailtop .feature .label,body .detailtop .crumb a,body .detailtop .photo-tools [data-tour-play] {color:var(--signal)}
+body .detailtop .photo-tools button:hover {background:#ffffff14}
+body .detailtop .photo-tools button::before {display:none}
+body .detailtop .photo-choices,body .atlas-spread {color:var(--ink)}
+body .atlas-sectors a {color:white;border-color:#ffffff55;min-height:44px}
+body .atlas-sectors a:is([aria-current="page"],:hover),body .atlas-pin[aria-current="true"] {
+  color:var(--dark);background:var(--signal);border-color:var(--signal);
+}
+body .atlas-legend a[aria-current="true"],body .detailtop .photo-choices [aria-pressed="true"] {
+  color:var(--blue);border-color:var(--blue);background:#edf1f4;
+}
+body .atlas-sidebar .atlas-add {background:var(--dark);color:white}
+body .atlas-sidebar .atlas-add[aria-pressed="true"] {background:var(--signal);color:var(--dark)}
+body .atlas-plane {transition-duration:.18s}
 .brand .enextek-logo{width:clamp(7.9rem,11vw,10.5rem);height:auto;object-fit:contain}
 .mast{height:clamp(65px,6vw,86px)}.mast nav a{color:#ecf1e8}
 .mast nav a:hover,.mast nav a[aria-current],.mast .language a[aria-current]{color:var(--signal)}

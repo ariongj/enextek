@@ -81,6 +81,7 @@
     const c = chapters[d.lang] || chapters.en;
     return `<section class="flight" id="hero"><div class="flight-pin">
       <div class="flight-view">
+        <canvas class="sky-lines" width="2000" height="880" aria-hidden="true"></canvas>
         <div class="flight-turbines" aria-hidden="true">${[1,2,3,4].map(turbine).join('')}</div>
         <div class="flight-meadow"><img class="flight-field" width="2172" height="724" fetchpriority="high" alt="${l[7]}" src="${d.base}assets/landscape/solar-meadow.webp" srcset="${d.base}assets/landscape/solar-meadow-small.webp 1101w, ${d.base}assets/landscape/solar-meadow.webp 2172w" sizes="(max-width:700px) 190vw, 100vw">${reflection()}</div>
         <div class="flight-intro">
@@ -105,7 +106,39 @@
     return n*n*(3-2*n);
   }
   let cleanup = () => {};
+  function drawSky(canvas, sector) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.scale(canvas.width / 2000, canvas.height / 880);
+    const gradient = ctx.createLinearGradient(0,0,2000,0);
+    const colors = {solar:'#b9fb70',hydro:'#51bcff',steel:'#e1e7ed'};
+    const color = colors[sector];
+    gradient.addColorStop(0,color || '#91fc96');
+    gradient.addColorStop(.23,color || '#55df9d');
+    gradient.addColorStop(.46,color ? color+'44' : '#50e9cd00');
+    gradient.addColorStop(.58,color ? color+'00' : '#64c5ff00');
+    gradient.addColorStop(.88,color || '#33c2ff');
+    gradient.addColorStop(1,color || '#73d5ff');
+    ctx.strokeStyle = gradient;
+    for (let i = 0; i < 40; i++) {
+      ctx.beginPath();
+      ctx.globalAlpha = .1 + .42 * Math.pow(Math.cos(i / 14), 4);
+      ctx.lineWidth = i % 12 === 0 ? 1.9 : .9;
+      if (sector === 'steel') {
+        ctx.moveTo(-10, 220 + i * 17);
+        ctx.lineTo(520 + i * 14, 840 - i * 7);
+        ctx.lineTo(1160 + i * 12, 300 - i * 8);
+        ctx.lineTo(2050, 520 + i * 7);
+      } else {
+        ctx.moveTo(-20, 160 + i * 9);
+        ctx.bezierCurveTo(410, 620 - i * 10, 540, 490 + i * 9, 1000, 540);
+        ctx.bezierCurveTo(1440, 600 - i * 6, 1550, 120 + i * 14, 2020, 66 + i * 9);
+      }
+      ctx.stroke();
+    }
+  }
   function mount(section) {
+    drawSky(section.querySelector('.sky-lines'));
     const pin = section.querySelector('.flight-pin');
     const view = section.querySelector('.flight-view');
     const meadow = section.querySelector('.flight-meadow');
@@ -341,5 +374,5 @@
       section.removeEventListener('keydown',keydown);
     };
   }
-  window.EnextekFlight = {html,mount,unmount(){cleanup();cleanup=()=>{};}};
+  window.EnextekFlight = {html,mount,drawSky,unmount(){cleanup();cleanup=()=>{};}};
 })();

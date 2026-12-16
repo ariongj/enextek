@@ -262,7 +262,7 @@
   function Header() {
     var N = C.ui.nav;
     return '<div class="wrap header-in">' +
-      '<a class="brand" href="#home" aria-label="' + h(C.ui.brandHome) + '">' + brandImage(false) + '</a>' +
+      '<a class="brand" href="#home" aria-label="' + h(C.ui.brandHome) + '">' + brandImage(true) + '</a>' +
       '<nav id="nav" class="nav' + (S.menuOpen ? ' open' : '') + '" aria-label="' + h(C.ui.mainNav) + '">' +
         '<ul class="nav-sectors">' + SECTORS.map(function (s) { return '<li>' + navLink(s, N[s]) + '</li>'; }).join('') + '</ul>' +
         '<ul class="nav-pages">' + ['projects', 'partners', 'about'].map(function (p) { return '<li>' + navLink(p, N[p]) + '</li>'; }).join('') + '</ul>' +
@@ -399,7 +399,7 @@
   function SectorPanels() {
     return '<div class="spanels rv">' + SECTORS.map(function (s) {
       var sec = C.sectors[s], im = D.sectorImg[s].panel;
-      return '<a class="spanel" href="#' + s + '">' + pic(im, 'cover') + '<span class="spanel-top">' + credit(im) + '</span>' +
+      return '<a class="spanel" data-sector="' + s + '" href="#' + s + '">' + pic(im, 'cover') + '<span class="spanel-top">' + credit(im) + '</span>' +
         '<span class="spanel-body"><span class="spanel-name">' + h(C.ui.nav[s]) + '</span>' +
         '<span class="chips on-photo">' + sec.families.map(function (f) { return '<span class="chip">' + h(D.famShort[f.id] || f.name) + '</span>'; }).join('') + '</span>' +
         '<span class="spanel-go">' + h(sec.explore) + '</span></span></a>';
@@ -432,12 +432,49 @@
       el.replaceWith(replacement); if(focused) replacement.focus({preventScroll:true});
     });
   }
+  var productLabels = {
+    sq: ['Shiko detajet', 'Mbyll'],
+    en: ['View details', 'Close'],
+    de: ['Details ansehen', 'Schließen'],
+    it: ['Vedi dettagli', 'Chiudi'],
+    sr: ['Prikaži detalje', 'Zatvori'],
+    mk: ['Погледни детали', 'Затвори']
+  };
+  function productSpecs(x) {
+    if (!x.specs || !x.specs.length) return '';
+    return '<dl class="specs">' + x.specs.map(function (s) {
+      return '<div><dt>' + h(s.k) + '</dt><dd>' + h(s.v) + '</dd></div>';
+    }).join('') + '</dl>';
+  }
+  function showProduct(trigger) {
+    var item = find(vProducts(), trigger.dataset.product);
+    if (!item) return;
+    var maker = partner(item.partner);
+    var viewer = document.createElement('dialog');
+    viewer.className = 'equipment-viewer';
+    viewer.dataset.sector = item.sector;
+    viewer.setAttribute('aria-labelledby', 'equipment-name');
+    viewer.innerHTML = '<form method="dialog"><button autofocus>' + productLabels[S.lang][1] + '</button></form>' +
+      '<figure class="' + (item.fit === 'contain' ? 'isolated' : '') + '">' + pic(item.img, 'equipment-photo', true) + '</figure>' +
+      '<div class="equipment-summary"><a href="#partner-' + maker.id + '">' + esc(maker.name) + '</a>' +
+      '<h2 class="h2" id="equipment-name">' + h(item.name) + '</h2>' +
+      (item.text ? '<p>' + h(item.text) + '</p>' : '') + productSpecs(item) + pickButton(item) + '</div>';
+    viewer.addEventListener('click', function (event) {
+      if (event.target === viewer || event.target.closest('a')) viewer.close();
+    });
+    viewer.addEventListener('close', function () { viewer.remove(); }, { once: true });
+    document.body.appendChild(viewer);
+    viewer.showModal();
+  }
   function ProductCard(x, tag) {
     var p = partner(x.partner); tag = tag || 'h3';
-    return '<li class="pcard"><div class="pcard-media' + (x.fit === 'contain' ? ' contain' : '') + '">' + pic(x.img, 'pimg') + '<span class="pcard-by">' + esc(p.name) + '</span></div>' +
+    return '<li class="pcard" data-sector="' + x.sector + '"><button type="button" class="pcard-media' + (x.fit === 'contain' ? ' contain' : '') +
+      '" data-act="inspect-product" data-product="' + esc(x.id) + '" aria-haspopup="dialog" aria-label="' +
+      productLabels[S.lang][0] + ' · ' + h(x.name) + '">' + pic(x.img, 'pimg') + '<span class="pcard-by">' + esc(p.name) +
+      '</span><span class="inspect-label">' + productLabels[S.lang][0] + '</span></button>' +
       '<div class="pcard-body"><' + tag + ' class="pcard-name"><a href="#partner-' + p.id + '-products">' + h(x.name) + '</a></' + tag + '>' +
       (x.text ? '<p class="pcard-text">' + h(x.text) + '</p>' : '') +
-      (x.specs && x.specs.length ? '<dl class="specs">' + x.specs.map(function (s) { return '<div><dt>' + h(s.k) + '</dt><dd>' + h(s.v) + '</dd></div>'; }).join('') + '</dl>' : '') +
+      productSpecs(x) +
       pickButton(x) + '</div></li>';
   }
   function featured(s) {
@@ -454,7 +491,7 @@
           h(C.ui.nav[s]) + '</button>';
       }).join('') + '</div>' +
       SECTORS.map(function (s) {
-        return '<div id="show-panel-' + s + '" role="tabpanel" aria-labelledby="show-tab-' + s + '"' + (s === cur ? '' : ' hidden') + '>' +
+        return '<div id="show-panel-' + s + '" role="tabpanel" data-sector="' + s + '" aria-labelledby="show-tab-' + s + '"' + (s === cur ? '' : ' hidden') + '>' +
           '<ul class="pgrid">' + featured(s).map(function (x) { return ProductCard(x); }).join('') + '</ul>' +
           '<div class="showcase-foot"><a class="link-arrow" href="#' + s + '-products">' + h(W.all) + ': ' + h(C.ui.nav[s]) + '</a></div></div>';
       }).join('') + '</div></section>';
@@ -486,7 +523,7 @@
     if (!list.length) return '';
     var i = Math.min(S.refIdx, list.length - 1), current = list[i];
     return '<section class="band refs" data-anchor="references"><div class="wrap">' +
-      secHead(T.refs.eyebrow) + '<div class="flagship rv" id="refslider">' +
+      secHead(T.refs.eyebrow) + '<div class="flagship rv" id="refslider" data-sector="' + current.sector + '">' +
         '<div class="flagship-picker" role="group" aria-label="' + h(T.refs.choose) + '" style="--slot:'+ i +'">' +
           list.map(function(r,k) {
             return '<button type="button" data-act="ref" data-i="' + k + '" aria-pressed="' + (k === i) +
@@ -502,6 +539,7 @@
     if (!box || !list[i] || i === S.refIdx) return;
     var r = list[i], stage = $('.flagship-stage',box);
     S.refIdx = i;
+    box.dataset.sector = r.sector;
     $('.flagship-picker',box).style.setProperty('--slot',i);
     $$('.flagship-picker button',box).forEach(function(b,k) { b.setAttribute('aria-pressed',String(i===k)); });
     $$('.flagship-image',box).forEach(function(im,k) {
@@ -576,7 +614,7 @@
   }
   function RCard(r, tag) {
     var p = partner(r.partner); tag = tag || 'h3';
-    return '<li class="rcard"><div class="rcard-media">' + pic(r.img, 'cover') + '<span class="rcard-tags"><span class="t-sector">' + h(C.ui.nav[r.sector]) + '</span>' +
+    return '<li class="rcard" data-sector="' + r.sector + '"><div class="rcard-media">' + pic(r.img, 'cover') + '<span class="rcard-tags"><span class="t-sector">' + h(C.ui.nav[r.sector]) + '</span>' +
       (r.country ? '<span>' + h(r.country) + '</span>' : '') + '</span></div>' +
       (r.img.credit ? '<small class="reference-rights">' + esc(r.img.credit) + '</small>' : '') +
       '<div class="rcard-body"><p class="rcard-by">' + h(T.refs.by) + ' ' + esc(p.name) + '</p>' +
@@ -945,7 +983,7 @@
     var sectors = SECTORS.map(function (s) {
       var sec = C.sectors[s], ps = vPartners(s);
       if (!ps.length) return '';
-      return '<section class="partner-sector" data-anchor="' + s + '"><div class="partner-sector-head"><h2 class="h2 h2-xl">' + h(sec.name) + '</h2>' +
+      return '<section class="partner-sector" data-sector="' + s + '" data-anchor="' + s + '"><div class="partner-sector-head"><h2 class="h2 h2-xl">' + h(sec.name) + '</h2>' +
         '<a class="link-arrow" href="#' + s + '">' + h(sec.explore) + '</a></div>' +
         '<ul class="pblocks' + (ps.length === 1 ? ' pblocks-1' : ps.length === 2 || ps.length === 4 ? ' pblocks-2' : '') + '">' + ps.map(function (p) { return PBlock(p, 'h3', ps.length === 1); }).join('') + '</ul>' +
         ps.map(BrandRow).join('') + '</section>';
@@ -1108,15 +1146,27 @@
     return Home();
   }
   function render(opts) {
+    var viewer = document.querySelector('.equipment-viewer[open]');
+    if (viewer) viewer.close();
     opts = opts || {};
     var keepId = opts.keepFocus && document.activeElement ? document.activeElement.id : null;
     document.documentElement.lang = S.lang;
     document.body.className = 'route-' + S.route.name + (HERO_ROUTES[S.route.name] ? ' has-hero' : '') + (BUILD.preview ? ' is-preview' : '');
+    document.body.dataset.sector = S.route.partner?.sector || S.route.ref?.sector || S.route.name;
     var bar = $('#preview-bar'); bar.innerHTML = PreviewBar(); bar.hidden = !BUILD.preview;
     $('#skip').textContent = t(C.ui.skip);
     var hd = $('#site-header'); hd.innerHTML = Header(); hd.classList.toggle('menu-open', S.menuOpen);
     window.EnextekFlight.unmount();
     $('#main').innerHTML = Page();
+    $$('.shero, .cta-photo').forEach(function (section) {
+      var lines = document.createElement('canvas');
+      lines.className = 'sector-lines';
+      lines.setAttribute('aria-hidden', 'true');
+      lines.width = 1500;
+      lines.height = 540;
+      section.prepend(lines);
+      window.EnextekFlight.drawSky(lines, document.body.dataset.sector);
+    });
     bindPageIndex();
     if (S.route.name === 'home') window.EnextekFlight.mount($('#hero'));
     $('#site-footer').innerHTML = Footer();
@@ -1196,6 +1246,7 @@
     var el = e.target.closest('[data-act]');
     if (!el) return;
     var act = el.dataset.act, d = S.d;
+    if (act === 'inspect-product') { showProduct(el); return; }
     if(act==='pick'){changePick(el.dataset.id);return;}
     if(act==='download'){
       var url=URL.createObjectURL(new Blob(['\uFEFF'+copyText()],{type:'text/plain;charset=utf-8'}));
