@@ -1,0 +1,76 @@
+/* The active directory link also sets the colour of the mobile selector. */
+@media screen {
+  .route-partners:has(.directory [data-sector="hydro"][aria-current]) :is(.directory,#site-header) {--light:var(--hydro)}
+  .route-partners:has(.directory [data-sector="steel"][aria-current]) :is(.directory,#site-header) {--light:var(--steel)}
+  .route-projects:has(#pf-hydro[aria-pressed=true]) {--light:var(--hydro)}
+  .route-projects:has(#pf-steel[aria-pressed=true]) {--light:var(--steel)}
+  .route-projects .rcard[data-sector=solar] {--light:var(--solar)}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  /* Keep titles, credits and click targets stationary. Push into the aerial
+     photographs while the highlight travels across the solar arrays. */
+  :is(.route-projects,.route-partners,.route-partner) .shero img.cover {
+    animation:none;
+    transform-origin:center;
+    scale:calc(1 + .14 * var(--travel,0));
+    translate:0 calc(6% * var(--travel,0));
+  }
+  :is(.route-projects,.route-partners) .shero::after {
+    inset:0 0 -1px;
+    background:
+      linear-gradient(transparent 68%,var(--bg)),
+      radial-gradient(ellipse 21% 44% at calc(88% - 36% * var(--travel,0)) 39%,#ffebad47,#ffd78c14 43%,transparent),
+      linear-gradient(112deg,transparent 36%,#fff3bc22 49%,transparent 60%) calc(14% + 120% * var(--travel,0)) 0 / 195% 100% no-repeat;
+  }
+  :is(.route-projects,.route-partners,.route-project,.route-partner) .cta-photo img.cover {
+    scale:1.12;
+    translate:0 calc(-5% + 10% * var(--travel,.5));
+  }
+
+  /* Move the photographs inside their frames. The independent scale and
+     translate properties leave the existing hover transforms intact. */
+  :is(.route-projects,.route-project,.route-partner) .rcard-media img.cover {
+    scale:calc(1.1 + .14 * (1 - var(--arrive,1)));
+    translate:0 calc(-4.5% + 9% * var(--travel,.5));
+  }
+  :is(.route-projects,.route-project,.route-partner) .rcard-tags {
+    translate:0 calc(-12px * (1 - var(--arrive,1)));
+    opacity:calc(.35 + .65 * var(--arrive,1));
+  }
+  :is(.route-projects,.route-project,.route-partners,.route-partner) :is(.pblock,.rcard) {
+    translate:0 calc(32px * (1 - var(--arrive,1)));
+  }
+  :is(.route-projects,.route-project,.route-partners,.route-partner) :is(.pblock-media,.rcard-media)::after {
+    content:"";position:absolute;inset:auto 0 0;height:2px;pointer-events:none;
+    transform-origin:left;transform:scaleX(var(--seam,1));
+    background:linear-gradient(90deg,var(--light),color-mix(in srgb,var(--light) 45%,transparent) 74%,transparent),
+      linear-gradient(90deg,transparent 80%,var(--light) 96%,white);
+    opacity:calc(1 - .52 * var(--seam,1));
+    box-shadow:0 0 12px color-mix(in srgb,var(--light) 40%,transparent);
+  }
+  :is(.route-projects,.route-project,.route-partners,.route-partner) .sec-head .h2::before,
+  .route-partners .partner-sector-head .h2::before,.route-partners .rel-mark {
+    transform-origin:left;scale:var(--arrive,1) 1;
+  }
+  .route-partners .partner-sector {position:relative}
+  .route-partners .partner-sector::before {
+    content:"";position:absolute;inset:-1px 0 auto;height:1px;pointer-events:none;
+    background:linear-gradient(90deg,var(--light),transparent 95%);
+    transform-origin:left;scale:var(--arrive,1) 1;
+  }
+  .route-partners .directory::after {
+    content:"";position:absolute;inset:auto 0 0;height:2px;pointer-events:none;
+    background:var(--light);box-shadow:0 0 10px var(--light);
+    transform-origin:left;scale:var(--read,0) 1;
+  }
+  .route-partners .directory a[aria-current] {border-color:transparent}
+  :is(.route-partners,.route-partner) :is(.pblock-media,.gallery figure) img.cover {
+    scale:calc(1.08 + .08 * (1 - var(--arrive,1)));
+    translate:calc((var(--travel,.5) - .5) * var(--pan,7%)) 0;
+  }
+  :is(.route-partners,.route-partner) :is(.pblock,.gallery figure):nth-child(even) {--pan:-7%}
+  :is(.route-partners,.route-partner) .pblock-logo {
+    translate:0 calc(28px * (1 - var(--seam,1)));
+    opacity:calc(.22 + .78 * var(--seam,1));
+  }
+}
