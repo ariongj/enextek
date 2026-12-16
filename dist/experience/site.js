@@ -479,6 +479,55 @@
     document.body.appendChild(viewer);
     viewer.showModal();
   }
+  var catalogueLabels = {
+    sq: ['Kërko model ose prodhues', 'Të gjitha kategoritë', 'Nuk u gjet asnjë produkt.', 'Pastro filtrat', 'Fotografia e mëparshme', 'Fotografia tjetër'],
+    en: ['Search by model or manufacturer', 'All categories', 'No matching equipment.', 'Clear filters', 'Previous photo', 'Next photo'],
+    de: ['Modell oder Hersteller suchen', 'Alle Kategorien', 'Keine passenden Produkte.', 'Filter löschen', 'Vorheriges Foto', 'Nächstes Foto'],
+    it: ['Cerca modello o produttore', 'Tutte le categorie', 'Nessun prodotto trovato.', 'Azzera filtri', 'Foto precedente', 'Foto successiva'],
+    sr: ['Претражите модел или произвођача', 'Све категорије', 'Нема одговарајућих производа.', 'Обриши филтере', 'Претходна слика', 'Следећа слика'],
+    mk: ['Пребарај модел или производител', 'Сите категории', 'Нема соодветни производи.', 'Исчисти филтри', 'Претходна фотографија', 'Следна фотографија']
+  };
+  function bindCatalogue() {
+    var section = $('[data-anchor="products"]');
+    if (!section || !$('.fam-row .pcard', section)) return;
+    var labels = catalogueLabels[S.lang];
+    var toolbar = document.createElement('div');
+    toolbar.className = 'catalogue-tools';
+    toolbar.innerHTML = '<label><span class="vh">' + labels[0] + '</span><input type="search" placeholder="' + labels[0] + '"></label>' +
+      '<select aria-label="' + labels[1] + '"></select><button type="button" hidden>' + labels[3] + '</button>';
+    var empty = document.createElement('p');
+    empty.setAttribute('role','status');
+    empty.className = 'catalogue-empty';
+    var search = $('input',toolbar), family = $('select',toolbar), clear = $('button',toolbar);
+    family.add(new Option(labels[1], ''));
+    var rows = $$('.fam-row',section);
+    var simplify = function (text) { return text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); };
+    var groups = rows.map(function(row, index) {
+      var title = $('.fam-head h3',row).textContent;
+      family.add(new Option(title, String(index)));
+      return { row:row, cards:$$('.pcard',row).map(function (card) {
+        return {element:card, terms:simplify(title + ' ' + card.textContent)};
+      }) };
+    });
+    if (groups.length < 2) family.hidden = true;
+    function update() {
+      var terms = simplify(search.value.trim()).split(/\s+/);
+      clear.hidden = !search.value && !family.value;
+      groups.forEach(function(group, i) {
+        var matches = family.value === '' || Number(family.value) === i;
+        group.cards.forEach(function(card) {
+          card.element.hidden = !terms.every(function (term) { return card.terms.includes(term); });
+        });
+        group.row.hidden = !matches || (search.value.trim() !== '' && !group.cards.some(function(c){return !c.element.hidden;}));
+      });
+      empty.textContent = rows.every(function(r){return r.hidden;}) ? labels[2] : '';
+    }
+    search.addEventListener('input',update);
+    family.addEventListener('change',update);
+    clear.addEventListener('click',function(){ search.value = family.value = ''; update(); search.focus(); });
+    rows[0].before(toolbar,empty);
+  }
+
   function ProductCard(x, tag) {
     var p = partner(x.partner); tag = tag || 'h3';
     return '<li class="pcard" data-sector="' + x.sector + '"><button type="button" class="pcard-media' + (x.fit === 'contain' ? ' contain' : '') +
@@ -573,7 +622,43 @@
     }, { rootMargin: '700px 0px' });
     io.observe(box);
   }
+  function bindPhotoViewer() {
+    var figures = $$('.gallery figure');
+    figures.forEach(function(figure, index) {
+      var trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'gallery-open';
+      trigger.setAttribute('aria-label', $('figcaption',figure).textContent);
+      trigger.setAttribute('aria-haspopup','dialog');
+      trigger.addEventListener('click',function(){
+        var labels = catalogueLabels[S.lang], current = index;
+        var dialog = document.createElement('dialog');
+        dialog.className = 'photo-viewer';
+        dialog.setAttribute('aria-labelledby','photo-caption');
+        dialog.innerHTML = '<form method="dialog"><button autofocus>' + productLabels[S.lang][1] + '</button></form>' +
+          '<figure><img alt=""><figcaption id="photo-caption" aria-live="polite"></figcaption></figure>' +
+          (figures.length > 1 ? '<div><button type="button">' + labels[4] + '</button><button type="button">' + labels[5] + '</button></div>' : '');
+        function present(step) {
+          current = (current + step + figures.length) % figures.length;
+          var source = figures[current];
+          $('img',dialog).src = $('img',source).src;
+          $('figcaption',dialog).textContent = $('figcaption',source).textContent;
+        }
+        $$('div button',dialog).forEach(function(b,i){b.onclick = function(){present(i ? 1 : -1);};});
+        dialog.onkeydown = function(e){
+          if(e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); present(e.key === 'ArrowRight' ? 1 : -1); }
+        };
+        dialog.onclick = function(e){if(e.target === dialog) dialog.close();};
+        dialog.onclose = function(){dialog.remove();};
+        document.body.appendChild(dialog);
+        present(0);
+        dialog.showModal();
+      });
+      figure.appendChild(trigger);
+    });
+  }
   function bindGallery() {
+    bindPhotoViewer();
     warmImages('[data-anchor="products"]', '[role="tabpanel"] img');
     var box = $('#refslider');
     if (!box) return;
@@ -636,6 +721,21 @@
       '</div></li>';
   }
 
+  var settings = {
+    newplant: 'catalog/kochendoerfer/hall.webp',
+    modernization: 'manufacturers/kochendoerfer/kaplan-turbinen-1.webp',
+    lighting: 'partners/atompoles.webp',
+    cablerouting: 'partners/eurotray.webp',
+    components: 'manufacturers/atomsteel/welding.webp'
+  };
+  function applicationChoice(sec, a, active) {
+    var solar = solarApplications[a.id];
+    var photo = solar ? solar.photo : settings[a.id];
+    return '<button type="button" role="tab" id="app-' + sec.id + '-' + a.id + '" data-act="app" data-sector="' + sec.id +
+      '" data-app="' + a.id + '" aria-controls="app-panel" aria-selected="' + active + '" tabindex="' + (active ? 0 : -1) + '">' +
+      '<img class="setting-photo" src="' + window.ENX_BASE + 'assets/' + photo + '" alt="" loading="lazy">' +
+      '<span class="app-label">' + h(solar ? solar.title : a.label) + '</span><span class="app-sub">' + h(a.sub) + '</span></button>';
+  }
   function AppPanel(sec, app) {
     var P = C.sectorPage, html = '';
     if (app.journey && app.journey.stages) {
@@ -655,7 +755,7 @@
       '<div><h4 class="mono-label">' + h(P.staysOpen) + '</h4><ul class="plain open">' +
       app.open.map(function (o) { return '<li>' + esc(cap(t(C.openPhrases[o]))) + '</li>'; }).join('') + '</ul></div></div>' +
       '<a class="btn btn-primary" href="' + dossierHref({ sector: sec.id, app: app.id }) + '" data-origin="sector" data-sector="' + sec.id + '">' + h(P.continueWith) + ': ' + h(app.label) + '</a>';
-    return html;
+    return '<div class="application-guide">' + html + '</div>';
   }
 
   var solarApplications = {
@@ -669,6 +769,28 @@
       title: {sq:'Parqe diellore', en:'Utility-scale'},
       use: {sq:'Strukturat prej çeliku mbajnë rreshtat e moduleve në impiantet fotovoltaike në tokë.', en:'Steel supports carry the rows of modules in a ground-mounted solar plant.'} }
   };
+  var applicationNotes = {
+    de: {
+      rooftop: 'Der dreiphasige Wechselrichter verbindet die Dachmodule mit der elektrischen Anlage des Hauses.',
+      commercial: 'Dreiphasiger Stringwechselrichter für Photovoltaikanlagen auf Gewerbe- und Industriegebäuden.',
+      utility: 'Stahlkonstruktionen tragen die Modulreihen einer Photovoltaik-Freiflächenanlage.'
+    },
+    it: {
+      rooftop: 'L’inverter trifase collega i moduli sul tetto all’impianto elettrico dell’abitazione.',
+      commercial: 'Inverter di stringa trifase per impianti fotovoltaici su edifici commerciali e industriali.',
+      utility: 'Le strutture in acciaio sostengono le file di moduli negli impianti fotovoltaici a terra.'
+    },
+    sr: {
+      rooftop: 'Трофазни инвертер повезује кровне модуле са електричном инсталацијом куће.',
+      commercial: 'Трофазни стринг инвертер за фотонапонске системе на пословним и индустријским објектима.',
+      utility: 'Челични носачи држе редове модула у соларној електрани на земљи.'
+    },
+    mk: {
+      rooftop: 'Трифазниот инвертер ги поврзува кровните модули со електричната инсталација на домот.',
+      commercial: 'Трифазен стринг инвертер за фотоволтаични системи на деловни и индустриски објекти.',
+      utility: 'Челичните носачи ги држат редовите модули во фотоволтаична централа на земја.'
+    }
+  };
   function solarProduct(app) {
     var setting = solarApplications[app.id];
     var item = find(D.products, setting.product);
@@ -677,12 +799,27 @@
     var buttonText = phrase('Përgatit dosjen', 'Prepare project dossier');
     return '<article class="solar-product"><figure class="solar-product-photo' + (item.fit === 'contain' ? ' isolated' : '') + '">' + pic(item.img, 'solar-object') + '</figure>' +
       '<div class="solar-product-details"><p class="solar-supplier">' + attribution + '<a href="#partner-' + supplier.id + '">' + esc(supplier.name) + '</a></p>' +
-      '<h3>' + h(item.name) + '</h3><p>' + h(setting.use) + '</p><dl>' + item.specs.map(function(spec) {
+      '<h3>' + h(item.name) + '</h3><p>' + h(applicationNotes[S.lang]?.[app.id] || setting.use) + '</p><dl>' + item.specs.map(function(spec) {
         return '<div><dt>' + h(spec.k) + '</dt><dd>' + h(spec.v) + '</dd></div>';
       }).join('') + '</dl><div class="actions">' + pickButton(item) + '<a class="link-arrow" href="' +
       dossierHref({sector:'solar', app:app.id}) + '">' + buttonText + '</a></div></div></article>';
   }
 
+  function chooseApplication(tab) {
+    var id = tab.dataset.sector, sec = C.sectors[id], app = find(sec.apps,tab.dataset.app);
+    if (!app || S.sectorApp[id] === app.id) return;
+    S.sectorApp[id] = app.id;
+    $$('[role="tab"]',tab.parentNode).forEach(function(button) {
+      button.setAttribute('aria-selected',String(button === tab));
+      button.tabIndex = button === tab ? 0 : -1;
+    });
+    var panel = $('#app-panel');
+    panel.setAttribute('aria-labelledby',tab.id);
+    panel.innerHTML = (id === 'solar' ? solarProduct(app) : '') + AppPanel(sec,app);
+    $$('a[data-origin="sector"][data-sector="' + id + '"]').forEach(function(link) {
+      link.setAttribute('href',dossierHref({sector:id,app:app.id}));
+    });
+  }
   function SectorPage(id) {
     var sec = C.sectors[id], P = C.sectorPage, W = T.sector, app = find(sec.apps, S.sectorApp[id]) || sec.apps[0];
     var im = D.sectorImg[id].hero, makers = vPartners(id), refs = vRefs(id), prods = vProducts(id);
@@ -695,10 +832,7 @@
     var uses = '<section data-anchor="uses">' + secHead(id === 'hydro' ? P.usesHydro : P.uses) +
       (sec.path ? '<ol class="path">' + sec.path.map(function (s, i) { return '<li><span class="path-t">' + h(s.t) + '</span><span class="path-d">' + h(s.d) + '</span></li>'; }).join('') + '</ol>' : '') +
       '<div class="apps apps-' + sec.apps.length + '" role="tablist" aria-label="' + h(sec.appQuestion) + '">' + sec.apps.map(function (a) {
-        var on = a.id === app.id;
-        return '<button type="button" role="tab" id="app-' + id + '-' + a.id + '" data-act="app" data-sector="' + id + '" data-app="' + a.id + '" aria-controls="app-panel" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '">' +
-          (id === 'solar' ? '<img class="solar-setting-photo" src="' + window.ENX_BASE + 'assets/' + solarApplications[a.id].photo + '" alt="" loading="lazy">' : '') +
-          '<span class="app-label">' + h(id === 'solar' ? solarApplications[a.id].title : a.label) + '</span><span class="app-sub">' + h(a.sub) + '</span></button>';
+        return applicationChoice(sec, a, a.id === app.id);
       }).join('') + '</div>' +
       '<div class="app-panel" id="app-panel" role="tabpanel" aria-labelledby="app-' + id + '-' + app.id + '">' + (id === 'solar' ? solarProduct(app) : '') + AppPanel(sec, app) + '</div>' +
       (sec.lens ? '<aside class="lens"><h3 class="h3">' + h(sec.lens.title) + '</h3><p>' + h(sec.lens.text) + '</p></aside>' : '') +
@@ -1001,7 +1135,11 @@
         '<ul class="pblocks' + (ps.length === 1 ? ' pblocks-1' : ps.length === 2 || ps.length === 4 ? ' pblocks-2' : '') + '">' + ps.map(function (p) { return PBlock(p, 'h3', ps.length === 1); }).join('') + '</ul>' +
         ps.map(BrandRow).join('') + '</section>';
     }).join('');
-    return head + '<section class="band"><div class="wrap">' + (proposed ? '<p class="notice notice-review">' + h(P.reviewNotice) + '</p>' : '') + legend + sectors +
+    var directory = '<nav class="anchorbar directory" aria-label="' + h(C.ui.nav.partners) + '"><div class="wrap">' +
+      SECTORS.filter(function(s){return vPartners(s).length;}).map(function(s) {
+        return '<a data-sector="' + s + '" href="#partners-' + s + '">' + h(C.sectors[s].name) + '</a>';
+      }).join('') + '</div></nav>';
+    return head + directory + '<section class="band"><div class="wrap">' + (proposed ? '<p class="notice notice-review">' + h(P.reviewNotice) + '</p>' : '') + legend + sectors +
       (BUILD.preview ? '<p class="hint media-note">' + h(W.mediaNote) + '</p>' : '') + '</div></section>' +
       CtaPhoto(D.pageImg.cta, T.cta.title, T.cta.lead, '#dossier', C.ui.buildBrief, ' data-origin="header"');
   }
@@ -1159,7 +1297,7 @@
     return Home();
   }
   function render(opts) {
-    var viewer = document.querySelector('.equipment-viewer[open]');
+    var viewer = document.querySelector('dialog[open]');
     if (viewer) viewer.close();
     opts = opts || {};
     var keepId = opts.keepFocus && document.activeElement ? document.activeElement.id : null;
@@ -1180,6 +1318,7 @@
       section.prepend(lines);
       window.EnextekFlight.drawSky(lines, document.body.dataset.sector);
     });
+    bindCatalogue();
     bindPageIndex();
     if (S.route.name === 'home') window.EnextekFlight.mount($('#hero'));
     $('#site-footer').innerHTML = Footer();
@@ -1277,7 +1416,7 @@
       case 'menu': setMenu(!S.menuOpen); break;
       case 'show': setShow(el.dataset.sector, false); break;
       case 'ref': setRef(+el.dataset.i); break;
-      case 'app': S.sectorApp[el.dataset.sector] = el.dataset.app; render({ keepFocus: true }); break;
+      case 'app': chooseApplication(el); break;
       case 'filter': S.projFilter = el.dataset.filter; render({ keepFocus: true }); break;
       case 'step':
         d.step = +el.dataset.step; S.copyState = ''; S.confirmReset = false; render();
@@ -1338,7 +1477,7 @@
     e.preventDefault();
     var tabs = $$('[role="tab"]', tab.parentNode), next = tabs[(tabs.indexOf(tab) + dir + tabs.length) % tabs.length];
     if (next.dataset.act === 'show') setShow(next.dataset.sector, true);
-    else { S.sectorApp[next.dataset.sector] = next.dataset.app; render(); focusId(next.id); }
+    else { chooseApplication(next); focusId(next.id); }
   });
 
   function go(hash) {
