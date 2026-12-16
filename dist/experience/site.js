@@ -310,10 +310,14 @@
     var last;
     trackSection = function () {
       var boundary = bar.getBoundingClientRect().bottom + 50;
+      var fraction = 0;
       var current = entries.filter(function (item) {
         var bounds = item.section.getBoundingClientRect();
-        return bounds.top <= boundary && bounds.bottom >= boundary;
+        if (bounds.top > boundary || bounds.bottom <= boundary) return false;
+        fraction = (boundary - bounds.top) / bounds.height;
+        return true;
       })[0];
+      if (bar.classList.contains('directory')) bar.style.setProperty('--read',fraction.toFixed(3));
       if (current === last) return;
       if (last) last.link.removeAttribute('aria-current');
       if (current) current.link.setAttribute('aria-current','location');
@@ -1324,6 +1328,7 @@
     }
     bindCatalogue();
     bindPageIndex();
+    bindScrollScenes();
     if (S.route.name === 'home') window.EnextekFlight.mount($('#hero'));
     $('#site-footer').innerHTML = Footer();
     document.title = pageTitle() + ' · Enextek';
@@ -1345,17 +1350,66 @@
     var vh = window.innerHeight || document.documentElement.clientHeight || 800;
     $$('.rv:not(.in)').forEach(function (el) { if (el.getBoundingClientRect().top < vh * 0.94) el.classList.add('in'); });
   }
+  // Use the same scroll frame as the page index. Measure only the fixed frames,
+  // never the images moving inside them. A route or filter rebuild replaces the list.
+  var scrollScenes = [], motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  function bindScrollScenes() {
+    scrollScenes = [];
+    if (!['projects','project','partners','partner'].includes(S.route.name)) return;
+    $$('#main :is(.shero,.cta-photo,.rcard,.pblock,.partner-sector,.gallery figure,.legend-v3,.sec-head)').forEach(function (el) {
+      var kind = el.matches('.shero') ? 'hero' :
+        el.matches('.rcard,.pblock,.cta-photo,figure') ? 'photo' : 'heading';
+      var media = el.matches('.rcard,.pblock') ? $('.rcard-media,.pblock-media',el) : null;
+      scrollScenes.push({ el:el, kind:kind, media:media });
+    });
+  }
+  function updateScrollScenes() {
+    if (!scrollScenes.length || motionPreference.matches) return;
+    var height = window.innerHeight, top = $('#site-header').getBoundingClientRect().bottom;
+    var clamp = function (value) { return Math.min(1,Math.max(0,value)); };
+    scrollScenes.forEach(function (scene) {
+      var box = scene.el.getBoundingClientRect();
+      var parent = scene.media && scene.el.offsetParent;
+      var start = parent ? parent.getBoundingClientRect().top + scene.el.offsetTop : box.top;
+      var distance = height - start;
+      // A small left-to-right offset separates cards in a row without a timed delay.
+      var offset = scene.kind === 'photo' ? box.left / innerWidth * Math.min(70,height * .09) : 0;
+      var entrance = clamp((distance - offset) / Math.min(height * .32,220));
+      scene.enter = Math.round((1 - Math.pow(1 - entrance, 3)) * 1000) / 1000;
+      // Start the logo and the light on the seam as the photo's lower edge
+      // enters the viewport, accounting for the wide single-partner layout.
+      if (scene.media) {
+        var visible = clamp((distance - scene.media.offsetHeight + 52) / Math.min(180,height * .24));
+        scene.reveal = Math.round(visible * visible * (3 - 2 * visible) * 1000) / 1000;
+      }
+      if (scene.kind === 'hero') scene.travel = clamp((top - box.top) / box.height);
+      if (scene.kind === 'photo') scene.travel = clamp(distance / (height - top + box.height));
+    });
+    scrollScenes.forEach(function (scene) {
+      if (scene.travel != null) {
+        var travel = Math.round(scene.travel * 1000) / 1000;
+        if (travel !== scene.lastTravel) scene.el.style.setProperty('--travel',travel);
+        scene.lastTravel = travel;
+      }
+      if (scene.enter !== scene.lastEnter) scene.el.style.setProperty('--arrive',scene.enter);
+      scene.lastEnter = scene.enter;
+      if (scene.reveal !== scene.lastReveal) scene.el.style.setProperty('--seam',scene.reveal);
+      scene.lastReveal = scene.reveal;
+    });
+  }
+  motionPreference.addEventListener('change',updateScrollScenes);
   var trackSection, scrollTick = false;
   function onScroll() {
     var hd = $('#site-header'); if (hd) hd.classList.toggle('scrolled', (window.pageYOffset || 0) > 12);
     if (trackSection) trackSection();
+    updateScrollScenes();
     if (!revealIO) revealCheck();
   }
   window.addEventListener('scroll', function () {
     if (scrollTick) return; scrollTick = true;
     (window.requestAnimationFrame || setTimeout)(function () { scrollTick = false; onScroll(); });
   }, { passive: true });
-  window.addEventListener('resize', function () { if (!revealIO) revealCheck(); });
+  window.addEventListener('resize', onScroll);
   window.addEventListener('beforeprint', revealAll);
 
   /* ---------------------------------------------------------------- events */
