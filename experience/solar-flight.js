@@ -29,10 +29,122 @@
     sr: ['Илустрација','Батеријски модули','Лопатице кола','Вијчани спој','Цео приказ','Челични лукови прате профил тунела и подупиру стену током ископавања.','Пројекат у Порту'],
     mk: ['Илустрација','Батериски модули','Лопатки на колото','Спој со завртки','Целосен приказ','Челичните лакови го следат профилот на тунелот и ја потпираат карпата при ископувањето.','Проектот во Порто']
   };
-  // Each light is its own small element so its blinking is handled by the graphics layer, not redrawn with the photograph.
+  // Work in the battery photograph's 1536 x 1024 coordinates. Only the strip
+  // containing the array and the rack needs to be painted.
+  function batteryFlow(canvas) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return () => {};
+    ctx.translate(0,-200);
+    ctx.lineCap = 'round';
+    const lime = '#bdff64', mint = '#53ffa9';
+    const rows = [747,678,609,541,472,404,335,267];
+    function glow(x,y,w,h,color,a) {
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(w,h);
+      const g = ctx.createRadialGradient(0,0,0,0,0,1);
+      g.addColorStop(0,color);
+      g.addColorStop(1,color+'00');
+      ctx.globalAlpha = a;
+      ctx.fillStyle = g;
+      ctx.fillRect(-1,-1,2,2);
+      ctx.restore();
+    }
+    function stroke(path,color,width,a) {
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.stroke(path);
+    }
+    // Sample the collector curves once. Pulses travel at constant speed even
+    // around bends, with shorter, brighter strokes at the front.
+    function wire(d) {
+      const curve = document.createElementNS('http://www.w3.org/2000/svg','path');
+      curve.setAttribute('d',d);
+      const length = curve.getTotalLength();
+      const points = Array.from({length:301},(_,i)=>curve.getPointAtLength(length*i/300));
+      const line = new Path2D(d);
+      return (phase,strength) => {
+        stroke(line,'#063a28',7,.25*strength);
+        stroke(line,mint,3,.86*strength);
+        for(let i=0;i<3;i++) {
+          const end = Math.round(((phase+i/3)%1)*360);
+          const trail = new Path2D();
+          const head=Math.min(300,end);
+          for(let j=head;j>=Math.max(0,end-60);j--) {
+            const p=points[j];
+            if(j===head) trail.moveTo(p.x,p.y); else trail.lineTo(p.x,p.y);
+            if(j===end-12) stroke(trail,'#ffffdd',5,strength);
+            if(j===end-32) stroke(trail,lime,4,.85*strength);
+          }
+          stroke(trail,mint,12,.17*strength);
+          stroke(trail,lime,2.6,.8*strength);
+          if(end<=300) {
+            const p=points[end];
+            glow(p.x,p.y,22,22,lime,.7*strength);
+            glow(p.x,p.y,8,8,'#ffffff',strength);
+          }
+        }
+      };
+    }
+    const feed = wire('M210 496 L288 565 Q300 576 325 576 C465 576 530 501 690 572 S892 715 935 715');
+    const strand = wire('M312 514 L366 562 Q382 575 395 572 C500 555 564 558 679 601 S842 705 935 715');
+    const bus = wire('M935 754 L935 286');
+    function paint(t) {
+      ctx.clearRect(0,200,1230,620);
+      const sun = .7+.25*Math.cos(t*4);
+      const x = 300+37*Math.sin(t*1.5);
+      glow(x,539,94,39,'#ffbb59',sun);
+      glow(x,539,82,6,'#fff4b4',sun);
+      glow(x,539,20,17,'#ffffff',1);
+      strand((t/2.7+.12)%1,.72);
+      feed((t/2.7)%1,1);
+      bus((t/2.7+.07)%1,.9);
+      glow(935,715,35,35,mint,sun);
+      // Charge from the base of the rack upward, then hold the full bank.
+      const cycle = t%5.4;
+      rows.forEach((y,i)=>{
+        const since = cycle-i*.42;
+        const active = ramp(0,1.05,since)*(1-ramp(4.65,5.4,cycle));
+        const level = 1+active*6;
+        const light = .32+.68*active;
+        glow(935,y+15,22,29,mint,.22+.6*Math.sin(active*Math.PI));
+        glow(1112,y,33,16,lime,light);
+        for(let j=0;j<4;j++) glow(1102+6.5*j,y,4.5,4.5,'#fbffdc',light);
+        ctx.save();
+        ctx.translate(1008,y+15);
+        ctx.transform(1,.025-i*.014,0,1,0,0);
+        glow(39,0,77,32,mint,.24*active);
+        for(let j=0;j<7;j++){
+          const fill = ramp(j,j+1,level);
+          ctx.fillStyle = '#11241e';
+          ctx.globalAlpha = .92;
+          ctx.fillRect(j*12,-5,9,10);
+          ctx.fillStyle = j===Math.floor(level)-1 ? '#dfff94' : mint;
+          ctx.globalAlpha = fill;
+          ctx.fillRect(j*12,-5,9,10);
+          glow(j*12+4,0,13,13,lime,fill*.48);
+        }
+        ctx.restore();
+      });
+    }
+    let frame=0, elapsed=1.1, last=0;
+    function tick(now) {
+      if(now-last>=30) {
+        elapsed+=Math.min(now-last,80)/1000;
+        last=now;
+        paint(elapsed);
+      }
+      frame=requestAnimationFrame(tick);
+    }
+    paint(elapsed);
+    return running=>{
+      if(running && !frame) frame=requestAnimationFrame(tick);
+      if(!running && frame) {cancelAnimationFrame(frame);frame=0;}
+    };
+  }
   function cabinetLights() {
-    const lights = [267,335,404,472,541,609,678,747];
-    return `<div class="cabinet-lights" aria-hidden="true"><div class="cabinet-box">${lights.map((y,i)=>`<i style="top:${((y-3)/10.24).toFixed(3)}%;--delay:${(i*-.51).toFixed(2)}s"></i>`).join('')}</div></div>`;
+    return '<div class="cabinet-lights" aria-hidden="true"><div class="cabinet-box"><canvas width="1230" height="620"></canvas></div></div>';
   }
   const sceneAlts = {
     sq:['Kabinet i hapur me module baterish pranë paneleve diellore.','Rotor Pelton me kupa të dyfishta metalike në sallën e turbinave.','Harqe çeliku të lidhura me bulona mbështesin hyrjen e tunelit.'],
@@ -158,6 +270,7 @@
     const stops = Array.from(section.querySelectorAll('[data-flight-stop]'));
     const pause = section.querySelector('.flight-pause');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let charge;
     // Where the browser can run animations straight from the scroll position (CSS scroll-driven animations, solar-flight.css),
     // every picture and text of the hero moves in the browser's own scrolling, in step with the finger, and this script only
     // keeps the page's pixel range and the buttons up to date. Elsewhere the script moves them on every frame; on phones the
@@ -252,6 +365,8 @@
         stops.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===chapter)));
       }
       const away = geo.docBottom - y <= geo.top || geo.docTop - y >= innerHeight;
+      if(chapter===1 && !charge) charge=batteryFlow(section.querySelector('.cabinet-box canvas'));
+      if(charge) charge(chapter===1 && !away && !staticMode());
       flag('flight-away', chapter>0 || away);
       flag('flight-past-solar', at >= sectorStarts[1] + .04);
     }
@@ -360,6 +475,7 @@
     touch.addEventListener('change',applyMode);
     applyMode();
     cleanup = () => {
+      if(charge) charge(false);
       cancelAnimationFrame(frame);
       if (resized) resized.disconnect();
       removeEventListener('scroll',queue);removeEventListener('resize',remeasure);removeEventListener('load',remeasure);

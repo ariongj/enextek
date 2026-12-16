@@ -346,3 +346,43 @@
     .solar-product-photo {width:100%}
   }
 }
+
+/* Reflected light stays on the dark surfaces and picks up the local sector. */
+@media screen and (forced-colors:none) {
+  .route-home:has([data-flight-stop="2"][aria-pressed=true]) #site-header {--light:var(--hydro)}
+  .route-home:has([data-flight-stop="3"][aria-pressed=true]) #site-header {--light:var(--steel)}
+  #site-header::after {
+    content:"";position:absolute;pointer-events:none;inset:0 0 -1px;
+    background:
+      radial-gradient(ellipse 50% 100% at 50% 100%,color-mix(in srgb,var(--light) 10%,transparent),transparent) 50% 100% / min(70vw,540px) 100% no-repeat,
+      linear-gradient(90deg,transparent,color-mix(in srgb,var(--light) 58%,transparent),transparent) 50% 100% / min(70vw,540px) 1px no-repeat;
+  }
+  @media (min-width:1081px) and (hover:hover) {
+    #site-header:has(.brand:hover)::after {background-position:0% 100%}
+    #site-header:has(a[href="#solar"]:hover)::after {--light:var(--solar);background-position:24% 100%}
+    #site-header:has(a[href="#hydro"]:hover)::after {--light:var(--hydro);background-position:32% 100%}
+    #site-header:has(a[href="#steel"]:hover)::after {--light:var(--steel);background-position:40% 100%}
+    #site-header:has(.nav-pages:hover)::after {background-position:59% 100%}
+    #site-header:has(.header-tools:hover)::after {background-position:100% 100%}
+    @media (prefers-reduced-motion:no-preference) {
+      #site-header::after {transition:background-position .34s ease-out}
+    }
+  }
+  .wrap .sec-head .h2::before,.partner-sector-head .h2::before,
+  .flight-sector::before,.shero-copy .eyebrow::before,.energy-plate h2::before,
+  .flight-stops button[aria-pressed=true]::before {
+    box-shadow:0 0 13px color-mix(in srgb,var(--light) 48%,transparent);
+  }
+  #main > section.band:where(:has(.sec-head):not(.refs,.band-deep,.cta-photo)) {
+    background-image:radial-gradient(ellipse min(52vw,680px) 330px at 6% 100px,color-mix(in srgb,var(--light) 5%,transparent),transparent);
+  }
+  body .site-footer {
+    background-image:radial-gradient(ellipse 65% 310px at 14% 0%,color-mix(in srgb,var(--light) 7%,transparent),transparent);
+  }
+  .wrap :is(.pcard,.pblock,.rcard):is(:hover,:focus-within) {
+    box-shadow:0 14px 40px #0004,0 0 28px color-mix(in srgb,var(--light) 10%,transparent);
+  }
+  :is(.btn-primary,.energy-link,.flight-actions a:first-child):is(:hover,:focus-visible) {
+    box-shadow:0 0 24px color-mix(in srgb,var(--light) 21%,transparent);
+  }
+}
