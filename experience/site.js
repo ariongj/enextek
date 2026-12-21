@@ -47,7 +47,8 @@
   function brandImage(reverse) {
     var path = window.ENX_BASE + 'assets/identity/enextek';
     var image = '<img width="374" height="88" src="' + path + '-reverse.svg?v=12" alt="Enextek">';
-    return reverse ? image : '<picture><source media="print" srcset="' + path + '.svg?v=12">' + image + '</picture>';
+    return reverse ? '<span class="brand-art">' + image + '<canvas aria-hidden="true" width="152" height="176"></canvas></span>'
+      : '<picture><source media="print" srcset="' + path + '.svg?v=12">' + image + '</picture>';
   }
   /* ---------------------------------------------------------------- helpers */
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -1333,6 +1334,7 @@
     bindScrollScenes();
     if (S.route.name === 'home') window.EnextekFlight.mount($('#hero'));
     $('#site-footer').innerHTML = Footer();
+    window.EnextekMark?.mount();
     document.title = pageTitle() + ' · Enextek';
     if (keepId) { var el = document.getElementById(keepId); if (el) el.focus({ preventScroll: true }); }
     if (opts.keepFocus) revealAll(); else revealCheck();

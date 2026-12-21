@@ -387,28 +387,38 @@
   }
 }
 
+.brand-art {display:block;position:relative;pointer-events:none}
+.brand-art canvas {display:none;position:absolute;inset:0 auto 0 0;width:20.32086%;height:100%}
+/* Keep the complete SVG as the fallback, including when the scene is paused. */
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  body:not(:has(.flight-static,.scene-toggle.paused)) .brand-art canvas {display:block}
+  body:not(:has(.flight-static,.scene-toggle.paused)) .brand-art.spinning img,
+  body:not(:has(.flight-static,.scene-toggle.paused)) .brand-art.spinning::after {clip-path:inset(0 0 0 20.32086%)}
+}
+
 /* Rotate the artwork and its reflection together, keeping the home link still. */
 @media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
   :is(.site-header,.site-footer) .brand {position:relative}
   :is(.site-header,.site-footer) .brand:is(:hover,:focus-visible) {
     --logo-tilt:perspective(460px) translateY(-1px) rotateX(-7deg) rotateY(10deg) scale(1.035);
   }
-  :is(.site-header,.site-footer) .brand img,
-  :is(.site-header,.site-footer) .brand::after {
+  .brand-art {
     transform:var(--logo-tilt,none);
     transition:transform .32s cubic-bezier(.2,.75,.27,1);
     pointer-events:none;
   }
   @supports (mask-image:linear-gradient(white,white)) or (-webkit-mask-image:linear-gradient(white,white)) {
-    :is(.site-header,.site-footer) .brand::after {
+    .brand-art::after {
       content:"";position:absolute;inset:0;
       -webkit-mask:url("../assets/identity/enextek-reverse.svg?v=12") center/contain no-repeat;
       mask:url("../assets/identity/enextek-reverse.svg?v=12") center/contain no-repeat;
       background:linear-gradient(112deg,transparent 42%,#31496230 46%,#ffffff80 49%,#ffffffbd 50%,#e8faff48 51%,transparent 57%) 100% 0 / 240% 100% no-repeat;
     }
-    :is(.site-header,.site-footer) .brand:is(:hover,:focus-visible)::after {
+    .brand:is(:hover,:focus-visible) .brand-art::after {
       animation:logo-reflection .76s ease-in-out both;
     }
+    .brand:is(:hover,:focus-visible) .brand-art canvas {animation:mark-reflection .76s ease-in-out both}
+    @keyframes mark-reflection {0%,43%,100% {filter:none} 30% {filter:brightness(1.3)}}
     @keyframes logo-reflection {from {background-position:100% 0} to {background-position:0 0}}
   }
 }
