@@ -60,6 +60,7 @@
   }
 
   const idleRate=1/9000, fastRate=1/3000; // turns per millisecond
+  const sweepInterval=5500;
   const hover=matchMedia('(hover:hover) and (pointer:fine)');
   const spins=new WeakMap(), active=new Map();
   let frame=0, last=0;
@@ -79,12 +80,26 @@
     // Ease past the readable front and move faster through the edge without stopping.
     return phase-.5*Math.sin(phase)-.27;
   }
+  function sweep(art) {
+    // A hover during a pass restarts the same light instead of stacking two.
+    if (art.classList.contains('reflecting')) {
+      art.classList.remove('reflecting');
+      void art.offsetWidth;
+    }
+    art.classList.add('reflecting');
+  }
   function tick(time) {
     const dt=last ? time-last : 0;
     last=time;
-    for (const [ctx,{link,spin}] of active) {
-      const fast=time<tapUntil || (hover.matches &&
-        (link.matches(':focus-visible') || (!tapUntil && link.matches(':hover'))));
+    for (const [ctx,{link,art,image,spin}] of active) {
+      const pointed=hover.matches &&
+        (link.matches(':focus-visible') || (!tapUntil && link.matches(':hover')));
+      const fast=time<tapUntil || pointed;
+      if ((pointed && !spin.pointed) || (image.complete && time>=spin.nextSweep)) {
+        sweep(art);
+        spin.nextSweep=time+sweepInterval;
+      }
+      spin.pointed=pointed;
       const rate=fast ? fastRate : idleRate;
       // Ease the speed, keeping the angle continuous even on rapid re-entry.
       spin.rate+=(rate-spin.rate)*(1-Math.exp(-dt/(fast ? 140 : 260)));
@@ -101,14 +116,18 @@
       if (isIntersecting && target.isConnected) {
         const link=target.closest('.brand');
         const host=link.closest('#site-header,#site-footer');
-        const spin=spins.get(host) || {turn:0,rate:idleRate};
+        const spin=spins.get(host) || {turn:0,rate:idleRate,nextSweep:0,pointed:false};
         spins.set(host,spin);
         draw(ctx,rotation(spin.turn));
-        active.set(ctx,{link,spin});
+        active.set(ctx,{link,art:target.parentElement,image:link.querySelector('img'),spin});
         target.parentElement.classList.add('spinning');
       } else {
         const entry=active.get(ctx);
-        if (entry) entry.spin.rate=idleRate;
+        if (entry) {
+          entry.spin.rate=idleRate;
+          entry.spin.pointed=false;
+          entry.art.classList.remove('reflecting');
+        }
         active.delete(ctx);
       }
     }
@@ -138,22 +157,22 @@
     cancelAnimationFrame(frame);
     frame=last=0;
     document.querySelectorAll('.brand-art canvas').forEach(canvas=>{
-      mountLetters(canvas.parentElement);
+      const art=canvas.parentElement;
+      mountLetters(art);
+      // Loading the landscape can delay the first paint. Count from the visible sweep.
+      art.addEventListener('animationstart',event=>{
+        if (event.animationName!=='logo-reflection') return;
+        const entry=active.get(canvas.getContext('2d'));
+        if (entry) entry.spin.nextSweep=performance.now()+sweepInterval;
+      });
+      art.addEventListener('animationend',event=>{
+        if (event.animationName==='logo-reflection') art.classList.remove('reflecting');
+      });
       observer.observe(canvas);
     });
-    // Both home links land at the header. Play once on the newly rendered mark.
-    if (reflectOnMount && performance.now()<tapUntil && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
-      const art=document.querySelector('#site-header .brand-art');
-      const clear=event=>{
-        if (event.animationName!=='logo-reflection') return;
-        art.classList.remove('tap-reflection');
-        art.removeEventListener('animationend',clear);
-        art.removeEventListener('animationcancel',clear);
-      };
-      art.addEventListener('animationend',clear);
-      art.addEventListener('animationcancel',clear);
-      art.classList.add('tap-reflection');
-    }
+    // Both home links land at the header. A tap resets its cadence across navigation.
+    const header=spins.get(document.getElementById('site-header'));
+    if (header && reflectOnMount && performance.now()<tapUntil) header.nextSweep=0;
     reflectOnMount=false;
   }};
 })();
