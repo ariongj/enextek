@@ -115,19 +115,43 @@
     if (active.size && !frame) frame=requestAnimationFrame(tick);
     if (!active.size) {cancelAnimationFrame(frame);frame=last=0;}
   });
+  // Gaps between n, e, x, t, e, k in the original 374-unit SVG.
+  const cuts=[76,126.5,177,229,265.5,318,374];
+  function mountLetters(art) {
+    if (art.querySelector('.letter-light')) return;
+    const light=document.createElement('span');
+    light.className='letter-light';
+    light.setAttribute('aria-hidden','true');
+    for (let i=0;i<cuts.length-1;i++) {
+      const letter=document.createElement('span');
+      letter.style.left=100*cuts[i]/374+'%';
+      letter.style.right=100*(374-cuts[i+1])/374+'%';
+      letter.style.setProperty('--delay',(300+i*150)+'ms');
+      light.append(letter);
+    }
+    art.append(light);
+  }
   window.EnextekMark={mount(){
     observer.disconnect();
     observer.takeRecords();
     active.clear();
     cancelAnimationFrame(frame);
     frame=last=0;
-    document.querySelectorAll('.brand-art canvas').forEach(canvas=>observer.observe(canvas));
+    document.querySelectorAll('.brand-art canvas').forEach(canvas=>{
+      mountLetters(canvas.parentElement);
+      observer.observe(canvas);
+    });
     // Both home links land at the header. Play once on the newly rendered mark.
     if (reflectOnMount && performance.now()<tapUntil && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
       const art=document.querySelector('#site-header .brand-art');
-      const clear=()=>art.classList.remove('tap-reflection');
-      art.addEventListener('animationend',clear,{once:true});
-      art.addEventListener('animationcancel',clear,{once:true});
+      const clear=event=>{
+        if (event.animationName!=='logo-reflection') return;
+        art.classList.remove('tap-reflection');
+        art.removeEventListener('animationend',clear);
+        art.removeEventListener('animationcancel',clear);
+      };
+      art.addEventListener('animationend',clear);
+      art.addEventListener('animationcancel',clear);
       art.classList.add('tap-reflection');
     }
     reflectOnMount=false;
