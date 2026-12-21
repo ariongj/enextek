@@ -59,10 +59,20 @@
     }
   }
 
-  const idleRate=1/9000, hoverRate=1/3000; // turns per millisecond
+  const idleRate=1/9000, fastRate=1/3000; // turns per millisecond
   const hover=matchMedia('(hover:hover) and (pointer:fine)');
   const spins=new WeakMap(), active=new Map();
   let frame=0, last=0;
+  // A tap navigates home and rebuilds the logo, so keep the burst across mounts.
+  let tapUntil=0;
+  document.addEventListener('pointerup',event=>{
+    if (event.pointerType!=='touch' || !event.isPrimary || !event.target.closest('.brand')) return;
+    tapUntil=performance.now()+3000;
+  });
+  // Touchscreens with a mouse can keep :hover set after the finger lifts.
+  document.addEventListener('pointermove',event=>{
+    if (event.pointerType==='mouse') tapUntil=0;
+  },{passive:true});
   function rotation(turn) {
     const phase=turn*2*Math.PI;
     // Ease past the readable front and move faster through the edge without stopping.
@@ -72,8 +82,9 @@
     const dt=last ? time-last : 0;
     last=time;
     for (const [ctx,{link,spin}] of active) {
-      const fast=hover.matches && link.matches(':hover,:focus-visible');
-      const rate=fast ? hoverRate : idleRate;
+      const fast=time<tapUntil || (hover.matches &&
+        (link.matches(':focus-visible') || (!tapUntil && link.matches(':hover'))));
+      const rate=fast ? fastRate : idleRate;
       // Ease the speed, keeping the angle continuous even on rapid re-entry.
       spin.rate+=(rate-spin.rate)*(1-Math.exp(-dt/(fast ? 140 : 260)));
       spin.turn=(spin.turn+dt*spin.rate)%1;
