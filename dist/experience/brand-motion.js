@@ -64,10 +64,11 @@
   const spins=new WeakMap(), active=new Map();
   let frame=0, last=0;
   // A tap navigates home and rebuilds the logo, so keep the burst across mounts.
-  let tapUntil=0;
+  let tapUntil=0, reflectOnMount=false;
   document.addEventListener('pointerup',event=>{
     if (event.pointerType!=='touch' || !event.isPrimary || !event.target.closest('.brand')) return;
     tapUntil=performance.now()+3000;
+    reflectOnMount=true;
   });
   // Touchscreens with a mouse can keep :hover set after the finger lifts.
   document.addEventListener('pointermove',event=>{
@@ -121,5 +122,14 @@
     cancelAnimationFrame(frame);
     frame=last=0;
     document.querySelectorAll('.brand-art canvas').forEach(canvas=>observer.observe(canvas));
+    // Both home links land at the header. Play once on the newly rendered mark.
+    if (reflectOnMount && performance.now()<tapUntil && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+      const art=document.querySelector('#site-header .brand-art');
+      const clear=()=>art.classList.remove('tap-reflection');
+      art.addEventListener('animationend',clear,{once:true});
+      art.addEventListener('animationcancel',clear,{once:true});
+      art.classList.add('tap-reflection');
+    }
+    reflectOnMount=false;
   }};
 })();
