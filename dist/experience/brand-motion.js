@@ -59,7 +59,7 @@
     }
   }
 
-  const idleRate=1/9000, fastRate=1/3000; // turns per millisecond
+  const idleRate=1/9000, sweepRate=1/6000, fastRate=1/3000; // turns per millisecond
   const sweepInterval=5500;
   const hover=matchMedia('(hover:hover) and (pointer:fine)');
   const spins=new WeakMap(), active=new Map();
@@ -91,7 +91,7 @@
   function tick(time) {
     const dt=last ? time-last : 0;
     last=time;
-    for (const [ctx,{link,art,image,spin}] of active) {
+    for (const [ctx,{link,art,image,spin,sweeping}] of active) {
       const pointed=hover.matches &&
         (link.matches(':focus-visible') || (!tapUntil && link.matches(':hover')));
       const fast=time<tapUntil || pointed;
@@ -100,9 +100,10 @@
         spin.nextSweep=time+sweepInterval;
       }
       spin.pointed=pointed;
-      const rate=fast ? fastRate : idleRate;
+      // Keep the stronger hover or tap speed while the light crosses the letters.
+      const rate=fast ? fastRate : sweeping ? sweepRate : idleRate;
       // Ease the speed, keeping the angle continuous even on rapid re-entry.
-      spin.rate+=(rate-spin.rate)*(1-Math.exp(-dt/(fast ? 140 : 260)));
+      spin.rate+=(rate-spin.rate)*(1-Math.exp(-dt/(rate>spin.rate ? 140 : 260)));
       spin.turn=(spin.turn+dt*spin.rate)%1;
       draw(ctx,rotation(spin.turn));
     }
@@ -119,7 +120,7 @@
         const spin=spins.get(host) || {turn:0,rate:idleRate,nextSweep:0,pointed:false};
         spins.set(host,spin);
         draw(ctx,rotation(spin.turn));
-        active.set(ctx,{link,art:target.parentElement,image:link.querySelector('img'),spin});
+        active.set(ctx,{link,art:target.parentElement,image:link.querySelector('img'),spin,sweeping:false});
         target.parentElement.classList.add('spinning');
       } else {
         const entry=active.get(ctx);
@@ -163,11 +164,19 @@
       art.addEventListener('animationstart',event=>{
         if (event.animationName!=='logo-reflection') return;
         const entry=active.get(canvas.getContext('2d'));
-        if (entry) entry.spin.nextSweep=performance.now()+sweepInterval;
+        if (entry) {
+          entry.sweeping=true;
+          entry.spin.nextSweep=performance.now()+sweepInterval;
+        }
       });
-      art.addEventListener('animationend',event=>{
-        if (event.animationName==='logo-reflection') art.classList.remove('reflecting');
-      });
+      const finishSweep=event=>{
+        if (event.animationName!=='logo-reflection') return;
+        const entry=active.get(canvas.getContext('2d'));
+        if (entry) entry.sweeping=false;
+        if (event.type==='animationend') art.classList.remove('reflecting');
+      };
+      art.addEventListener('animationend',finishSweep);
+      art.addEventListener('animationcancel',finishSweep);
       observer.observe(canvas);
     });
     // Both home links land at the header. A tap resets its cadence across navigation.
