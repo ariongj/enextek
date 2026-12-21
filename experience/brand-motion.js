@@ -59,18 +59,26 @@
     }
   }
 
-  let frame=0, last=0, turn=0;
-  const active=new Set();
-  function rotation() {
+  const idleRate=1/9000, hoverRate=1/3000; // turns per millisecond
+  const hover=matchMedia('(hover:hover) and (pointer:fine)');
+  const spins=new WeakMap(), active=new Map();
+  let frame=0, last=0;
+  function rotation(turn) {
     const phase=turn*2*Math.PI;
     // Ease past the readable front and move faster through the edge without stopping.
     return phase-.5*Math.sin(phase)-.27;
   }
   function tick(time) {
-    if(last) turn=(turn+(time-last)/6000)%1;
+    const dt=last ? time-last : 0;
     last=time;
-    const angle=rotation();
-    for (const ctx of active) draw(ctx,angle);
+    for (const [ctx,{link,spin}] of active) {
+      const fast=hover.matches && link.matches(':hover,:focus-visible');
+      const rate=fast ? hoverRate : idleRate;
+      // Ease the speed, keeping the angle continuous even on rapid re-entry.
+      spin.rate+=(rate-spin.rate)*(1-Math.exp(-dt/(fast ? 140 : 260)));
+      spin.turn=(spin.turn+dt*spin.rate)%1;
+      draw(ctx,rotation(spin.turn));
+    }
     frame=requestAnimationFrame(tick);
   }
   document.addEventListener('visibilitychange',()=>{last=0;});
@@ -79,10 +87,18 @@
       const ctx=target.getContext('2d');
       if (!ctx) continue;
       if (isIntersecting && target.isConnected) {
-        draw(ctx,rotation());
-        active.add(ctx);
+        const link=target.closest('.brand');
+        const host=link.closest('#site-header,#site-footer');
+        const spin=spins.get(host) || {turn:0,rate:idleRate};
+        spins.set(host,spin);
+        draw(ctx,rotation(spin.turn));
+        active.set(ctx,{link,spin});
         target.parentElement.classList.add('spinning');
-      } else active.delete(ctx);
+      } else {
+        const entry=active.get(ctx);
+        if (entry) entry.spin.rate=idleRate;
+        active.delete(ctx);
+      }
     }
     if (active.size && !frame) frame=requestAnimationFrame(tick);
     if (!active.size) {cancelAnimationFrame(frame);frame=last=0;}
