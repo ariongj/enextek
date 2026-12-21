@@ -386,3 +386,29 @@
     box-shadow:0 0 24px color-mix(in srgb,var(--light) 21%,transparent);
   }
 }
+
+/* Rotate the artwork and its reflection together, keeping the home link still. */
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  :is(.site-header,.site-footer) .brand {position:relative}
+  :is(.site-header,.site-footer) .brand:is(:hover,:focus-visible) {
+    --logo-tilt:perspective(460px) translateY(-1px) rotateX(-7deg) rotateY(10deg) scale(1.035);
+  }
+  :is(.site-header,.site-footer) .brand img,
+  :is(.site-header,.site-footer) .brand::after {
+    transform:var(--logo-tilt,none);
+    transition:transform .32s cubic-bezier(.2,.75,.27,1);
+    pointer-events:none;
+  }
+  @supports (mask-image:linear-gradient(white,white)) or (-webkit-mask-image:linear-gradient(white,white)) {
+    :is(.site-header,.site-footer) .brand::after {
+      content:"";position:absolute;inset:0;
+      -webkit-mask:url("../assets/identity/enextek-reverse.svg?v=12") center/contain no-repeat;
+      mask:url("../assets/identity/enextek-reverse.svg?v=12") center/contain no-repeat;
+      background:linear-gradient(112deg,transparent 42%,#31496230 46%,#ffffff80 49%,#ffffffbd 50%,#e8faff48 51%,transparent 57%) 100% 0 / 240% 100% no-repeat;
+    }
+    :is(.site-header,.site-footer) .brand:is(:hover,:focus-visible)::after {
+      animation:logo-reflection .76s ease-in-out both;
+    }
+    @keyframes logo-reflection {from {background-position:100% 0} to {background-position:0 0}}
+  }
+}
