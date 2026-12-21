@@ -401,9 +401,6 @@
   :is(.site-header,.site-footer) .brand {position:relative}
   :is(.site-header,.site-footer) .brand:is(:hover,:focus-visible) {
     --logo-tilt:perspective(460px) translateY(-1px) rotateX(-7deg) rotateY(10deg) scale(1.035);
-    --logo-shine:logo-reflection;
-    --mark-shine:mark-reflection;
-    --letter-shine:letter-reflection;
   }
   .brand-art {
     transform:var(--logo-tilt,none);
@@ -412,9 +409,9 @@
   }
 }
 
-/* Share the light sweep with touch without applying the desktop tilt. */
+/* One sweep for automatic playback, hover, keyboard focus and touch. */
 @media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
-  body:not(:has(.flight-static,.scene-toggle.paused)) .brand-art.tap-reflection {
+  body:not(:has(.flight-static,.scene-toggle.paused)) .brand-art.reflecting {
     --logo-shine:logo-reflection;
     --mark-shine:mark-reflection;
     --letter-shine:letter-reflection;
