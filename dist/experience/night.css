@@ -252,7 +252,7 @@
   .dossier .sheet {color:#e5edf2;background:linear-gradient(130deg,#172128,#10161c);border:1px solid #39454d}
   .dossier .sheet :is(.sheet-sub,.sheet-meta dt,.sheet-sec,.sheet-facts dt,.sheet-empty,.sheet-foot) {color:#b4c3cd}
   .dossier .sheet .sheet-sec {color:var(--light)}
-  .dossier .sheet .sheet-brand img {filter:brightness(0) invert(1)}
+  .dossier .sheet .sheet-brand picture {display:block}
   .dossier .sheet :is(.sheet-head,.sheet-foot,.sheet-meta,.sheet-facts div) {border-color:#ffffff35}
   .dossier .copy-status .ok {color:#bbee65}
   .dossier .copy-status .warn {color:#ffd084}

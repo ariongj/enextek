@@ -45,7 +45,9 @@
   if (Object.hasOwn(i18n.names, requestedLanguage)) S.lang = requestedLanguage;
   function nativePage(name) { return window.ENX_BASE + (S.lang === 'sq' ? '' : S.lang + '/') + name + '.html'; }
   function brandImage(reverse) {
-    return '<img width="374" height="88" src="' + window.ENX_BASE + 'assets/identity/enextek' + (reverse ? '-reverse' : '') + '.svg" alt="Enextek">';
+    var path = window.ENX_BASE + 'assets/identity/enextek';
+    var image = '<img width="374" height="88" src="' + path + '-reverse.svg?v=12" alt="Enextek">';
+    return reverse ? image : '<picture><source media="print" srcset="' + path + '.svg?v=12">' + image + '</picture>';
   }
   /* ---------------------------------------------------------------- helpers */
   var $ = function (s, r) { return (r || document).querySelector(s); };
