@@ -5,7 +5,7 @@
   const FEATURES = {
     solar: {
       maker: 'Neopet',
-      route: 'partner/neopet',
+      route: '#partner-neopet-products',
       still: 'motion/poster.webp',
       story: pair(
         'Në repartin e Neopet, pajisjet e transformimit montohen brenda një njësie që mund të transportohet si e tërë.',
@@ -29,13 +29,13 @@
     },
     steel: {
       maker: 'Atom Steel',
-      route: 'project/steel',
-      still: 'cases/steel.webp',
+      route: '#project-atomsteel-porto',
+      still: 'cases/flagship-steel.webp',
       story: pair(
-        'Nën rrugët e Portos, elementet metalike të Atom Steel mbështesin punimet në tunelin Galicia të metrosë.',
-        'Below Porto’s streets, Atom Steel’s structural elements support excavation for the metro’s Galicia tunnel.',
+        'Atom Steel furnizoi harqet e çelikut për mbështetjen e tunelit në Galiza, pjesë e Linjës Rozë me katër stacione të metrosë së Portos.',
+        'Atom Steel supplied steel arches for tunnel support at Galiza, part of Porto Metro’s four-station Pink Line.',
       ),
-      label: pair('Tuneli Galicia', 'Galicia tunnel'),
+      label: pair('Metroja e Portos · Tuneli Galiza', 'Porto Metro · Galiza tunnel'),
       cta: pair('Shiko projektin në Porto', 'Explore the Porto project'),
       credit: 'Atom Steel',
     },
@@ -157,7 +157,7 @@
         ? window.matchMedia?.('(prefers-reduced-motion: reduce)')
         : null;
     let playing = !reducedMotion?.matches;
-    function showScene(key) {
+    function showScene(key, manual=false) {
       scene = key;
       document
         .querySelectorAll('[data-image]')
@@ -165,7 +165,9 @@
       document
         .querySelectorAll('.field-hero [data-scene]')
         .forEach((el) => el.setAttribute('aria-pressed', el.dataset.scene === key));
-      document.querySelector('#scene-text').innerHTML = heroCopy();
+      const copy=document.querySelector('#scene-text');
+      copy.setAttribute('aria-live',manual?'polite':'off');
+      copy.innerHTML = heroCopy();
       document.querySelector('#field-credit').textContent = local(FEATURES[key].credit);
       updatePlayback();
     }
@@ -210,7 +212,7 @@
       playbackTimer = setTimeout(() => {
         const hero = document.querySelector('.field-hero');
         if (!hero) return;
-        if (hero.matches(':focus-within') || hero.querySelector('.scene-tray').matches(':hover')) {
+        if (hero.matches(':has(:focus-visible)') || (matchMedia('(hover:hover)').matches && hero.querySelector('.scene-tray').matches(':hover'))) {
           updatePlayback();
           return;
         }
@@ -246,7 +248,10 @@
       return '<img src="' + asset(path) + '" alt="' + alt + '" ' + extra + '>';
     }
     function link(url, text, cls = '') {
-      return '<a class="' + cls + '" href="' + (url.startsWith('#') ? 'index.html' + url : url.replace('/', '-') + '.html') + '">' + text + '</a>';
+      const [group, id] = url.split('/');
+      const parent = {'koch-tr':'kochendoerfer','koch-de':'kochendoerfer',atompoles:'atomsteel'};
+      const hash=group==='sector'?'#'+id:group==='partner'?'#partner-'+(parent[id]||id):url;
+      return '<a class="' + cls + '" href="index.html' + hash + '">' + text + '</a>';
     }
     const keys = Object.keys(FEATURES);
     let studySector = initialSector;
@@ -279,13 +284,13 @@
       const selector = keys
         .map((key) => {
           const f = FEATURES[key];
-          return `<button data-scene="${key}" aria-pressed="${key === scene}">
+          return `<button data-scene="${key}" aria-pressed="${key === scene}" aria-label="${local(f.label)} · ${f.maker}">
       ${img(f.still)}<span><small>${local(SECTORS[key].short)} / ${f.maker}</small><strong>${local(f.label)}</strong></span>
     </button>`;
         })
         .join('');
       return `<section class="field-hero" aria-label="${t('Nga partnerët e Enextek', 'From Enextek’s partners')}">
-    <div class="field-media" aria-hidden="true">${gallery}<video id="yard-film" muted playsinline loop preload="metadata" poster="${asset(FEATURES.solar.still)}" src="${asset('motion/feature.mp4')}"></video></div>
+    <div class="field-media" aria-hidden="true">${gallery}<video id="yard-film" muted playsinline loop preload="none" poster="${asset(FEATURES.solar.still)}" src="${asset('motion/feature.mp4')}"></video></div>
     <div class="field-content wrap"><div id="scene-text" aria-live="off">${heroCopy()}</div></div>
     <div class="wrap field-controls"><div class="scene-tray" role="group" aria-label="${t('Zgjidh historinë', 'Select a story')}">${selector}</div>
     <div class="film-controls"><button id="playback" type="button"></button><span id="field-credit">${local(FEATURES[scene].credit)}</span></div></div>
@@ -391,7 +396,7 @@
           return;
         }
         if (el.dataset.scene) {
-          showScene(el.dataset.scene);
+          showScene(el.dataset.scene,true);
           return;
         }
         if (el.dataset.study) {

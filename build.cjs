@@ -1,3 +1,4 @@
+const shared = require('./dist/experience/content.js');
 const { SECTORS, PARTNERS, PROJECTS } = require('./content.cjs');
 const detailViews = require('./detail-views.cjs');
 const createStudio = require('./dist/studio.js');
@@ -22,9 +23,17 @@ fs.writeFileSync('dist/experience/flagships.js','window.ENX_FLAGSHIPS='+JSON.str
 const experience = fs.readFileSync('experience.html','utf8');
 const equipment = Object.fromEntries(['sq','en'].map(lang=>[lang,{...equipmentIndex(lang),...catalogIndex(lang)}]));
 fs.writeFileSync('dist/experience/equipment.js','window.ENX_ITEMS='+JSON.stringify(equipment).replaceAll('<','\\u003c')+';\n');
+function shareMeta(title,description,url,photo){
+ return '<meta name="description" content="'+e(description)+'"><link rel="canonical" href="'+e(url)+'">'+
+  '<meta property="og:type" content="website"><meta property="og:site_name" content="Enextek">'+
+  '<meta property="og:url" content="'+e(url)+'"><meta property="og:title" content="'+e(title)+'">'+
+  '<meta property="og:description" content="'+e(description)+'"><meta property="og:image" content="'+origin+'/assets/'+e(photo)+'">'+
+  '<meta name="twitter:card" content="summary_large_image">';
+}
 function build(lang,route){
  const sq=lang==='sq', t=(a,b)=>sq?a:i18n.translate(lang,b), local=v=>Array.isArray(v)?t(...v):v;
  const base=sq?'':'../';
+ const pair=x=>t(x.sq,x.en);
  const file=r=>r+'.html', asset=p=>base+'assets/'+p;
  const brand=(reverse=false)=>`<img width="374" height="88" class="enextek-logo" src="${asset('identity/enextek'+(reverse?'-reverse':'')+'.svg')}" alt="Enextek">`;
  const l=(r,txt,cls='')=>`<a href="${file(r)}" class="${cls}">${txt}</a>`;
@@ -46,7 +55,10 @@ function build(lang,route){
  const callout=(k='')=>`<aside class="briefband"><div class="inner"><div><h2>${t('Çfarë pajisjesh ju duhen?','What equipment does your project need?')}</h2></div><a class="btn accent" href="brief.html${k?'?sector='+k:''}">${brief}</a></div></aside>`;
  let active='', title='',desc='',main='';
  if(route==='index'){
-  return experience.replaceAll('{{LANG}}',lang).replaceAll('{{BASE}}',base)
+  const url=origin+'/'+(lang==='sq'?'':lang+'/');
+  const meta=shareMeta(pair(shared.home.h1)+' · Enextek',pair(shared.home.lead),url,'cases/flagship-solar.webp')+
+    locales.map(code=>'<link rel="alternate" hreflang="'+code+'" href="'+origin+'/'+(code==='sq'?'':code+'/')+'">').join('');
+  return experience.replaceAll('{{META}}',meta).replaceAll('{{SKIP}}',e(pair(shared.ui.skip))).replaceAll('{{LANG}}',lang).replaceAll('{{BASE}}',base)
     .replaceAll('{{TITLE}}',t('Energji dhe infrastrukturë','Energy and infrastructure'))
     .replaceAll('{{SOLAR}}',short('solar')).replaceAll('{{HYDRO}}',short('hydro')).replaceAll('{{STEEL}}',short('steel'));
  } else if(route==='studio'){
@@ -102,21 +114,35 @@ function build(lang,route){
  if(route.startsWith('installation-')||route.startsWith('sector-')){
    main+=`<div class="inner ed-studio-link">${l('studio',t('Shiko filmin dhe modelet e pajisjeve','View the film and equipment models'),'ed-textlink')}</div>`;
  }
- const nav=[['installations',t('Instalimet','Installations')],['sectors',sect],['partners',net],['projects',proj]].map(([r,txt])=>`<a href="${file(r==='installations'?'installation-solar':r)}" ${active===r?'aria-current="page"':''}>${txt}</a>`).join('');
+ const nav=sectors.concat(['projects','partners','about']).map(key=>
+   '<a data-kit-nav href="index.html#'+key+'"'+(route.endsWith('-'+key)||active===key?' aria-current="page"':'')+'>'+pair(shared.ui.nav[key])+'</a>'
+ ).join('');
+ const logoLink='<a class="brand" data-kit-nav href="index.html#home" aria-label="'+e(pair(shared.ui.brandHome))+'"><span class="brand-art">'+brand(true)+'<canvas aria-hidden="true" width="152" height="176"></canvas></span></a>';
+ const contextSector=sectors.find(key=>route.endsWith('-'+key)) || PARTNERS[route.slice(8)]?.sector;
+ const briefUrl='index.html#dossier'+(contextSector?'-'+contextSector:'');
+ const briefLink='<a data-kit-nav class="headbrief" href="'+briefUrl+'">'+brief+'</a>';
+ const more='<a data-kit-nav href="installation-solar.html">'+t('Instalimet','Installations')+'</a><a data-kit-nav href="studio.html">'+t('Studio e pajisjeve','Equipment studio')+'</a><a data-kit-nav href="'+briefUrl+'">'+brief+'</a>';
+ // Preserve direct access to specialist drawings and product bookmarks.
+ main=main.replace(/href="brief\.html(?:\?sector=([a-z]+)(?:&amp;application=([a-z]+))?)?"/g,
+   (_,sector,app)=>'href="'+(sector?'index.html#dossier-'+sector:briefUrl)+(app?'-'+app:'')+'"');
+ const cardPhoto=route==='studio'?'motion/poster.webp':route.startsWith('partner-')?'partners/'+route.slice(8)+'.webp':
+   route.startsWith('project-')?'cases/flagship-'+contextSector+'.webp':contextSector?'editorial/'+contextSector+'.webp':'cases/flagship-solar.webp';
  const pathFor = code => (code === 'sq' ? '' : code + '/') + file(route);
  const languageMenu = i18n.picker(lang, code=>base+pathFor(code));
  const alternates = locales.map(code=>`<link rel="alternate" hreflang="${code}" href="${origin}/${pathFor(code)}">`).join('');
- const localeScript = translations[lang] ? `<script defer src="${base}experience/translations.js"></script>` : '';
+ const localeScript = translations[lang] ? `<script defer src="${base}experience/translations.js?v=21"></script>` : '';
  const atlasEnabled=route.startsWith('installation-')||route.startsWith('sector-')||route==='brief';
  if (route.startsWith('installation-')||route==='brief') {
    main+=`<div class="inner atlas-download">${route.startsWith('installation-')?`<a data-kit-nav href="sector-${route.slice(13)}.html#products">${t('Shiko katalogun e pajisjeve','Browse the equipment catalog')}</a>`:''}<a href="${asset('Enextek-Prezantim.pdf')}" download="Enextek-Prezantim.pdf">${t('Shkarko prezantimin e Enextek (PDF)','Download the Enextek presentation (PDF, Albanian)')}</a></div>`;
  }
  const address=origin+'/'+pathFor(lang);
- return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${e(title)} | Enextek</title><meta name="description" content="${e(desc)}"><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="${address}">${alternates}<meta property="og:title" content="${e(title)} | Enextek"><meta property="og:description" content="${e(desc)}"><meta property="og:image" content="${origin}/assets/editorial/${route.startsWith('sector-')?route.slice(7):'solar'}.webp"><meta name="theme-color" content="#060809"><link rel="icon" href="${asset('icon.svg')}"><link rel="stylesheet" href="${base}style.css"><link rel="stylesheet" href="${base}experience/languages.css?v=8"><script defer src="${base}experience/languages.js"></script>${localeScript}<link rel="stylesheet" href="${base}catalog.css">${atlasEnabled?`<link rel="stylesheet" href="${base}atlas.css"><script type="application/json" id="equipment-index">${JSON.stringify({...equipmentIndex(lang),...catalogIndex(lang)}).replaceAll('<','\\u003c')}</script><script defer src="${base}atlas.js"></script>`:''}<script defer src="${base}app.js"></script>${studioEnabled?`<link rel="stylesheet" href="${base}studio.css"><script defer src="${base}models.js"></script><script defer src="${base}studio.js"></script>`: ''}${route==='studio'?`<script defer src="${base}model-motion.js"></script>`: /^(sector|partner)(s$|-)/.test(route)?`<link rel="stylesheet" href="${base}detail-motion.css"><script defer src="${base}detail-motion.js"></script>`:''}<link rel="stylesheet" href="${base}identity.css?v=8">${route.startsWith('sector-')?`<script>if(!location.hash&&!location.search)location.replace("index.html#${route.slice(7)}")</script>`:''}</head><body data-page="${route}"><a class="skip" href="#main">${t('Kalo te përmbajtja','Skip to content')}</a><header><div class="inner mast">${l('index',brand(true),'brand')}<nav aria-label="${t('Navigimi kryesor','Main navigation')}">${nav}</nav><div class="actions">${languageMenu}${l('brief',brief,'headbrief')}<button id="menu" aria-controls="mobile" aria-expanded="false" aria-label="${t('Menuja','Menu')}"><i></i><i></i></button></div></div><nav id="mobile" aria-label="${t('Menuja','Mobile menu')}" hidden>${nav}${l('brief',brief)}</nav></header><main id="main" tabindex="-1">${main}</main><footer><div class="inner"><div>${l('index',brand(true),'brand')}<p>${t('Energji dhe infrastrukturë','Energy and infrastructure')}</p></div><nav aria-label="${t('Navigimi në fund','Footer navigation')}">${nav}${l('studio',t('Studio','Studio'))}${l('brief',brief)}</nav></div><div class="footer-signature inner" aria-hidden="true"><img src="${asset('identity/enextek-reverse.svg')}" alt="" loading="lazy"></div><small class="inner footer-build-credit">${t('Realizuar nga Departamenti i IT-së','Built by the IT Department')}</small></footer></body></html>`;
+ return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${e(title)} | Enextek</title><meta name="robots" content="noindex,nofollow">${shareMeta(title+" | Enextek",desc,address,cardPhoto)}${alternates}<meta name="theme-color" content="#060809"><link rel="icon" href="${asset('icon.svg')}"><link rel="stylesheet" href="${base}style.css"><link rel="stylesheet" href="${base}experience/languages.css?v=8"><script defer src="${base}experience/languages.js?v=21"></script>${localeScript}<link rel="stylesheet" href="${base}catalog.css">${atlasEnabled?`<link rel="stylesheet" href="${base}atlas.css"><script type="application/json" id="equipment-index">${JSON.stringify({...equipmentIndex(lang),...catalogIndex(lang)}).replaceAll('<','\\u003c')}</script><script defer src="${base}atlas.js?v=21"></script>`:''}<script defer src="${base}app.js?v=21"></script>${studioEnabled?`<link rel="stylesheet" href="${base}studio.css"><script defer src="${base}models.js"></script><script defer src="${base}studio.js?v=21"></script>`: ''}${route==='studio'?`<script defer src="${base}model-motion.js?v=21"></script>`: /^(sector|partner)(s$|-)/.test(route)?`<link rel="stylesheet" href="${base}detail-motion.css"><script defer src="${base}detail-motion.js"></script>`:''}<link rel="stylesheet" href="${base}identity.css?v=8"><link rel="stylesheet" href="${base}secondary.css?v=21"><link rel="stylesheet" href="${base}experience/brand.css?v=21"><link rel="stylesheet" href="${base}experience/native.css?v=21"><script defer src="${base}experience/brand-motion.js?v=20"></script>${route.startsWith('sector-')?`<script>if(!location.hash&&!location.search)location.replace("index.html#${route.slice(7)}")</script>`:''}</head><body data-page="${route}"><a class="skip" href="#main">${t('Kalo te përmbajtja','Skip to content')}</a><header class="site-header" id="site-header"><div class="inner mast">${logoLink}<nav aria-label="${t('Navigimi kryesor','Main navigation')}">${nav}</nav><div class="actions">${languageMenu}${briefLink}<button id="menu" aria-controls="mobile" aria-expanded="false" aria-label="${t('Menuja','Menu')}"><i></i><i></i></button></div></div><nav id="mobile" aria-label="${t('Menuja','Mobile menu')}" hidden>${nav}${more}</nav></header><main id="main" tabindex="-1">${main}</main><footer id="site-footer" class="site-footer"><div class="inner"><div>${logoLink}<p>${t('Energji dhe infrastrukturë','Energy and infrastructure')}</p></div><nav aria-label="${t('Navigimi në fund','Footer navigation')}">${nav}${more}</nav></div><small class="inner footer-build-credit">${t('Realizuar nga Departamenti i IT-së','Built by the IT Department')}</small></footer></body></html>`;
 }
 for(const lang of locales){
  const out=lang==='sq'?'dist':path.join('dist',lang);fs.mkdirSync(out,{recursive:true});
  for(const route of routes)fs.writeFileSync(path.join(out,route+'.html'),build(lang,route));
 }
 fs.writeFileSync('dist/robots.txt','User-agent: *\nDisallow: /\n');
-fs.writeFileSync('dist/404.html','<!doctype html><html lang="sq"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 | Enextek</title><link rel="stylesheet" href="/enextek/style.css"><link rel="stylesheet" href="/enextek/identity.css?v=8"><main class="inner section"><h1>404</h1><p>Faqja nuk u gjet. / Page not found.</p>'+locales.map(code=>`<a class="btn outline" href="/enextek/${code==='sq'?'':code+'/'}index.html" lang="${code}">${i18n.names[code]}</a>`).join(' ')+'</main></html>');
+const missing = {sq:'Faqja nuk u gjet', en:'Page not found', de:'Seite nicht gefunden', it:'Pagina non trovata', sr:'Страница није пронађена', mk:'Страницата не е пронајдена'};
+const errorBase = new URL(origin).pathname+'/';
+fs.writeFileSync('dist/404.html',`<!doctype html><html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404 · Enextek</title><link rel="icon" href="${errorBase}assets/icon.svg"><link rel="stylesheet" href="${errorBase}experience/native.css?v=21"></head><body class="not-found"><main><a href="${errorBase}"><img src="${errorBase}assets/identity/enextek-reverse.svg" alt="Enextek" width="165"></a><p>404</p><h1>${missing.sq}</h1><nav>${locales.map(lang=>'<a lang="'+lang+'" href="'+errorBase+(lang==='sq'?'':lang+'/')+'">'+i18n.names[lang]+'</a>').join('')}</nav></main><script>const labels=${JSON.stringify(missing)}, code=location.pathname.split('/')[2]||navigator.language.split('-')[0];if(Object.hasOwn(labels,code)){document.documentElement.lang=code;document.querySelector('h1').textContent=labels[code]}</script></body></html>`);

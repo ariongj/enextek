@@ -1,0 +1,140 @@
+/* Interactive installations and the equipment studio. */
+@media screen {
+  [data-page] main :is(h1,h2,h3,.btn,.tour-stops button,.model-control button,.cat-item dd) {
+    overflow-wrap:anywhere;
+    hyphens:auto;
+  }
+  [data-page] main :is(input,select,textarea) {font-size:max(1rem,16px)}
+  [data-page] main :is(a,button,input,select,textarea,canvas):focus-visible {
+    outline:2px solid var(--signal);
+    outline-offset:3px;
+  }
+  [data-page] .atlas-sidebar,.atlas-notes,.atlas-part-title h2 {min-width:0}
+  [data-page] .atlas-sidebar .atlas-add,[data-page] .atlas-sidebar .btn {
+    text-align:center;
+    width:100%;
+  }
+  [data-page] .atlas-picture #atlas-zoom {min-height:44px}
+  [data-page] .atlas-legend a {hyphens:auto;overflow-wrap:anywhere}
+  [data-page] .atlas-part-title img {flex:none}
+  [data-page] .atlas-pin:focus-visible {outline:3px solid #fff;box-shadow:0 0 0 8px #080b0ecc}
+  [data-page] .atlas-suppliers a {padding-block:.35rem;line-height:1.45}
+  [data-page] .atlas-brief p {color:var(--signal);font-weight:600}
+  [data-page] .atlas-download {
+    display:flex;flex-wrap:wrap;gap:.65rem 2rem;
+    padding-top:.75rem;
+  }
+  [data-page] .atlas-download a,[data-page] .ed-studio-link a {
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    font-size:1rem;
+    text-underline-offset:.27em;
+    text-decoration-color:#ffffff68;
+  }
+  [data-page] .atlas-download a:hover,[data-page] .ed-studio-link a:hover {color:var(--signal)}
+  [data-page] .atlas-download br {display:none}
+
+  .enextek-exhibit .field-hero {--copper:#bbee65}
+  .enextek-exhibit .field-hero:has([data-scene=hydro][aria-pressed=true]) {--copper:#69c6ff}
+  .enextek-exhibit .field-hero:has([data-scene=steel][aria-pressed=true]) {--copper:#f1f3f5}
+  .enextek-exhibit .scene-tray :is(button,span),.enextek-exhibit .bench-side {min-width:0}
+  .enextek-exhibit :is(.scene-tray,.study-tile,.component-list,.part-copy,.eyeline,.bench-head) {
+    overflow-wrap:anywhere;
+    hyphens:auto;
+  }
+  .enextek-exhibit .field-media :is(img,video) {transition-duration:.42s}
+  .enextek-exhibit .scene-tray button[aria-pressed=true] strong {color:var(--copper)}
+  .enextek-exhibit .field-hero .film-controls button {width:44px;height:44px}
+  .enextek-exhibit .study-index .section-head {align-items:center;gap:1rem 2.5rem}
+  .enextek-exhibit .study-index .section-head>p {max-width:45ch}
+  .enextek-exhibit .bench-head button,.enextek-exhibit .component-list button,.enextek-exhibit #close-film {
+    min-height:44px;
+  }
+  .enextek-exhibit .component-list button i {flex:none}
+  .enextek-exhibit .field-hero #scene-text a {max-width:100%;text-align:center}
+  .enextek-exhibit .field-hero .hero-atlas {padding:.6rem 0}
+  .enextek-exhibit .study-tile[aria-pressed=true] {outline:2px solid var(--signal);outline-offset:-2px}
+  [data-page=studio] .model {margin-top:1.5rem}
+  [data-page=studio] .model-window {background:#dde3e6}
+  [data-page=studio] .model-surface {mask-image:none;filter:none}
+  [data-page=studio] .model-tour p {color:#d9e0e4;line-height:1.55}
+  [data-page=studio] .model-tour a {color:var(--signal)}
+  [data-page=studio] .tour-stops {flex-wrap:wrap}
+  [data-page=studio] .model-control>div {flex-wrap:wrap}
+}
+@media screen and (max-width:1000px) {
+  /* Reserve the full illustration for the pins, including the upper solar substation. */
+  [data-page] .atlas-picture #atlas-zoom {
+    position:static;width:100%;border:0;border-bottom:1px solid var(--rule);
+    background:#11191f;color:var(--signal);
+  }
+  [data-page] .atlas-spread .atlas-part-title h2 {font-size:clamp(1.27rem,3.2vw,1.8rem)}
+  [data-page] .atlas-spread .component-note {overflow-wrap:anywhere;hyphens:auto}
+  .enextek-exhibit .scene-tray button img {display:none}
+  .enextek-exhibit .study-index .section-head {display:block}
+  .enextek-exhibit .study-index .section-head>p {margin-top:1rem;max-width:68ch}
+  .enextek-exhibit .field-content #scene-text {min-width:0}
+  .enextek-exhibit .study-tile {height:auto;min-height:150px;padding:3rem .9rem 1rem;display:flex;align-items:end}
+  .enextek-exhibit .study-tile>span {position:static}
+  .enextek-exhibit .study-tile strong {display:block;font-size:1rem}
+  .enextek-exhibit .bench {grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  .enextek-exhibit .bench-head {position:relative;inset:auto;padding:1rem .8rem}
+}
+@media screen and (max-width:700px) {
+  [data-page] .atlas-heading h1 {font-size:clamp(2rem,9vw,2.65rem)}
+  [data-page] .atlas-spread {grid-template-columns:minmax(0,1fr)}
+  [data-page] .atlas-legend {display:flex;flex-wrap:wrap;gap:.4rem}
+  [data-page] .atlas-legend a {flex:1 1 auto;justify-content:center;text-align:center;min-height:44px}
+  [data-page] .atlas-sectors a {flex:auto;justify-content:center}
+  [data-page] .atlas-part-title img {width:52px;height:48px}
+  [data-page] .atlas-page {padding-bottom:1.8rem}
+  [data-page] .atlas-download {display:grid;gap:0;padding-top:0}
+  [data-page] .atlas-download a,[data-page] .ed-studio-link a {padding-block:.65rem}
+  .enextek-exhibit .field-hero h1 {font-size:clamp(2.2rem,11.25vw,4rem)}
+  .enextek-exhibit .field-media:after {
+    background:linear-gradient(0deg,#050a0ef5,transparent 68%),linear-gradient(90deg,#04090dbf,#04090d5c);
+  }
+  .enextek-exhibit .field-controls .film-controls {
+    flex-direction:row-reverse;align-items:center;justify-content:space-between;
+    top:1rem;left:var(--edge);right:var(--edge);
+  }
+  .enextek-exhibit .field-controls #field-credit {
+    display:block;max-width:70%;text-align:left;font-size:.73rem;text-shadow:0 1px 4px black;
+  }
+  .enextek-exhibit .field-content {padding-block:5rem 1rem}
+  .enextek-exhibit .field-hero #scene-text .hero-atlas {display:block;margin:.45rem 0 0;text-align:left}
+  .enextek-exhibit .field-hero #scene-text .action-solid {padding:.85rem .9rem}
+  .enextek-exhibit .field-controls .scene-tray {gap:.45rem}
+  .enextek-exhibit .field-controls .scene-tray button {font-size:.9rem;align-items:center}
+  .enextek-exhibit .field-controls .scene-tray small {display:none}
+  .enextek-exhibit .field-controls .scene-tray strong {font-weight:650;line-height:1.28}
+  .enextek-exhibit .study-index h2 {font-size:clamp(2rem,9vw,2.6rem)}
+  .enextek-exhibit .study-tiles {grid-template-columns:1fr}
+  .enextek-exhibit .study-tile {
+    display:flex;align-items:center;gap:.8rem;padding:0 2rem 0 0;min-height:76px;
+    background:#10181d;
+  }
+  .enextek-exhibit .study-tile:after {display:none}
+  .enextek-exhibit .study-tile>span {padding-block:.6rem}
+  .enextek-exhibit .study-tile>img {position:static;width:25%;height:auto;align-self:stretch;min-height:76px;z-index:0}
+  .enextek-exhibit .study-tile>i {top:calc(50% - 6px);right:.75rem}
+  .enextek-exhibit .bench {grid-template-columns:minmax(0,1fr)}
+  .enextek-exhibit .bench-head .meta {font-size:.7rem}
+  .enextek-exhibit .bench-head button {flex:none;max-width:65%}
+  .enextek-exhibit .work-surface {padding-bottom:1.6rem}
+  .enextek-exhibit .work-surface canvas {height:clamp(215px,66vw,320px)}
+  [data-page=studio] .model .model-control {display:grid}
+  [data-page=studio] .model .model-control>div {display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
+  [data-page=studio] .tour-stops button {flex:auto}
+}
+@media screen and (max-width:480px) {
+  .enextek-exhibit .scene-tray {grid-template-columns:1fr}
+  .enextek-exhibit .field-controls .scene-tray button {min-height:44px;gap:.75rem;padding:.38rem 0}
+  .enextek-exhibit .field-controls .scene-tray button img {display:block;width:48px;height:32px}
+  .enextek-exhibit .field-controls .scene-tray strong {font-size:.94rem;margin:0}
+  .enextek-exhibit .field-controls .scene-tray {gap:0}
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-page] .atlas-plane,.enextek-exhibit .field-media :is(img,video) {transition:none}
+}
