@@ -1,6 +1,6 @@
 /*
  * Enextek demo: router, page components and the project dossier.
- * No storage of entered data and nothing is sent. Text comes from content.js, the manufacturers'
+ * Drafts are kept in this tab. Nothing is sent. Text comes from content.js, the manufacturers'
  * profiles, products and references from site.js and catalog.js, and their pictures from img/.
  */
 (function () {
@@ -28,7 +28,7 @@
         hydro: { existing: '', replace: [], goal: '' },
         steel: { quantity: '', drawing: '', lens: '' }
       },
-      origin: null, prefilled: [], sample: false
+      sample: false
     };
   }
 
@@ -43,7 +43,10 @@
   var requestedLanguage = new URLSearchParams(location.search).get('lang');
   var i18n = window.ENX_I18N;
   if (Object.hasOwn(i18n.names, requestedLanguage)) S.lang = requestedLanguage;
-  function nativePage(name) { return window.ENX_BASE + (S.lang === 'sq' ? '' : S.lang + '/') + name + '.html'; }
+  function nativePage(name) {
+    var path = window.ENX_BASE + (S.lang === 'sq' ? '' : S.lang + '/') + name + '.html';
+    return path + withEquipment(new URL(path, location.href)).search;
+  }
   function brandImage(reverse) {
     var path = window.ENX_BASE + 'assets/identity/enextek';
     var image = '<img width="374" height="88" src="' + path + '-reverse.svg?v=12" alt="Enextek">';
@@ -75,12 +78,83 @@
 
 
   /* ------------------------------------------------------- dossier: logic */
+  var briefCopy = {
+    sq: {
+      intro: 'Përgatitni kërkesën me të dhënat e projektit dhe pajisjet e zgjedhura. Kopjojeni ose shkarkojeni për ta ndarë me ekipin tuaj. Faqja nuk e dërgon automatikisht.',
+      saved: 'Drafti ruhet në këtë skedë.', size: 'Shënoni një numër më të madh se zero ose lini fushën bosh.'
+    },
+    en: {
+      intro: 'Prepare a brief with your project details and selected equipment. Copy or download it to share with your team. This site does not send it automatically.',
+      saved: 'Your draft stays in this tab.', size: 'Enter a number greater than zero or leave this field blank.'
+    },
+    de: {
+      intro: 'Erstellen Sie eine Anfrage mit Ihren Projektdaten und den ausgewählten Geräten. Kopieren Sie sie oder laden Sie sie herunter, um sie mit Ihrem Team zu teilen. Es erfolgt kein automatischer Versand.',
+      saved: 'Ihr Entwurf bleibt in diesem Tab gespeichert.', size: 'Geben Sie eine Zahl größer als null ein oder lassen Sie das Feld leer.'
+    },
+    it: {
+      intro: 'Prepara una richiesta con i dati del progetto e le apparecchiature selezionate. Copiala o scaricala per condividerla con il tuo team. Il sito non la invia automaticamente.',
+      saved: 'La bozza resta in questa scheda.', size: 'Inserisci un numero maggiore di zero o lascia il campo vuoto.'
+    },
+    sr: {
+      intro: 'Припремите упит са подацима о пројекту и изабраном опремом. Копирајте га или преузмите да бисте га поделили са тимом. Сајт га не шаље аутоматски.',
+      saved: 'Нацрт се чува у овој картици.', size: 'Унесите број већи од нуле или оставите поље празно.'
+    },
+    mk: {
+      intro: 'Подгответе барање со податоците за проектот и избраната опрема. Копирајте го или преземете го за да го споделите со тимот. Страницата не го испраќа автоматски.',
+      saved: 'Нацртот останува во оваа картичка.', size: 'Внесете број поголем од нула или оставете го полето празно.'
+    }
+  };
+  var draftKey = 'enextek.dossier.v1', draftStored = false;
+  function saveDraft() {
+    if (S.d.sample) return;
+    try {
+      sessionStorage.setItem(draftKey, JSON.stringify({ draft: S.d, route: S.lastPrefill }));
+      draftStored = true;
+    } catch (err) { draftStored = false; }
+  }
+  function validSize(solar) {
+    var size = solar.size.trim().replace(',', '.');
+    return solar.sizeUndefined || !size || (/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(size) && Number.isFinite(+size) && +size > 0);
+  }
+  function restoreDraft() {
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(draftKey));
+      if (!saved || !saved.draft || saved.draft.sample) return;
+      var d = newDossier(), raw = saved.draft;
+      function choices(items, ids) {
+        return Array.isArray(ids) ? uniq(ids.filter(function (id) { return !!find(items, id); })) : [];
+      }
+      if (SECTORS.includes(raw.sector)) d.sector = raw.sector;
+      if (find(C.intents, raw.intent)) d.intent = raw.intent;
+      SECTORS.forEach(function (s) {
+        if (find(C.sectors[s].apps, raw.app[s])) d.app[s] = raw.app[s];
+        d.fam[s] = choices(C.sectors[s].families, raw.fam[s]);
+      });
+      [d.common, d.spec.solar, d.spec.hydro, d.spec.steel].forEach(function (group, i) {
+        var source = [raw.common, raw.spec.solar, raw.spec.hydro, raw.spec.steel][i];
+        Object.keys(group).forEach(function (key) {
+          if (TEXT_FIELDS[key] && typeof source[key] === 'string') group[key] = source[key];
+        });
+      });
+      if (find(C.stages, raw.common.stage)) d.common.stage = raw.common.stage;
+      d.common.priorities = choices(C.priorities, raw.common.priorities);
+      d.spec.hydro.replace = choices(C.replaceOptions, raw.spec.hydro.replace);
+      if (find(C.lensOptions, raw.spec.steel.lens)) d.spec.steel.lens = raw.spec.steel.lens;
+      d.spec.solar.sizeUndefined = raw.spec.solar.sizeUndefined === true;
+      if (raw.spec.solar.sizeUnit === 'MWp') d.spec.solar.sizeUnit = 'MWp';
+      if (d.sector && [2, 3].includes(raw.step)) d.step = raw.step;
+      if (d.sector === 'solar' && d.step === 3 && !validSize(d.spec.solar)) d.step = 2;
+      S.d = d;
+      S.lastPrefill = saved.route;
+    } catch (err) { /* Ignore invalid or unavailable session data. */ }
+  }
+  restoreDraft();
   function currentApp(d) {
     if (!d.sector) return null;
     return find(C.sectors[d.sector].apps, d.app[d.sector]);
   }
-  function autoHydro(d, pre) {
-    if (d.sector === 'hydro' && d.intent === 'modernize' && !d.app.hydro) { d.app.hydro = 'modernization'; if (pre) pre.push('application'); }
+  function autoHydro(d) {
+    if (d.sector === 'hydro' && d.intent === 'modernize' && !d.app.hydro) d.app.hydro = 'modernization';
   }
   function fieldValue(d, f) {
     switch (f) {
@@ -168,7 +242,6 @@
     var d = newDossier();
     d.sample = true; d.sector = 'solar'; d.intent = 'plan'; d.app.solar = 'commercial';
     d.common.stage = 'feasibility'; d.spec.solar.sizeUndefined = true;
-    d.origin = { type: 'sample' }; d.prefilled = ['sector', 'intent', 'application', 'stage', 'size'];
     return d;
   }
   function loadSample() {
@@ -180,7 +253,7 @@
   }
 
   /* Deep links such as #dossier-solar-commercial or #dossier-steel-trays fill the builder in. */
-  function applyPrefill(tokens, origin) {
+  function applyPrefill(tokens) {
     var want = { sector: null, intent: null, app: null, fam: null, sample: false };
     tokens.forEach(function (tok) {
       if (SECTORS.indexOf(tok) >= 0) want.sector = tok;
@@ -193,22 +266,17 @@
     });
     if (want.sample) { loadSample(); return; }
     var has = want.sector || want.intent;
-    if (S.d.sample && has) removeSample();
-    var d = S.d, pre = [];
-    if (want.sector) { d.sector = want.sector; pre.push('sector'); }
-    if (want.intent) { d.intent = want.intent; pre.push('intent'); }
-    if (want.app) { d.app[d.sector] = want.app; pre.push('application'); }
-    if (want.fam) {
-      toggle(d.fam[d.sector], want.fam, true); pre.push('families');
-      var fam = find(C.sectors[d.sector].families, want.fam);
-      if (!want.app && fam.implies && !d.app[d.sector]) { d.app[d.sector] = fam.implies; pre.push('application'); }
+    if (S.d.sample) removeSample();
+    var d = S.d;
+    if (want.sector) d.sector = want.sector;
+    if (want.intent) d.intent = want.intent;
+    if (want.app && find(C.sectors[d.sector].apps, want.app)) d.app[d.sector] = want.app;
+    var fam = want.fam && find(C.sectors[d.sector].families, want.fam);
+    if (fam) {
+      toggle(d.fam[d.sector], fam.id, true);
+      if (fam.implies && !d.app[d.sector]) d.app[d.sector] = fam.implies;
     }
-    autoHydro(d, pre);
-    if (has || !d.origin) {
-      d.origin = origin || { type: 'direct' };
-      if (!origin && has) d.origin = { type: want.fam ? 'family' : (want.app || want.sector) ? 'sector' : 'home-intent', sector: want.sector, fam: want.fam, intent: want.intent };
-      d.prefilled = pre;
-    }
+    autoHydro(d);
     if (has) d.step = 1;
   }
 
@@ -234,14 +302,20 @@
       r.projectId = r.tokens.join('-');
       r.ref = find(vRefs(), r.projectId);
       var p = find(C.projects, r.projectId);
-      if (!r.ref && (!p || !visible(p))) { r.name = 'projects'; S.projFilter = 'all'; }
+      if (!r.ref && (!p || p.sample || p.status !== 'approved')) { r.name = 'projects'; S.projFilter = 'all'; }
     } else if (r.name === 'partner') {
       r.partner = find(vPartners(), r.tokens[0] || '');
       if (!r.partner) r.name = 'partners'; else anchor = r.tokens[1] || null;
     } else if (r.name === 'dossier') {
       var origin = S.pendingOrigin; S.pendingOrigin = null;
-      if (origin || r.raw !== S.lastPrefill) applyPrefill(r.tokens, origin);
+      if (origin || r.raw !== S.lastPrefill || (S.d.sample && !r.tokens.includes('sample'))) applyPrefill(r.tokens);
       S.lastPrefill = r.raw;
+      readEquipment();
+      if (!S.d.sector && equipment.length) {
+        var sectors = uniq(equipment.map(function (id) { return window.ENX_ITEMS.sq[id].sector; }));
+        if (sectors.length === 1) setSector(S.d, sectors[0]);
+      }
+      saveDraft();
     } else if (r.tokens.length) {
       anchor = r.tokens[0];
     }
@@ -250,7 +324,8 @@
     var target = anchor ? $('[data-anchor="' + anchor + '"]') : null;
     if (target) {
       scrollToEl(target);
-      var th = $('h2,h3', target) || target; th.setAttribute('tabindex', '-1'); th.focus({ preventScroll: true });
+      var th = $('h2,h3', target) || target;
+      th.setAttribute('tabindex', '-1'); th.focus({ preventScroll: true });
     } else {
       window.scrollTo(0, 0);
       if (!initial && !(prev && prev.raw === r.raw)) { var title = $('#page-title'); if (title) title.focus({ preventScroll: true }); }
@@ -273,6 +348,7 @@
         '<a class="btn btn-primary btn-sm nav-cta" href="#contact">' + h(C.ui.discuss) + '</a>' +
       '</nav>' +
       '<div class="header-tools">' +
+        '<a class="saved-link" href="#dossier" data-origin="header" hidden><svg width="18" height="20" viewBox="0 0 20 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 2h9l5 5v13H3zM12 2v5h5M6 11h8M6 15h6"/></svg><span></span></a>' +
         i18n.picker(S.lang) +
         '<a class="btn btn-primary btn-sm header-cta" href="#contact">' + h(C.ui.discuss) + '</a>' +
         '<button type="button" class="menu-btn" id="menu-btn" data-act="menu" aria-controls="nav" aria-expanded="' + S.menuOpen + '">' +
@@ -427,13 +503,41 @@
   }
   var equipmentKey = 'enextek.equipment.v1';
   var equipment = [];
+  var picksInMemory = false;
+  function knownEquipment(ids) {
+    return Array.isArray(ids) ? uniq(ids.filter(function(id) {
+      return typeof id === 'string' && Object.hasOwn(window.ENX_ITEMS.sq, id);
+    })) : [];
+  }
   function readEquipment() {
+    if (picksInMemory) return;
     try {
-      var saved = JSON.parse(localStorage.getItem(equipmentKey) || '[]');
-      if (Array.isArray(saved)) equipment = saved.filter(function(id) { return Object.hasOwn(window.ENX_ITEMS.sq, id); });
+      equipment = knownEquipment(JSON.parse(localStorage.getItem(equipmentKey) || '[]'));
     } catch (err) { /* Keep this page's picks when storage is unavailable. */ }
   }
+  function withEquipment(url) {
+    if ((picksInMemory || location.protocol === 'file:') && equipment.length) url.searchParams.set('kit', equipment.join(','));
+    else url.searchParams.delete('kit');
+    return url;
+  }
+  function storeEquipment() {
+    try { localStorage.setItem(equipmentKey, JSON.stringify(equipment)); picksInMemory = false; }
+    catch (err) { picksInMemory = true; }
+    var url = withEquipment(new URL(location.href));
+    if (url.href !== location.href) {
+      try { history.replaceState(history.state, '', url); } catch (err) { /* Embedded viewer. */ }
+    }
+    $$('a[href*="installation-"], a[href*="studio.html"]').forEach(function (link) {
+      var next = new URL(link.href);
+      if (next.origin === location.origin) link.href = withEquipment(next).href;
+    });
+  }
   readEquipment();
+  var incomingKit = new URLSearchParams(location.search).get('kit');
+  if (incomingKit) {
+    equipment = uniq(equipment.concat(knownEquipment(incomingKit.split(','))));
+    storeEquipment();
+  }
   function pickButton(x) {
     var id = 'catalog-' + x.id, picked = equipment.indexOf(id) >= 0;
     var label = picked ? phrase('Hiq nga dosja','Remove from dossier') : phrase('Shto në dosje','Add to dossier');
@@ -443,21 +547,41 @@
     if (!Object.hasOwn(window.ENX_ITEMS.sq, id)) return;
     readEquipment();
     toggle(equipment, id, equipment.indexOf(id) < 0);
-    try { localStorage.setItem(equipmentKey, JSON.stringify(equipment)); } catch (err) {}
-    var item = find(D.products,id.slice(8));
-    if (item) $$('[data-act="pick"]').filter(function(el){return el.dataset.id===id;}).forEach(function(el){
-      var focused = document.activeElement === el, wrapper = document.createElement('div');
-      wrapper.innerHTML = pickButton(item);
-      var replacement = wrapper.firstElementChild;
-      el.replaceWith(replacement); if(focused) replacement.focus({preventScroll:true});
+    storeEquipment();
+    syncPicks();
+  }
+  function syncPicks() {
+    var link = $('.saved-link');
+    if (!link) return;
+    link.hidden = !equipment.length;
+    $('span',link).textContent = equipment.length;
+    link.setAttribute('aria-label', t(C.ui.nav.dossier) + ' · ' + equipment.length);
+    link.title = t(C.ui.nav.dossier);
+    $$('[data-act="pick"]').forEach(function(button) {
+      var picked = equipment.includes(button.dataset.id);
+      if (button.getAttribute('aria-pressed') === String(picked)) return;
+      button.setAttribute('aria-pressed', String(picked));
+      button.textContent = picked ? phrase('Hiq nga dosja','Remove from dossier') : phrase('Shto në dosje','Add to dossier');
+    });
+    $$('.equipment-summary .view-picks').forEach(function(a){
+      a.hidden = !equipment.some(function(id){ return window.ENX_ITEMS.sq[id].sector === a.dataset.sector; });
     });
   }
+  function refreshEquipment() {
+    var previous = equipment.join(',');
+    readEquipment();
+    if (equipment.join(',') === previous) return;
+    if (S.route.name === 'dossier' && !S.d.sample) render({keepFocus:true});
+    else syncPicks();
+  }
+  window.addEventListener('pageshow',function(e){if (e.persisted) refreshEquipment();});
+  window.addEventListener('storage',function(e){if (e.key === equipmentKey || e.key === null) refreshEquipment();});
   var productLabels = {
     sq: ['Shiko detajet', 'Mbyll'],
     en: ['View details', 'Close'],
     de: ['Details ansehen', 'Schließen'],
     it: ['Vedi dettagli', 'Chiudi'],
-    sr: ['Prikaži detalje', 'Zatvori'],
+    sr: ['Прикажи детаље', 'Затвори'],
     mk: ['Погледни детали', 'Затвори']
   };
   function productSpecs(x) {
@@ -478,12 +602,16 @@
       '<figure class="' + (item.fit === 'contain' ? 'isolated' : '') + '">' + pic(item.img, 'equipment-photo', true) + '</figure>' +
       '<div class="equipment-summary"><a href="#partner-' + maker.id + '">' + esc(maker.name) + '</a>' +
       '<h2 class="h2" id="equipment-name">' + h(item.name) + '</h2>' +
-      (item.text ? '<p>' + h(item.text) + '</p>' : '') + productSpecs(item) + pickButton(item) + '</div>';
+      (item.text ? '<p>' + h(item.text) + '</p>' : '') + productSpecs(item) +
+      '<div class="equipment-actions">' + pickButton(item) +
+      '<a class="view-picks" href="#dossier-' + item.sector + '" data-origin="sector" data-sector="' + item.sector + '"' +
+      (equipment.length ? '' : ' hidden') + '>' + h(C.dossier.btn.viewDossier) + '</a></div></div>';
     viewer.addEventListener('click', function (event) {
       if (event.target === viewer || event.target.closest('a')) viewer.close();
     });
     viewer.addEventListener('close', function () { viewer.remove(); }, { once: true });
     document.body.appendChild(viewer);
+    syncPicks();
     viewer.showModal();
   }
   var catalogueLabels = {
@@ -494,6 +622,13 @@
     sr: ['Претражите модел или произвођача', 'Све категорије', 'Нема одговарајућих производа.', 'Обриши филтере', 'Претходна слика', 'Следећа слика'],
     mk: ['Пребарај модел или производител', 'Сите категории', 'Нема соодветни производи.', 'Исчисти филтри', 'Претходна фотографија', 'Следна фотографија']
   };
+  // Save filters with the browser entry so returning from a profile restores the same list.
+  function saveView(values) {
+    try { history.replaceState(Object.assign({},history.state,values), ''); } catch (err) {}
+  }
+  function searchable(text) {
+    return text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  }
   function bindCatalogue() {
     var section = $('[data-anchor="products"]');
     if (!section || !$('.fam-row .pcard', section)) return;
@@ -508,17 +643,17 @@
     var search = $('input',toolbar), family = $('select',toolbar), clear = $('button',toolbar);
     family.add(new Option(labels[1], ''));
     var rows = $$('.fam-row',section);
-    var simplify = function (text) { return text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); };
     var groups = rows.map(function(row, index) {
       var title = $('.fam-head h3',row).textContent;
       family.add(new Option(title, String(index)));
       return { row:row, cards:$$('.pcard',row).map(function (card) {
-        return {element:card, terms:simplify(title + ' ' + card.textContent)};
+        return {element:card, terms:searchable(title + ' ' + card.textContent)};
       }) };
     });
     if (groups.length < 2) family.hidden = true;
     function update() {
-      var terms = simplify(search.value.trim()).split(/\s+/);
+      var terms = searchable(search.value.trim()).split(/\s+/);
+      saveView({query:search.value, family:family.value});
       clear.hidden = !search.value && !family.value;
       groups.forEach(function(group, i) {
         var matches = family.value === '' || Number(family.value) === i;
@@ -533,6 +668,11 @@
     family.addEventListener('change',update);
     clear.addEventListener('click',function(){ search.value = family.value = ''; update(); search.focus(); });
     rows[0].before(toolbar,empty);
+    if (history.state && (history.state.query || history.state.family)) {
+      search.value = history.state.query || '';
+      family.value = history.state.family || '';
+      update();
+    }
   }
 
   function ProductCard(x, tag) {
@@ -541,7 +681,7 @@
       '" data-act="inspect-product" data-product="' + esc(x.id) + '" aria-haspopup="dialog" aria-label="' +
       productLabels[S.lang][0] + ' · ' + h(x.name) + '">' + pic(x.img, 'pimg') + '<span class="pcard-by">' + esc(p.name) +
       '</span><span class="inspect-label">' + productLabels[S.lang][0] + '</span></button>' +
-      '<div class="pcard-body"><' + tag + ' class="pcard-name"><a href="#partner-' + p.id + '-products">' + h(x.name) + '</a></' + tag + '>' +
+      '<div class="pcard-body"><' + tag + ' class="pcard-name"><button type="button" aria-haspopup="dialog" data-act="inspect-product" data-product="' + esc(x.id) + '">' + h(x.name) + '</button></' + tag + '>' +
       (x.text ? '<p class="pcard-text">' + h(x.text) + '</p>' : '') +
       productSpecs(x) +
       pickButton(x) + '</div></li>';
@@ -584,7 +724,7 @@
   function refImage(r, active) {
     return '<img class="flagship-image' + (active ? ' selected' : '') + '" src="' + esc(r.img.src) +
       '" srcset="' + esc(r.img.src.replace('.webp','-small.webp')) + ' 800w, ' + esc(r.img.src) + ' ' + r.img.w +
-      'w" sizes="(max-width:760px) 96vw, (max-width:1280px) 56vw, 725px" width="' + r.img.w + '" height="' + r.img.h +
+      'w" sizes="(max-width:760px) 100vw, (max-width:1280px) 80vw, 1080px" width="' + r.img.w + '" height="' + r.img.h +
       '" alt="' + h(r.img.alt) + '" aria-hidden="' + !active + '" loading="lazy" decoding="async">';
   }
   function RefSlider() {
@@ -596,7 +736,7 @@
         '<div class="flagship-picker" role="group" aria-label="' + h(T.refs.choose) + '" style="--slot:'+ i +'">' +
           list.map(function(r,k) {
             return '<button type="button" data-act="ref" data-i="' + k + '" aria-pressed="' + (k === i) +
-              '" aria-controls="ref-card" aria-label="' + h(r.title) + '">' + h(C.ui.nav[r.sector]) + '</button>';
+              '" aria-controls="ref-card" aria-label="' + h(C.ui.nav[r.sector]) + ' · ' + h(r.title) + '">' + h(C.ui.nav[r.sector]) + '</button>';
           }).join('') + '</div>' +
         '<div class="flagship-body"><div class="flagship-copy" id="ref-card" aria-live="polite">' + RefDisplay(current) + '</div>' +
         '<figure class="flagship-media"><a class="flagship-stage" href="#project-' + current.id + '" aria-label="' + h(current.title) + '">' +
@@ -630,12 +770,16 @@
     io.observe(box);
   }
   function bindPhotoViewer() {
-    var figures = $$('.gallery figure');
+    var figures = $$('.gallery figure, .rd-original');
+    function caption(figure) {
+      var label = $('figcaption',figure);
+      return label ? label.textContent : $('img',figure).alt || $('#page-title').textContent;
+    }
     figures.forEach(function(figure, index) {
       var trigger = document.createElement('button');
       trigger.type = 'button';
       trigger.className = 'gallery-open';
-      trigger.setAttribute('aria-label', $('figcaption',figure).textContent);
+      trigger.setAttribute('aria-label', caption(figure));
       trigger.setAttribute('aria-haspopup','dialog');
       trigger.addEventListener('click',function(){
         var labels = catalogueLabels[S.lang], current = index;
@@ -649,7 +793,7 @@
           current = (current + step + figures.length) % figures.length;
           var source = figures[current];
           $('img',dialog).src = $('img',source).src;
-          $('figcaption',dialog).textContent = $('figcaption',source).textContent;
+          $('figcaption',dialog).textContent = caption(source);
         }
         $$('div button',dialog).forEach(function(b,i){b.onclick = function(){present(i ? 1 : -1);};});
         dialog.onkeydown = function(e){
@@ -697,7 +841,9 @@
     return Hero() + LogoStrip() +
       '<section class="band" data-anchor="sectors"><div class="wrap">' +
         secHead(T.sectors.eyebrow) + SectorPanels() + '</div></section>' +
-      RefSlider() + Showcase();
+      RefSlider() + Showcase() +
+      CtaPhoto(D.pageImg.cta, C.ui.discuss, T.cta.lead, '#dossier', C.ui.buildBrief, ' data-origin="header"',
+        '<a class="btn btn-ghost" href="' + nativePage('studio') + '">' + phrase('Studio e pajisjeve','Equipment studio') + '</a>');
   }
 
   /* --------------------------------------------------------------- sectors */
@@ -816,6 +962,7 @@
     var id = tab.dataset.sector, sec = C.sectors[id], app = find(sec.apps,tab.dataset.app);
     if (!app || S.sectorApp[id] === app.id) return;
     S.sectorApp[id] = app.id;
+    replaceRoute(id + '-' + app.id + '-uses');
     $$('[role="tab"]',tab.parentNode).forEach(function(button) {
       button.setAttribute('aria-selected',String(button === tab));
       button.tabIndex = button === tab ? 0 : -1;
@@ -897,7 +1044,7 @@
   function radioCards(key, legend, items, value, cls) {
     return '<fieldset class="q"><legend>' + esc(legend) + '</legend><div class="cards ' + (cls || '') + '">' + items.map(function (it) {
       return '<label class="card-radio"><input type="radio" name="d-' + key + '" id="d-' + key + '-' + it.id + '" value="' + it.id + '" data-d="' + key + '"' + (value === it.id ? ' checked' : '') + '>' +
-        '<span class="card-body"><span class="card-t">' + esc(it.label) + '</span>' + (it.sub ? '<span class="card-s">' + esc(it.sub) + '</span>' : '') + '</span></label>';
+        '<span class="card-body"><span class="card-t">' + esc(it.label) + '</span>' + (it.sub && it.sub !== it.label ? '<span class="card-s">' + esc(it.sub) + '</span>' : '') + '</span></label>';
     }).join('') + '</div></fieldset>';
   }
   function chips(key, legend, items, values) {
@@ -951,6 +1098,16 @@
     } else {
       html += '<p class="hint">' + h(D.q.chooseSector) + '</p>';
     }
+    if (!d.sample && equipment.length) {
+      var selected = equipment.filter(function (id) { return !d.sector || window.ENX_ITEMS.sq[id].sector === d.sector; });
+      if (selected.length) html += '<fieldset class="q picked-equipment"><legend>' + phrase('Pajisjet e zgjedhura', 'Selected equipment') +
+        '</legend><ul>' + selected.map(function (id) {
+          var item = window.ENX_ITEMS[S.lang === 'sq' ? 'sq' : 'en'][id];
+          var name = i18n.translate(S.lang, item.name);
+          return '<li><span>' + esc(name) + '</span> <button class="link-btn" type="button" data-act="remove-pick" data-id="' + esc(id) + '">' +
+            phrase('Hiq nga dosja', 'Remove from dossier') + '<span class="vh"> ' + esc(name) + '</span></button></li>';
+        }).join('') + '</ul></fieldset>';
+    }
     return html + '<div class="step-nav"><button type="button" class="btn btn-primary" id="d-next" data-act="step" data-step="2">' + h(D.btn.next) + '</button></div>';
   }
   function StepDetails(d, m) {
@@ -961,7 +1118,7 @@
       '<button type="button" class="btn btn-primary" id="d-next" data-act="step" data-step="3">' + h(D.btn.toReview) + '</button></div>';
   }
   function ReviewSummary(m) {
-    var D = C.dossier, top = ['sector', 'intent', 'application', 'families'];
+    var D = C.dossier, top = ['sector', 'intent', 'application', 'families', 'equipment'];
     var group = function (title, rows, step) {
       return '<div class="rev-group"><div class="rev-head"><h3 class="mono-label">' + h(title) + '</h3><button type="button" class="link-btn" id="d-edit-' + step + '" data-act="step" data-step="' + step + '">' + h(D.btn.edit) + '</button></div>' +
         (rows.length ? '<dl class="rev-list">' + rows.map(function (f) { return '<div><dt>' + esc(f.label) + '</dt><dd>' + esc(f.value) + '</dd></div>'; }).join('') + '</dl>' : '<p class="hint">' + h(D.nothingYet) + '</p>') + '</div>';
@@ -987,20 +1144,9 @@
       '<details class="copy-details" id="copy-details"' + (S.copyState === 'failed' ? ' open' : '') + '><summary>' + h(D.copyText) + '</summary>' +
         '<textarea id="copy-text" readonly rows="10" aria-label="' + h(D.copyText) + '">' + esc(copyText()) + '</textarea></details>' +
       '<div class="step-nav"><button type="button" class="btn btn-outline" id="d-back" data-act="step" data-step="2">' + h(D.btn.back) + '</button>' +
-      (S.confirmReset
+      (d.sample ? '' : S.confirmReset
         ? '<span class="confirm">' + h(D.btn.confirmReset) + ' <button type="button" class="link-btn" id="d-reset-yes" data-act="reset-yes">' + h(D.btn.yes) + '</button> <button type="button" class="link-btn" id="d-reset-no" data-act="reset-no">' + h(D.btn.no) + '</button></span>'
         : '<button type="button" class="link-btn" id="d-reset" data-act="reset">' + h(D.btn.reset) + '</button>') + '</div>';
-  }
-  function OriginStrip(d) {
-    var O = C.dossier.origin;
-    if (!d.origin) return '';
-    var o = d.origin, label = t(O.types[o.type] || O.types.direct);
-    if (o.type === 'sector' && o.sector) label += ' / ' + t(C.ui.nav[o.sector]);
-    if (o.type === 'family' && o.sector) label = t(C.ui.nav[o.sector]) + ' / ' + (o.fam ? t(find(C.sectors[o.sector].families, o.fam).name) : t(O.types.family));
-    if (o.type === 'home-intent' && o.intent) label = t(O.types.home) + ' / ' + t(find(C.intents, o.intent).label);
-    var pre = d.prefilled.filter(function (k, i, a) { return a.indexOf(k) === i; }).map(function (k) { return t(O.keys[k]); });
-    return '<p class="origin"><span><span class="mono-label">' + h(O.from) + '</span> ' + esc(label) + '</span>' +
-      '<span>' + (pre.length ? '<span class="mono-label">' + h(O.prefilled) + '</span> ' + esc(pre.join(', ')) : h(O.none)) + '</span></p>';
   }
   function Dossier() {
     var D = C.dossier, d = S.d, m = buildModel(d);
@@ -1017,8 +1163,7 @@
         '<p>' + h(D.sampleHint) + ' ' + h(D.sampleDesc) + '</p></div>';
     return '<section class="band dossier"><div class="wrap">' +
       '<header class="dossier-head"><div><h1 class="display display-sm" id="page-title" tabindex="-1">' + h(D.title) + '</h1>' +
-        '<p class="lead-sm">' + h(D.lead) + ' ' + h(D.privacy) + '</p></div>' + sampleCtl + '</header>' +
-      OriginStrip(d) +
+        '<p class="lead-sm">' + h(D.lead) + ' ' + h(D.privacy) + (d.sample || !draftStored ? '' : ' ' + esc(briefCopy[S.lang].saved)) + '</p></div>' + sampleCtl + '</header>' +
       '<div class="builder" data-step="' + d.step + '">' +
         '<div class="builder-form">' + steps + '<div class="step-body">' + body + '</div>' +
           (d.step < 3 ? '<p class="bar"><button type="button" class="link-btn" id="d-view" data-act="step" data-step="3">' + h(D.btn.viewDossier) + '</button></p>' : '') +
@@ -1050,16 +1195,61 @@
 
   /* -------------------------------------------------------------- projects */
   function approvedProjects() { return C.projects.filter(function(p) { return p.status === 'approved' && !p.sample; }); }
+  var directoryText = {
+    sq:['Shihni instalimet dhe pajisjet që kanë furnizuar prodhuesit për secilin projekt.', 'Gjeni prodhuesin sipas sektorit, pajisjeve ose markës.', 'Kërko projekt, vend ose prodhues', 'Kërko prodhues ose markë', 'Nuk u gjet asnjë rezultat.'],
+    en:['Explore manufacturers’ installations and the equipment supplied for each project.', 'Find manufacturers by sector, equipment or brand.', 'Search projects, places or suppliers', 'Search manufacturers or brands', 'No matches found.'],
+    de:['Entdecken Sie Referenzprojekte der Hersteller und die jeweils eingesetzten Komponenten.', 'Finden Sie Hersteller nach Branche, Ausrüstung oder Marke.', 'Projekt, Ort oder Hersteller suchen', 'Hersteller oder Marke suchen', 'Keine Treffer.'],
+    it:['Scopri le installazioni dei produttori e le apparecchiature fornite per ogni progetto.', 'Trova i produttori per settore, apparecchiatura o marchio.', 'Cerca progetto, località o produttore', 'Cerca produttore o marchio', 'Nessun risultato.'],
+    sr:['Истражите референтне пројекте произвођача и опрему испоручену за сваки пројекат.', 'Пронађите произвођаче по сектору, опреми или бренду.', 'Претражите пројекте, места или произвођаче', 'Пронађите произвођача или бренд', 'Нема резултата.'],
+    mk:['Погледнете ги проектите на производителите и опремата испорачана за секој проект.', 'Најдете производители според сектор, опрема или бренд.', 'Пребарајте проекти, места или производители', 'Најдете производител или бренд', 'Нема резултати.']
+  };
+  function bindDirectory() {
+    var projects = S.route.name === 'projects';
+    if (!projects && S.route.name !== 'partners') return;
+    var before = $(projects ? '.filters' : '.partner-sector');
+    if (!before) return;
+    var copy = directoryText[S.lang], label = copy[projects ? 2 : 3];
+    var clear = {sq:'Pastro kërkimin',en:'Clear search',de:'Suche löschen',it:'Cancella ricerca',sr:'Обриши претрагу',mk:'Исчисти пребарување'};
+    var tools = document.createElement('div');
+    tools.className = 'catalogue-tools directory-search';
+    tools.innerHTML = '<label><span class="vh">' + label + '</span><input type="search" placeholder="' + label + '"></label>' +
+      '<button type="button" hidden>' + clear[S.lang] + '</button><p role="status"></p>';
+    before.before(tools);
+    var input = $('input',tools), reset = $('button',tools);
+    var rows = $$(projects ? '.rgrid .rcard' : '.partner-sector .pblock').map(function(el){
+      var id = $('.rcard-t a,.pblock-name a',el).hash.replace(/^#(project|partner)-/,'');
+      var data = projects ? find(vRefs(),id) : partner(id);
+      var extra = projects ? [t(data.place),t(data.text)] :
+        [t(C.ui.nav[data.sector])].concat(vProducts(data.sector).filter(function(x){return x.partner===id;}).map(function(x){return t(x.name);}));
+      return {el:el,text:searchable([el.textContent].concat(extra).join(' '))};
+    });
+    function update() {
+      var terms = searchable(input.value.trim()).split(/\s+/);
+      reset.hidden = !input.value;
+      rows.forEach(function(row){row.el.hidden = !terms.every(function(term){return row.text.includes(term);});});
+      $$('.partner-sector').forEach(function(section){
+        section.hidden = !$('.pblock:not([hidden])',section);
+        $$('.brands-block',section).forEach(function(block){block.hidden=!!input.value;});
+      });
+      $('p',tools).textContent = rows.length && rows.every(function(row){return row.el.hidden;}) ? copy[4] : '';
+      saveView({directorySearch:input.value});
+      onScroll();
+    }
+    input.value = history.state && history.state.directorySearch || '';
+    input.addEventListener('input',update);
+    reset.addEventListener('click',function(){ input.value=''; update(); input.focus(); });
+    if (input.value) update();
+  }
   function Projects() {
     var P = C.projectsPage, W = T.projects, all = vRefs(), f = S.projFilter, ownProjects = approvedProjects();
     var shown = all.filter(function (r) { return f === 'all' || r.sector === f; });
-    var head = PageHero({ img: D.pageImg.projects, title: h(C.ui.nav.projects) });
+    var head = PageHero({ img: D.pageImg.projects, title: h(C.ui.nav.projects), lead: esc(directoryText[S.lang][0]) });
     if (!all.length && !ownProjects.length) return head + '<section class="band"><div class="wrap"><p class="notice">' + h(P.publicEmpty) + '</p></div></section>';
 
     var filters = '<div class="filters" role="group" aria-label="' + h(P.filter) + '">' + ['all'].concat(SECTORS).map(function (k) {
       return '<button type="button" id="pf-' + k + '" data-act="filter" data-filter="' + k + '" aria-pressed="' + (f === k) + '">' + h(k === 'all' ? P.all : C.ui.nav[k]) + '</button>';
     }).join('') + '</div>';
-    var refs = all.length ? '<section class="band" data-anchor="references"><div class="wrap">' + secHead(W.refsTitle) + filters +
+    var refs = all.length ? '<section class="band" data-anchor="references"><div class="wrap">' + secHead(W.refsTitle) + '<div class="project-tools">' + filters + '</div>' +
       (shown.length ? '<ul class="rgrid">' + shown.map(function (r) { return RCard(r); }).join('') + '</ul>' : '<p class="notice">' + h(W.none) + '</p>') + '</div></section>' : '';
 
     var own = ownProjects.length ? '<section class="band band-paper" data-anchor="own"><div class="wrap">' + secHead(W.ownTitle) +
@@ -1075,7 +1265,7 @@
     var row = function (label, value) { return value ? '<div><dt>' + h(label) + '</dt><dd>' + value + '</dd></div>' : ''; };
     var items = (r.products || []).map(function (id) { return find(D.products, id); }).filter(Boolean);
     var more = vRefs().filter(function (x) { return x.id !== r.id && (x.partner === r.partner || x.sector === r.sector); }).slice(0, 3);
-    return '<section class="band page-head ref-head"><div class="wrap"><p><a class="link-arrow back" href="#projects">' + h(W.back) + '</a></p>' +
+    return '<section class="band page-head ref-head"><div class="wrap"><p><a class="link-arrow back" href="#projects' + (S.projFilter === 'all' ? '' : '-' + S.projFilter) + '">' + h(W.back) + '</a></p>' +
         '<p class="rcard-by">' + h(T.refs.by) + ' ' + esc(p.name) + ' · ' + h(C.ui.nav[r.sector]) + '</p>' +
         '<h1 class="display display-sm" id="page-title" tabindex="-1">' + h(r.title) + '</h1></div></section>' +
       '<section class="band band-tight"><div class="wrap rd-grid">' +
@@ -1128,7 +1318,7 @@
   }
   function Partners() {
     var P = C.partnersPage, W = T.partnersPage, list = vPartners();
-    var head = PageHero({ img: D.pageImg.partners, title: h(C.ui.nav.partners) });
+    var head = PageHero({ img: D.pageImg.partners, title: h(C.ui.nav.partners), lead: esc(directoryText[S.lang][1]) });
     if (!list.length) return head + '<section class="band"><div class="wrap"><p class="notice">' + h(P.publicEmpty) + '</p></div></section>';
     var proposed = list.some(function (p) { var c = claimOf(p); return c && c.status === 'proposed'; });
     var legend = '<div class="legend-block"><h2 class="mono-label">' + h(W.legendTitle) + '</h2><ul class="legend-v3">' + ['partner', 'distribution', 'technology'].map(function (k) {
@@ -1147,7 +1337,7 @@
         return '<a data-sector="' + s + '" href="#partners-' + s + '">' + h(C.sectors[s].name) + '</a>';
       }).join('') + '</div></nav>';
     return head + directory + '<section class="band"><div class="wrap">' + (proposed ? '<p class="notice notice-review">' + h(P.reviewNotice) + '</p>' : '') + legend + sectors +
-      (BUILD.preview ? '<p class="hint media-note">' + h(W.mediaNote) + '</p>' : '') + '</div></section>' +
+      '</div></section>' +
       CtaPhoto(D.pageImg.cta, T.cta.title, T.cta.lead, '#dossier', C.ui.buildBrief, ' data-origin="header"');
   }
 
@@ -1211,7 +1401,8 @@
   /* ----------------------------------------------------------------- about */
   function About() {
     var A = C.about, W = T.about, pos = find(C.claims, 'positioning'), list = vPartners(), im = D.sectorImg.solar.panel;
-    return PageHero({ img: D.pageImg.about, title: h(A.title) }) +
+    return PageHero({ img: D.pageImg.about, title: h(A.title), lead: h(C.ui.footer.tagline),
+      actions:'<a class="btn btn-primary" href="' + nativePage('studio') + '">' + phrase('Studio e pajisjeve','Equipment studio') + '</a>' }) +
       '<section class="band band-paper"><div class="wrap split">' +
         '<div class="split-copy rv"><h2 class="h2 h2-xl">' + h(W.splitTitle) + '</h2>' +
           (visible(pos) ? '<p class="lead-sm">' + h(pos.copy) + reviewTag(pos) + '</p>' : '') + W.splitText.map(function (x) { return '<p>' + h(x) + '</p>'; }).join('') +
@@ -1234,7 +1425,7 @@
     return PageHero({
       img: D.pageImg.contact,
       title: h(C.contact.title),
-      lead: h(C.dossier.privacy),
+      lead: esc(briefCopy[S.lang].intro),
       actions: '<a class="btn btn-primary" href="#dossier" data-origin="contact">' + h(C.ui.buildBrief) + '</a>' +
         '<a class="btn btn-ghost" href="#dossier-sample">' + h(C.ui.trySample) + '</a>'
     }) + '<section class="band"><div class="wrap">' + secHead(T.sectors.eyebrow) + SectorPanels() + '</div></section>';
@@ -1329,13 +1520,18 @@
     if (S.route.name === 'steel' || S.route.name === 'hydro') {
       window.EnextekSectorMotion?.mount(S.route.name, window.EnextekFlight.motionLabels(S.lang));
     }
+    syncPicks();
     bindCatalogue();
+    bindDirectory();
     bindPageIndex();
     bindScrollScenes();
     if (S.route.name === 'home') window.EnextekFlight.mount($('#hero'));
     $('#site-footer').innerHTML = Footer();
     window.EnextekMark?.mount();
     document.title = pageTitle() + ' · Enextek';
+    var description = $('meta[name="description"]');
+    var summary = $('#main .shero-copy .lead, #main .rd-text p, #main .dossier-head .lead-sm, #main .pd-about p');
+    if (description) description.content = (summary ? summary.textContent : t(C.home.lead)).slice(0,220);
     if (keepId) { var el = document.getElementById(keepId); if (el) el.focus({ preventScroll: true }); }
     if (opts.keepFocus) revealAll(); else revealCheck();
     onScroll(); bindGallery();
@@ -1419,6 +1615,39 @@
   /* ---------------------------------------------------------------- events */
   function setSector(d, s) { d.sector = s; autoHydro(d); }
 
+  function briefError(el, message) {
+    var container = el.closest('fieldset,.field');
+    var warning = $('#brief-warning') || document.createElement('p');
+    warning.id = 'brief-warning';
+    warning.className = 'field-error';
+    warning.setAttribute('role', 'alert');
+    warning.textContent = message;
+    container.appendChild(warning);
+    el.setAttribute('aria-invalid', 'true');
+    el.setAttribute('aria-describedby', warning.id);
+    el.focus({ preventScroll: true });
+    scrollToEl(container);
+  }
+  function validateStep(next) {
+    var d = S.d;
+    if (next > 1 && !d.sector) {
+      briefError($('#d-sector-solar'), t(C.dossier.q.needSector));
+      return false;
+    }
+    if (next === 3 && d.sector === 'solar' && currentApp(d) && !validSize(d.spec.solar)) {
+      if (d.step !== 2) { d.step = 2; render(); }
+      briefError($('#d-size'), briefCopy[S.lang].size);
+      return false;
+    }
+    return true;
+  }
+  function clearPrefill() {
+    S.lastPrefill = 'dossier';
+    try { history.replaceState(null, '', '#dossier'); } catch (err) { /* Embedded viewer. */ }
+    S.route = parse('#dossier');
+    S.confirmReset = false;
+    S.copyState = '';
+  }
   /* The sticky header covers the top of the viewport, so scrolling to an element has to clear it. */
   /* everything that stays pinned to the top: the header and, on pages that have one, the page index bar */
   function stickyH() { var hd = $('#site-header'), bar = $('.anchorbar'); return (hd ? hd.offsetHeight : 0) + (bar ? bar.offsetHeight : 0); }
@@ -1472,21 +1701,32 @@
       case 'lang':
         if (!Object.hasOwn(i18n.names, el.dataset.lang)) return;
         S.lang = el.dataset.lang;
-        try { var localeUrl = new URL(location.href); localeUrl.searchParams.set('lang', S.lang); history.replaceState(null, '', localeUrl); } catch(err) {}
+        try { var localeUrl = new URL(location.href); localeUrl.searchParams.set('lang', S.lang); history.replaceState(history.state, '', localeUrl); } catch(err) {}
         try { sessionStorage.setItem('enx-lang', S.lang); } catch (err) { /* storage blocked */ }
         render(); focusId('locale-trigger'); break;
       case 'menu': setMenu(!S.menuOpen); break;
       case 'show': setShow(el.dataset.sector, false); break;
       case 'ref': setRef(+el.dataset.i); break;
       case 'app': chooseApplication(el); break;
-      case 'filter': S.projFilter = el.dataset.filter; render({ keepFocus: true }); break;
+      case 'filter':
+        S.projFilter = el.dataset.filter;
+        replaceRoute('projects' + (S.projFilter === 'all' ? '' : '-' + S.projFilter));
+        render({ keepFocus: true }); break;
       case 'step':
-        d.step = +el.dataset.step; S.copyState = ''; S.confirmReset = false; render();
+        if (!validateStep(+el.dataset.step)) return;
+        d.step = +el.dataset.step; S.copyState = ''; S.confirmReset = false; saveDraft(); render();
         var st = $('#d-step-' + d.step); if (st) st.focus({ preventScroll: true });
         var b = $('.builder'); if (b && b.getBoundingClientRect().top < stickyH()) scrollToEl(b);
         break;
-      case 'sample': loadSample(); render(); focusId('d-remove-sample'); break;
-      case 'remove-sample': removeSample(); render(); focusId('d-sample'); break;
+      case 'remove-pick':
+        readEquipment();
+        toggle(equipment, el.dataset.id, false);
+        storeEquipment(); render();
+        var first = $('.picked-equipment button') || $('#d-next');
+        first.focus();
+        break;
+      case 'sample': loadSample(); S.copyState = ''; S.confirmReset = false; render(); focusId('d-remove-sample'); break;
+      case 'remove-sample': removeSample(); clearPrefill(); saveDraft(); render(); focusId('d-sample'); break;
       case 'copy': doCopy(); break;
       case 'print': window.print(); break;
       case 'reset': S.confirmReset = true; render(); focusId('d-reset-no'); break;
@@ -1495,9 +1735,11 @@
         if (!S.d.sample) {
           readEquipment();
           equipment = equipment.filter(function(id){return S.d.sector && window.ENX_ITEMS.sq[id].sector !== S.d.sector;});
-          try {localStorage.setItem(equipmentKey,JSON.stringify(equipment));} catch(err) {}
+          storeEquipment();
         }
-        S.d = newDossier(); S.d.origin = { type: 'direct' }; S.dBackup = null; S.confirmReset = false; render(); focusId('d-step-1'); break;
+        S.d = newDossier(); S.dBackup = null; clearPrefill();
+        try { sessionStorage.removeItem(draftKey); } catch (err) { /* Memory only. */ }
+        render(); focusId('d-step-1'); scrollToEl($('.builder')); break;
     }
   });
   function focusId(id) { var el = document.getElementById(id); if (el) el.focus({ preventScroll: true }); }
@@ -1520,12 +1762,17 @@
       case 'lens': d.spec.steel.lens = el.value; break;
       default: return;
     }
-    render({ keepFocus: true });
+    saveDraft(); render({ keepFocus: true });
   });
   document.addEventListener('input', function (e) {
     var el = e.target.closest('[data-d]');
     if (!el || !TEXT_FIELDS[el.dataset.d]) return;
     setText(S.d, el.dataset.d, el.value);
+    if (el.id === 'd-size' && validSize(S.d.spec.solar) && $('#brief-warning')) {
+      $('#brief-warning').remove();
+      el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby');
+    }
+    saveDraft();
     updateLive();
   });
 
@@ -1542,6 +1789,10 @@
     else { chooseApplication(next); focusId(next.id); }
   });
 
+  function replaceRoute(raw) {
+    S.route = parse(raw);
+    try { history.replaceState(history.state, '', '#' + raw); } catch (err) {}
+  }
   function go(hash) {
     var target = '#' + String(hash).replace(/^#/, '');
     try { if (location.hash !== target) history.pushState(null, '', target); }
@@ -1549,7 +1800,14 @@
     navigate(false, target);
   }
   /* Back, forward and hand-edited addresses. Both events can fire for one change, so skip repeats. */
-  function onUrlChange() { if (parse(location.hash).raw !== S.route.raw) navigate(false); }
+  var pageLanguage = document.documentElement.lang;
+  function onUrlChange() {
+    var requested = new URLSearchParams(location.search).get('lang');
+    var lang = Object.hasOwn(i18n.names, requested) ? requested : pageLanguage;
+    if (lang === S.lang && parse(location.hash).raw === S.route.raw) return;
+    S.lang = lang;
+    navigate(false);
+  }
   window.addEventListener('hashchange', onUrlChange);
   window.addEventListener('popstate', onUrlChange);
   var previousRoute = location.hash.slice(1).split('/');

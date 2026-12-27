@@ -1,0 +1,36 @@
+/* Keep isolated products inside the photograph, including on narrow cards. */
+@media screen {
+  .wrap .pcard-media.contain[data-product^="eurotray-"] img {
+    padding: 14px 10px 16px;
+    filter: contrast(1.12);
+  }
+  .wrap .pcard-media.contain[data-product="oneness-2v"] img {
+    padding: 25px 12px 22px;
+  }
+  .wrap .pcard-media[data-product="oneness-minirail"] {
+    background: #4b4b4b;
+  }
+  .wrap .pcard-media[data-product="oneness-minirail"] img {
+    object-fit: contain;
+  }
+  .gallery figure:has(img[src*="/manufacturers/energinex/"]:not([src$="ref-switchgear.webp"])) {
+    background: white;
+  }
+  .gallery figure img.cover[src*="/manufacturers/energinex/"]:not([src$="ref-switchgear.webp"]) {
+    object-fit: contain;
+    padding: 5% 6% 12%;
+    scale: 1;
+    translate: none;
+  }
+}
+
+/* Right-align small workshop photos against the dark copy panel at full width. */
+@media screen and (min-width: 1000px) {
+  body .shero > img.cover[src*="/manufacturers/kochendoerfer/"],
+  body .shero > img.cover[src$="/solarkit/warehouse.webp"],
+  body .cta-photo > img.cover[src$="/kochendoerfer/pelton-runners.webp"] {
+    left: auto;
+    width: min(74%, 1000px);
+    mask-image: linear-gradient(90deg, transparent, #000 36%);
+  }
+}

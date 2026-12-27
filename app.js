@@ -1,4 +1,5 @@
 'use strict';
+window.addEventListener('DOMContentLoaded',()=>window.EnextekMark?.mount(),{once:true});
 const sq = document.documentElement.lang === 'sq';
 const tr = (albanian, english) => sq ? albanian : window.ENX_I18N.translate(document.documentElement.lang, english);
 const page = document.body.dataset.page;
@@ -20,6 +21,23 @@ function keepQuery(){
 keepQuery();
 window.addEventListener('hashchange',keepQuery);
 
+// Keep equipment selected in browsers that block local storage.
+if(page==='studio' && params.has('kit')){
+ const ids=params.get('kit').split(',').filter(id=>/^[a-z0-9-]+$/i.test(id));
+ function carrySelection(scope){
+  if(!ids.length)return;
+  scope.querySelectorAll('a[href*="index.html"],a[href*="installation-"]').forEach(link=>{
+   const url=new URL(link.href);
+   if(url.origin!==location.origin)return;
+   url.searchParams.set('kit',ids.join(','));
+   link.href=url.href;
+  });
+ }
+ carrySelection(document);
+ const changed=new MutationObserver(records=>records.forEach(({target})=>carrySelection(target)));
+ for(const id of ['scene-text','assembly-tools'])changed.observe(document.getElementById(id),{childList:true,subtree:true});
+}
+
 // Honour bookmarks from the original presentation.
 if(page==='index' && (location.hash || params.has('lang'))){
  const [group,id] = location.hash.slice(1).split('/');
@@ -35,11 +53,18 @@ if(page==='index' && (location.hash || params.has('lang'))){
  }
 }
 const menu=document.querySelector('#menu'), mobile=document.querySelector('#mobile');
-function setMenu(open){menu.setAttribute('aria-expanded',String(open));mobile.hidden=!open;}
+function setMenu(open){
+ menu.setAttribute('aria-expanded',String(open));mobile.hidden=!open;
+ if(open){
+  document.querySelector('.locale-menu').open=false;
+  mobile.querySelector('a').focus({preventScroll:true});
+ }
+}
+document.addEventListener('focusin',event=>{if(!mobile.hidden&&!event.target.closest('#site-header'))setMenu(false);});
 menu.addEventListener('click',()=>setMenu(mobile.hidden));
 document.addEventListener('keydown',event=>{if(event.key==='Escape' && !mobile.hidden){setMenu(false);menu.focus();}});
 document.addEventListener('click',event=>{if(!mobile.hidden && !event.target.closest('header'))setMenu(false);});
-matchMedia('(min-width:741px)').addEventListener('change',event=>{if(event.matches)setMenu(false);});
+matchMedia('(min-width:1081px)').addEventListener('change',event=>{if(event.matches)setMenu(false);});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 if('IntersectionObserver' in window && !reduced.matches){
  const observer = new IntersectionObserver(entries=>{

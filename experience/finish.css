@@ -1,0 +1,91 @@
+/* Shared controls on the catalogue, project directory and project brief. */
+@media screen {
+  .route-project .page-head .wrap {grid-template-columns:minmax(0,1fr)}
+  .route-project .ref-head {background:radial-gradient(ellipse at 12% 0,var(--wash),transparent 68%)}
+  .route-project .ref-head .back {min-height:44px;text-underline-offset:5px}
+  .route-project .ref-head .rcard-by {font-size:.79rem;line-height:1.5}
+  .route-project .rd-grid .pd-card {border-top-color:var(--light)}
+  .route-project .page-head .display,.route-partner .shero-copy h1 {
+    min-width:0;overflow-wrap:anywhere;hyphens:auto
+  }
+  .route-project .rd-original {position:relative}
+  .route-project .rd-original .gallery-open::after {
+    content:"";position:absolute;bottom:14px;right:14px;width:38px;height:38px;
+    background:linear-gradient(white,white) center/14px 2px no-repeat,linear-gradient(white,white) center/2px 14px no-repeat,#080e12c9;
+    border:1px solid #ffffff80;border-radius:50%;
+  }
+  .pcard-name button {
+    padding:0;border:0;color:inherit;background:none;font:inherit;letter-spacing:inherit;
+    text-align:left;cursor:pointer;overflow-wrap:anywhere;
+  }
+  .pcard-name button:is(:hover,:focus-visible) {color:var(--light)}
+  .header-tools .saved-link {
+    display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;min-width:42px;
+    color:#c0ef6a;text-decoration:none;font-size:.94rem;font-variant-numeric:tabular-nums;
+  }
+  .saved-link:hover,.equipment-summary .view-picks:hover {color:white}
+  .equipment-actions {display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:24px}
+  .equipment-summary .product-pick {margin:0;text-decoration:none}
+  .equipment-summary .view-picks {
+    display:inline-flex;align-items:center;min-height:44px;
+    color:var(--light,#c0ef6a);text-decoration:underline;text-underline-offset:5px;
+  }
+  @media (max-width:480px) {
+    .equipment-actions > * {width:100%;text-align:center;justify-content:center}
+  }
+  .wrap .directory-search {max-width:700px;margin-block:0 24px}
+  .route-projects .project-tools {display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+  .route-projects .project-tools .directory-search {margin:0;flex:1 1 440px}
+  .route-projects .project-tools .filters {margin:0;padding:0;align-self:flex-start}
+  .route-projects .project-tools .filters button {min-height:52px}
+  .route-partners .wrap .directory-search {margin-top:clamp(26px,4vw,54px)}
+  .route-partners .directory-search + .partner-sector {margin-top:0}
+  .directory-search p {margin:0;flex:1 0 100%;color:var(--muted)}
+  .directory-search p:empty {display:none}
+  .wrap .catalogue-tools label::before,.wrap .catalogue-tools label::after {pointer-events:none}
+  .wrap .catalogue-tools input {min-width:0;text-overflow:ellipsis}
+  .dossier .field-error {color:#ffd18b;line-height:1.5;margin:12px 0;font-weight:550}
+  .dossier [aria-invalid=true] {border-color:#ffcb78}
+  .dossier .picked-equipment ul {margin:8px 0;padding:0;list-style:none}
+  .dossier .picked-equipment li {
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:8px 0;border-bottom:1px solid #ffffff26;line-height:1.4
+  }
+  .dossier .picked-equipment li button {flex:none;min-height:44px;color:var(--light);max-width:45%}
+  .dossier .sheet-brand {flex-shrink:0}
+  .dossier .sheet-brand img {width:clamp(74px,8vw,108px);height:auto}
+  .dossier :is(.builder-sheet,.sheet,.sheet-title,.builder-form,.step-body,.q,.review-summary,li>span,dd) {
+    min-width:0;overflow-wrap:anywhere
+  }
+  .dossier .copy-details textarea {width:100%;font-size:1rem;line-height:1.55;min-height:14em}
+  .dossier :is(input,select,textarea) {font-size:max(16px,1rem)}
+  .dossier .step-nav {flex-wrap:wrap}
+  .dossier .step-nav button {white-space:normal}
+  body:has(dialog[open]) {overflow:hidden}
+  [hidden] {display:none!important}
+  @media (min-width:1081px) and (max-width:1280px) {
+    .site-header .nav,.site-header .nav ul {gap:clamp(10px,1.25vw,16px)}
+    .site-header .header-in {gap:12px}
+    .site-header .header-tools {gap:8px}
+    .site-header .btn.header-cta {padding-inline:12px}
+    .site-header .nav a:not(.btn) {font-size:.89rem}
+  }
+  @media (max-width:600px) {
+    .route-projects .project-tools {gap:12px;margin-bottom:24px}
+    .route-projects .project-tools .filters button {min-height:44px}
+    .route-project .ref-head .display:lang(de) {font-size:clamp(1.72rem,8.3vw,2.55rem)}
+    .route-project .ref-head {padding-top:18px}
+    .site-header .header-in {gap:8px}
+    .site-header .header-tools {gap:4px}
+    .header-tools .saved-link {font-size:.85rem;gap:3px}
+    .dossier .picked-equipment li {gap:8px}
+    .wrap .directory-search {gap:8px}
+    .wrap .directory-search label {flex-basis:100%}
+    .wrap .directory-search button {min-height:44px}
+    .wrap .catalogue-tools select {min-width:0}
+  }
+}
+@media print {
+  .saved-link,.gallery-open,.directory-search {display:none!important}
+  .sheet :is(dd,li,p) {overflow-wrap:anywhere}
+}

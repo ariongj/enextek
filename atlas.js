@@ -13,7 +13,7 @@
   };
   const current = new URL(location.href);
   let picks = current.searchParams.has('kit')
-    ? valid(current.searchParams.get('kit').split(','))
+    ? valid([...readSaved(), ...current.searchParams.get('kit').split(',')])
     : readSaved();
   let persistent = location.protocol!=='file:';
   function save() {
@@ -27,8 +27,9 @@
     return t('Pajisjet e përzgjedhura','Selected equipment') + ' · ' + picks.length;
   }
   function transferLinks(){
-    document.querySelectorAll('a[data-kit-nav],a[data-lang]').forEach(link=>{
+    document.querySelectorAll('a[data-kit-nav],a[data-lang],a[href*="index.html"],a[href*="studio.html"]').forEach(link=>{
       const url = new URL(link.href);
+      if (url.origin!==location.origin) return;
       if(!persistent && picks.length) url.searchParams.set('kit',picks.join(','));
       else url.searchParams.delete('kit');
       link.href=url.href;
@@ -79,6 +80,7 @@
     briefRows();transferLinks();
   }
   const atlas=document.querySelector('[data-atlas]');
+  if(atlas)atlas.querySelector('.atlas-notes').setAttribute('aria-live','polite');
   const zoom=atlas?.querySelector('#atlas-zoom');
   if(zoom){
     zoom.hidden=false;
@@ -110,7 +112,11 @@
   document.addEventListener('click',event=>{
     const el=event.target.closest('[data-pick],[data-add],[data-remove]');
     if(!el)return;
-    if(el.dataset.pick){event.preventDefault();select(el.dataset.pick,true);}
+    if(el.dataset.pick){
+      if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+      event.preventDefault();
+      select(el.dataset.pick,true);
+    }
     else switchItem(el.dataset.add||el.dataset.remove);
   });
   addEventListener('hashchange',()=>select(location.hash.slice(1),false));

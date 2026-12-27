@@ -125,7 +125,10 @@
     figure.classList.toggle('motion-active',active);
     motion.setAttribute('aria-pressed',String(enabled));
     motion.textContent=enabled?word('Ndalo lëvizjen','Pause motion'):word('Aktivizo lëvizjen','Enable motion');
-    if(!enabled){resetTilt();if(context)context.clearRect(0,0,750,500);}
+    if(!enabled){
+      resetTilt();
+      if(context){context.setTransform(1,0,0,1,0,0);context.clearRect(0,0,canvas.width,canvas.height);}
+    }
     if(active && ready)frame=requestAnimationFrame(tick);
   }
   function setTour(open){

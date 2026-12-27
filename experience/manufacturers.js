@@ -282,8 +282,8 @@
     },
     footer: {
       partners: b('Prodhuesit', 'Manufacturers'),
-      credit: b('Fotografitë, logot dhe të dhënat teknike u përkasin kompanive përkatëse dhe janë marrë nga faqet e tyre për këtë parapamje private.',
-        'Photographs, logos and technical data belong to the respective companies and were taken from their websites for this private preview.')
+      credit: b('Fotografitë, logot dhe të dhënat teknike u përkasin kompanive përkatëse dhe shfaqen këtu për demonstrim.',
+        'Photographs, logos and technical data belong to the respective companies and are shown here for demonstration purposes.')
     },
     review: {
       mediaTitle: b('Logot dhe fotografitë e prodhuesve', "Manufacturers' logos and photographs"),
@@ -370,7 +370,7 @@
       families: ['mounting'],
       gallery: [
         { img: I('oneness/roofs.jpg', 'oneness', b('Çati metalike industriale me module, pamje nga ajri', 'Industrial metal roofs with modules, aerial view')), cap: b('Çati industriale', 'Industrial rooftops'), size: 'wide' },
-        { img: I('oneness/carport.jpg', 'oneness', b('Parking diellor me strukturë çeliku', 'Solar carport with a steel structure')), cap: b('Parking diellor', 'Solar carport') },
+        { img: I('oneness/ground-build.jpg', 'oneness', b('Strukturë montimi në tokë gjatë ndërtimit', 'Ground-mounting structure under construction')), cap: b('Strukturë montimi në tokë gjatë ndërtimit', 'Ground-mounting structure under construction') },
         { img: I('oneness/factory.jpg', 'oneness', b('Ndërtesa e fabrikës së ONENESS', 'The ONENESS factory building')), cap: b('Fabrika', 'The factory'), size: 'half' },
         { img: I('oneness/packaging.jpg', 'oneness', b('Paketim i profileve në prodhim', 'Profiles being packed in production')), cap: b('Prodhim dhe paketim', 'Production and packing'), size: 'half' }
       ],
@@ -390,7 +390,7 @@
           'Its site shows it as a Huawei Enterprise Partner Gold and as an official distributor of LONGi, TW Solar, SolaX and Deye.')
       ],
       logo: L('solarkit/logo-white.png', 'dark'),
-      hero: I('solarkit/park.jpg', 'solarkit', b('Park diellor në perëndim të diellit', 'Solar park at sunset'), '50% 70%'),
+      hero: I('solarkit/warehouse.jpg', 'solarkit', b('Pirun duke ngarkuar paleta në depo', 'Forklift loading pallets in the warehouse'), '56% 56%'),
       card: I('solarkit/bess.jpg', 'solarkit', b('Kontejnerë baterish pranë një parku diellor', 'Battery containers beside a solar park')),
       facts: [
         { v: b('2016', '2016'), l: b('viti kur nisi, si ekip instaluesish', 'the year it started, as a team of installers') },
@@ -408,10 +408,8 @@
         { name: 'Deye', img: L('solarkit/b-deye.png'), note: b('Distributor zyrtar, Platinum', 'Official distributor, Platinum') }
       ],
       gallery: [
-        { img: I('solarkit/bess.jpg', 'solarkit', b('Kontejnerë baterish pranë një parku diellor', 'Battery containers beside a solar park')), cap: b('BESS për parqe diellore', 'BESS for solar parks'), size: 'wide' },
-        { img: I('solarkit/warehouse.jpg', 'solarkit', b('Pirun duke ngarkuar paleta në depo', 'Forklift loading pallets in the warehouse')), cap: b('Depoja', 'The warehouse') },
-        { img: I('solarkit/landing.jpg', 'solarkit', b('Module fotovoltaike në një fushë', 'PV modules in a field')), cap: b('Furnizim për parqe diellore', 'Supply for solar parks'), size: 'wide' },
-        { img: I('solarkit/p-catl.jpg', 'solarkit', b('Kabinet baterie CATL EnerOne+', 'CATL EnerOne+ battery cabinet')), cap: b('Ruajtje industriale', 'Industrial storage') }
+        { img: I('solarkit/bess.jpg', 'solarkit', b('Kontejnerë baterish pranë një parku diellor', 'Battery containers beside a solar park')), cap: b('BESS për parqe diellore', 'BESS for solar parks'), size: 'half' },
+        { img: I('solarkit/landing.jpg', 'solarkit', b('Depoja', 'The warehouse'), '32% 50%'), cap: b('Furnizim për parqe diellore', 'Supply for solar parks'), size: 'half' }
       ],
       sites: [{ host: 'shop.solar-kit.eu', url: 'https://shop.solar-kit.eu/en' }]
     },
@@ -503,11 +501,10 @@
       certs: ['ISO 9001', 'ISO 14001', 'ISO 45001'],
       families: ['substations', 'storage'],
       gallery: [
-        { img: I('energinex/ref-telecom.jpg', 'energinex', b('Gjenerator pranë një ndërtese', 'Generator set beside a building')), cap: b('Gjenerator për telekom, Kosovë', 'Generator set for telecom, Kosovo'), size: 'half' },
         { img: I('energinex/trailer.jpg', 'energinex', b('Gjenerator i lëvizshëm në rimorkio', 'Mobile generator set on a trailer')), cap: b('Gjenerator i lëvizshëm', 'Mobile generator set'), size: 'half' },
-        { img: I('energinex/engine.jpg', 'energinex', b('Motori i një gjeneratori', 'The engine of a generator set')), cap: b('Motori', 'The engine') },
-        { img: I('energinex/ref-switchgear.jpg', 'energinex', b('Komutim 12 kV me veshje metalike', '12 kV metal-enclosed switchgear')), cap: b('Komutim 12 kV', '12 kV switchgear') },
-        { img: I('energinex/solar.jpg', 'energinex', b('Module fotovoltaike', 'PV modules')), cap: b('Komplete diellore', 'Solar kits') }
+        { img: I('energinex/engine.jpg', 'energinex', b('Motori i një gjeneratori', 'The engine of a generator set')), cap: b('Motori', 'The engine'), size: 'half' },
+        { img: I('energinex/ref-switchgear.jpg', 'energinex', b('Komutim 12 kV me veshje metalike', '12 kV metal-enclosed switchgear')), cap: b('Komutim 12 kV', '12 kV switchgear'), size: 'half' },
+        { img: I('energinex/solar.jpg', 'energinex', b('Module fotovoltaike', 'PV modules')), cap: b('Komplete diellore', 'Solar kits'), size: 'half' }
       ],
       sites: [{ host: 'energinex.com', url: 'https://energinex.com/' }]
     },
@@ -541,12 +538,10 @@
       ],
       gallery: [
         { img: I('kochendoerfer/kochendorfer-werkhalle.jpg', 'kochendoerfer', b('Punishtja e montimit me komponentë turbinash', 'Assembly workshop with turbine components')), cap: b('Punishtja në Pleystein', 'The workshop in Pleystein'), size: 'wide' },
-        { img: I('kochendoerfer/g03.jpg', 'kochendoerfer', b('Rotor turbine Francis', 'Francis turbine runner')), cap: b('Rotor Francis', 'Francis runner') },
-        { img: I('kochendoerfer/g17.jpg', 'kochendoerfer', b('Rotor turbine Pelton', 'Pelton turbine runner')), cap: b('Rotor Pelton', 'Pelton runner') },
         { img: I('kochendoerfer/g09.jpg', 'kochendoerfer', b('Rotor turbine Kaplan', 'Kaplan turbine runner')), cap: b('Rotor Kaplan', 'Kaplan runner') },
         { img: I('kochendoerfer/g15.jpg', 'kochendoerfer', b('Turbinë Francis e montuar në impiant', 'Francis turbine installed in a plant')), cap: b('Agregat i montuar', 'Installed unit') },
-        { img: I('kochendoerfer/ankara.jpg', 'kochendoerfer', b('Uzina e Kochendörfer Hydro në Ankara, pamje nga ajri', 'The Kochendörfer Hydro plant in Ankara, aerial view')), cap: b('Uzina në Ankara', 'The plant in Ankara'), size: 'half' },
-        { img: I('kochendoerfer/kochendorfer-cnc-fertigung.jpg', 'kochendoerfer', b('Operator në një makinë CNC', 'Operator at a CNC machine')), cap: b('Përpunim CNC', 'CNC machining'), size: 'half' }
+        { img: I('kochendoerfer/ankara.jpg', 'kochendoerfer', b('Uzina e Kochendörfer Hydro në Ankara, pamje nga ajri', 'The Kochendörfer Hydro plant in Ankara, aerial view')), cap: b('Uzina në Ankara', 'The plant in Ankara') },
+        { img: I('kochendoerfer/kochendorfer-cnc-fertigung.jpg', 'kochendoerfer', b('Operator në një makinë CNC', 'Operator at a CNC machine')), cap: b('Përpunim CNC', 'CNC machining') }
       ],
       sites: [
         { host: 'kochendoerfer.de', url: 'https://www.kochendoerfer.de/en/', label: b('Gjermani', 'Germany') },
@@ -567,7 +562,7 @@
           'Poles are formed on a 12 m tandem press brake (2 × 6,000 mm). Hot-dip galvanising to EN ISO 1461 is done at partner plants.')
       ],
       logo: L('atomsteel/logo.png'),
-      hero: I('atomsteel/hall.jpg', 'atomsteel', b('Sallë prodhimi me vinça urë, presë dhe prerje CNC', 'Production hall with overhead cranes, press brake and CNC cutting'), '50% 40%'),
+      hero: I('atomsteel/press.jpg', 'atomsteel', b('Presë tandem për përkulje në sallën e prodhimit', 'Tandem press brake in the production hall'), '50% 64%'),
       card: I('atomsteel/octagonal.jpg', 'atomsteel', b('Trupa shtyllash tetëkëndëshe në sallën e prodhimit', 'Octagonal pole shafts in the production hall')),
       facts: [
         { v: b('12 m', '12 m'), l: b('presë tandem për përkulje, 2 × 6 000 mm', 'tandem press brake, 2 × 6,000 mm') },
@@ -582,13 +577,9 @@
           note: b('Linja e shtyllave të ATOM STEEL: ndriçim, hapësira publike dhe direkë të lartë', 'The ATOM STEEL pole line: lighting, public spaces and high masts') }
       ],
       gallery: [
-        { img: I('atomsteel/press.jpg', 'atomsteel', b('Presë tandem për përkulje në sallën e prodhimit', 'Tandem press brake in the production hall')), cap: b('Presa tandem 12 m', 'The 12 m tandem press brake'), size: 'wide' },
-        { img: I('atomsteel/crane.jpg', 'atomsteel', b('Seksion direku i ngritur me vinç', 'Mast section lifted by crane')), cap: b('Seksion direku', 'Mast section') },
         { img: I('atomsteel/lighting.jpg', 'atomsteel', b('Shtylla ndriçimi në prodhim', 'Lighting poles in production')), cap: b('Shtylla ndriçimi', 'Lighting poles') },
-        { img: I('atomsteel/conical.jpg', 'atomsteel', b('Shtylla konike në prodhim serik', 'Conical poles in series production')), cap: b('Prodhim serik', 'Series production') },
         { img: I('atomsteel/welding.jpg', 'atomsteel', b('Saldim i një seksioni poligonal', 'Welding of a polygonal section')), cap: b('Saldim', 'Welding') },
-        { img: I('atomsteel/trailer.jpg', 'atomsteel', b('Seksione direkësh të ngarkuara në kamion', 'Mast sections loaded on a truck')), cap: b('Gati për transport', 'Ready for transport'), size: 'half' },
-        { img: I('atomsteel/tunnel.jpg', 'atomsteel', b('Konstruksion çeliku për ndërtim tuneli', 'Steel structure for tunnel construction')), cap: b('Mbështetëse për tunele', 'Tunnel supports'), size: 'half' }
+        { img: I('atomsteel/trailer.jpg', 'atomsteel', b('Seksione direkësh të ngarkuara në kamion', 'Mast sections loaded on a truck')), cap: b('Gati për transport', 'Ready for transport') },
       ],
       sites: [
         { host: 'atomsteel.eu', url: 'https://www.atomsteel.eu/' },

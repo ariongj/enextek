@@ -651,8 +651,8 @@
     ),
     legend: b('Llojet e marrëdhënies', 'Relationship types'),
     reviewNotice: b(
-      'Emrat më poshtë janë draft për shqyrtim. Lloji i marrëdhënies është propozim dhe nuk është konfirmuar. Versioni publik shfaq vetëm emrat e miratuar.',
-      'The names below are a draft for review. The relationship type is a proposal and has not been confirmed. The public version shows approved names only.'
+      'Marrëdhëniet e paraqitura janë propozime dhe ende nuk janë konfirmuar.',
+      'The listed relationships are proposals and have not been confirmed.'
     ),
     publicEmpty: b('Lista e partnerëve publikohet pasi të miratohet nga secila palë.', 'The partner list is published once each party has approved it.'),
     proposed: b('Propozim', 'Proposed'),
